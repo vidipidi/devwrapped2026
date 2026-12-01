@@ -1031,7 +1031,7 @@ body.sheet-lock{overflow:hidden}
     </details>
     <details>
       <summary>Why does LeetCode sometimes fail?</summary>
-      <p>LeetCode does not officially support direct browser calls to its GraphQL endpoint, so Developer Wrapped reads LeetCode through a public stats service first (simple GET requests for your profile and solve counts), with a direct GraphQL call and a second stats API as fallbacks. The stats service runs on a free server that sleeps between visits, so a first lookup can show a “waking up” message for a few seconds — that is normal, and the lookup retries on its own. Only if every route fails do you get an honest error message, never estimated or invented numbers. GitHub and GitLab lookups are unaffected.</p>
+      <p>LeetCode does not officially support direct browser calls to its GraphQL endpoint, so Developer Wrapped reads LeetCode through a public stats service first (simple GET requests for your profile and solve counts), with a direct GraphQL call as a fallback. The stats service runs on a free server that sleeps between visits, so a first lookup can show a “waking up” message while it cold-starts — that is normal, and the lookup retries on its own. A successful lookup is remembered in your browser for 24 hours, so looking the same profile up again is instant and never re-hits the service. If the service is rate-limited, you will see exactly that message — only honest errors, never estimated or invented numbers. GitHub and GitLab lookups are unaffected.</p>
     </details>
     <details>
       <summary>Is my data stored or tracked?</summary>
@@ -1224,9 +1224,15 @@ function showToast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
 }
 function apiError(kind, platformLabel){
+  /* LeetCode's relay rate-limit (HTTP 429) gets its own specific, honest
+     message — the shared quota can lock a relay IP out for up to an hour. */
+  if(kind === "ratelimit" && platformLabel === "LeetCode"){
+    return "<strong>LeetCode service is rate-limited right now</strong> — try again in a few minutes, or wrap a GitHub profile. No numbers were invented.";
+  }
   var map = {
     notfound: "<strong>That username was not found on " + platformLabel + ".</strong> Check the spelling — and make sure the profile is public.",
     ratelimit: "<strong>" + platformLabel + "'s free API limit is busy right now.</strong> It is a shared public quota and resets on its own. Wait a minute and try again.",
+    lcratelimit: "<strong>LeetCode service is rate-limited right now</strong> — try again in a few minutes, or wrap a GitHub profile. No numbers were invented.",
     network: "<strong>Could not reach " + platformLabel + ".</strong> Check your connection and try again. No numbers were generated — we never invent stats.",
     cors: "<strong>" + platformLabel + " blocked this browser request.</strong> LeetCode sometimes refuses direct browser calls depending on region and browser. Try again, or wrap a GitHub / GitLab profile instead. No numbers were invented.",
     empty: "<strong>That profile exists but has no public data to wrap yet.</strong> Public repositories, projects or solved problems are needed to build a Wrapped."
@@ -1416,12 +1422,18 @@ function fetchGitLab(username, signal){
      1. PRIMARY: the alfa LeetCode API (simple CORS-friendly GETs, verified):
         GET /{username} (name, avatar, ranking) and
         GET /userProfile/{username} (totalSolved, Easy/Medium/Hard split,
-        ranking, submissionCalendar). It runs on a free tier that can
-        cold-start, so the caller is told after 3s ("waking up…") and the
-        attempt is retried once before falling through.
+        ranking, submissionCalendar). It runs on a free Render tier that
+        cold-starts (a first hit can take 20–30s), so alfa requests get a
+        30s timeout, the caller is told after 3s ("waking up…"), and a
+        timeout / 5xx is retried once after a backoff before falling
+        through. A 429 is NOT retried — the relay rate-limits by IP for
+        up to an hour, so it surfaces the specific rate-limit message.
      2. Direct LeetCode GraphQL POST (fallback where the browser allows it).
-     3. A public community LeetCode stats API (GET-only, last resort).
-   Only when EVERY strategy fails do we show the honest "blocked" error.
+   Successful LeetCode results are cached in localStorage for 24h, so a
+   repeat lookup for the same username never re-hits the relay at all.
+   (The old leetcode-stats-api.herokuapp.com relay is dead and was removed
+   so the chain fails faster instead of waiting on a corpse.)
+   Only when EVERY strategy fails do we show an honest error.
    Numbers are never invented — a strategy with no real solve data is a miss. */
 var LC_QUERY = "query getUser($username: String!) { matchedUser(username: $username) { username profile { ranking userAvatar realName } submitStats { acSubmissionNum { difficulty count submissions } } userCalendar { streak totalActiveDays } } }";
 function lcModelFromGraphQL(json){
@@ -1458,16 +1470,49 @@ function lcCheckStatus(res){
   if(!res.ok){ var e3 = new Error("cors"); e3.kind = "cors"; throw e3; }
   return res.json();
 }
-/* --- Strategy 1 (primary): alfa LeetCode API --- */
+/* --- LeetCode 24h localStorage cache ---
+   A successful wrap is stored per username for 24 hours; repeat lookups
+   resolve from disk and never touch the rate-limited relay. Only real,
+   fully-built models are cached — errors are never stored. */
+var LC_CACHE_PREFIX = "devwrapped.lc.v1:";
+var LC_CACHE_TTL = 24 * 60 * 60 * 1000;
+function lcCacheGet(username){
+  try {
+    var raw = localStorage.getItem(LC_CACHE_PREFIX + String(username).toLowerCase());
+    if(!raw) return null;
+    var hit = JSON.parse(raw);
+    if(!hit || !hit.model || typeof hit.at !== "number") return null;
+    if((Date.now() - hit.at) >= LC_CACHE_TTL){ try { localStorage.removeItem(LC_CACHE_PREFIX + String(username).toLowerCase()); } catch(e){} return null; }
+    var m = hit.model;
+    if(!m || m.platform !== "leetcode" || !m.heroStat || typeof m.heroStat.value !== "number") return null;
+    return m;
+  } catch(e){ return null; }
+}
+function lcCacheSet(username, model){
+  try { localStorage.setItem(LC_CACHE_PREFIX + String(username).toLowerCase(), JSON.stringify({ at: Date.now(), model: model })); } catch(e){}
+}
+/* Retryable alfa failures: a cold-start timeout (AbortError) or a 5xx from
+   the free relay. 404 (real missing user), 429 (rate-limited — retrying
+   only digs the hole deeper) and CORS blocks are never retried. */
+function lcIsRetryable(err){
+  return !!err && (err.name === "AbortError" || err.kind === "timeout" || err.kind === "server");
+}
+/* --- Strategy 1 (primary): alfa LeetCode API ---
+   30s timeout: the free Render service cold-starts in 20–30s, so the old
+   8s timeout killed healthy lookups mid-wake-up. The UI shows its
+   "waking up" state after 3s (see fetchLeetCode's onSlow) while we wait. */
+var LC_ALFA_TIMEOUT = 30000;
 function lcAlfaAttempt(username){
   var enc = encodeURIComponent(username);
-  var profP = fetchWithTimeout("https://alfa-leetcode-api.onrender.com/" + enc, { headers: { "Accept": "application/json" } }, 8000)
+  var profP = fetchWithTimeout("https://alfa-leetcode-api.onrender.com/" + enc, { headers: { "Accept": "application/json" } }, LC_ALFA_TIMEOUT)
     .then(function(r){ if(!r.ok) throw new Error("cors"); return r.json(); })
     .catch(function(){ return null; }); /* profile is a bonus (name/avatar) — never fatal */
-  var dataP = fetchWithTimeout("https://alfa-leetcode-api.onrender.com/userProfile/" + enc, { headers: { "Accept": "application/json" } }, 8000)
+  var dataP = fetchWithTimeout("https://alfa-leetcode-api.onrender.com/userProfile/" + enc, { headers: { "Accept": "application/json" } }, LC_ALFA_TIMEOUT)
     .then(function(r){
       if(r.status === 404){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
-      if(!r.ok) throw new Error("cors");
+      if(r.status === 429){ var e2 = new Error("ratelimit"); e2.kind = "ratelimit"; throw e2; }
+      if(r.status >= 500){ var e3 = new Error("server"); e3.kind = "server"; e3.status = r.status; throw e3; }
+      if(!r.ok){ var e4 = new Error("cors"); e4.kind = "cors"; throw e4; }
       return r.json();
     });
   return Promise.all([profP, dataP]).then(function(parts){
@@ -1521,13 +1566,22 @@ function lcAlfaAttempt(username){
 function lcAlfa(username){
   return lcAlfaAttempt(username).catch(function(err){
     if(err && err.kind === "notfound") throw err; /* a real missing user is final */
-    /* Free-tier cold start / transient failure — wait a beat, retry once. */
-    return new Promise(function(res){ setTimeout(res, 700); }).then(function(){ return lcAlfaAttempt(username); });
+    if(err && err.kind === "ratelimit") throw err; /* 429: surface the rate-limit message, never retry into the limit */
+    if(!lcIsRetryable(err)) throw err; /* CORS / other failures fall through to the GraphQL strategy */
+    /* Cold-start timeout or relay 5xx — back off, then retry exactly once.
+       By the retry the service is usually awake, so it answers fast. */
+    return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){ return lcAlfaAttempt(username); });
   });
 }
 function fetchLeetCode(username, signal, onSlow){
-  /* If nothing has come back after 3s, tell the UI the service is waking up. */
+  /* 24h localStorage cache first: a repeat lookup never re-hits the relay,
+     so it can never trip the relay's rate limit a second time. */
+  var cachedModel = lcCacheGet(username);
+  if(cachedModel) return Promise.resolve(cachedModel);
+  /* If nothing has come back after 3s, tell the UI the service is waking up.
+     Alfa now gets up to 30s (cold start), so this state covers the wait. */
   var slowTimer = setTimeout(function(){ if(onSlow) onSlow(); }, 3000);
+  var sawRateLimit = false;
   var strategies = [
     function(){ return lcAlfa(username); }, /* 1 · alfa API (primary, verified) */
     function(){ /* 2 · direct GraphQL POST (fallback) */
@@ -1536,55 +1590,33 @@ function fetchLeetCode(username, signal, onSlow){
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ query: LC_QUERY, variables: { username: username } })
       }, 8000).then(lcCheckStatus).then(lcModelFromGraphQL);
-    },
-    function(){ /* 3 · community stats API (GET, CORS-open, last resort) */
-      return fetchWithTimeout("https://leetcode-stats-api.herokuapp.com/" + encodeURIComponent(username), {}, 8000)
-        .then(function(res){ if(!res.ok) throw new Error("cors"); return res.json(); })
-        .then(function(d){
-          if(!d || d.status !== "success" || typeof d.totalSolved !== "number") return null;
-          var easy = d.easySolved || 0, med = d.mediumSolved || 0, hard = d.hardSolved || 0;
-          var days = {};
-          if(d.submissionCalendar){
-            Object.keys(d.submissionCalendar).forEach(function(ts){
-              var dt = new Date(Number(ts) * 1000);
-              days[dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0")] = true;
-            });
-          }
-          var dayKeys = Object.keys(days);
-          return {
-            platform: "leetcode", username: username, displayName: username,
-            avatarUrl: "", memberSince: null,
-            summary: [
-              { label: "Problems solved", value: fmt(d.totalSolved) },
-              { label: "Easy solved", value: fmt(easy) },
-              { label: "Medium solved", value: fmt(med) },
-              { label: "Hard solved", value: fmt(hard) },
-              { label: "Global ranking", value: d.ranking ? fmt(d.ranking) : "—" }
-            ],
-            languages: [], lcSplit: { easy: easy, medium: med, hard: hard },
-            ranking: d.ranking || null, acceptanceRate: (typeof d.acceptanceRate === "number") ? d.acceptanceRate : null,
-            topRepo: null,
-            personality: { name: hard >= 50 ? "Hard-Mode Grinder" : (d.totalSolved >= 300 ? "Problem Machine" : "Steady Solver"),
-              note: hard + " Hard problems solved. On LeetCode, that number does the talking." },
-            heroStat: { label: "problems solved on LeetCode", value: d.totalSolved },
-            activity: dayKeys.length ? { streak: longestStreak(dayKeys), activeDays: dayKeys.length } : null,
-            dataNote: "Live LeetCode public data just now (via a public stats relay, because the primary routes did not answer): solve counts, ranking and submission calendar for this public profile."
-          };
-        });
     }
+    /* (No third strategy: the herokuapp stats relay is dead — removed so a
+       failing chain ends in seconds, not after one more doomed timeout.) */
   ];
   var chain = Promise.reject(new Error("start"));
   strategies.forEach(function(fn){
     chain = chain.catch(function(prevErr){
       if(prevErr && prevErr.kind === "notfound") throw prevErr; /* a real 404 is final */
+      if(prevErr && prevErr.kind === "ratelimit") sawRateLimit = true; /* remember it — it decides the final message */
       return fn().then(function(model){
         if(!model){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
         return model;
       });
     });
   });
-  return chain.then(function(model){ clearTimeout(slowTimer); return model; }, function(err){
+  return chain.then(function(model){
     clearTimeout(slowTimer);
+    lcCacheSet(username, model); /* success only — errors are never cached */
+    return model;
+  }, function(err){
+    clearTimeout(slowTimer);
+    if(err && err.kind === "notfound") throw err;
+    /* If any route was rate-limited and nothing succeeded, the honest,
+       actionable answer is the rate-limit message — not "blocked". */
+    if(sawRateLimit || (err && err.kind === "ratelimit")){
+      var rl = new Error("ratelimit"); rl.kind = "ratelimit"; throw rl;
+    }
     if(err && err.kind) throw err;
     var e = new Error("cors"); e.kind = "cors"; throw e;
   });
@@ -2198,7 +2230,7 @@ function generate(username, platform, isDemoClick){
   statusEl.appendChild(cancelBtn);
   var onSlow = function(){
     statusEl.dataset.slow = "1";
-    if(stepP) stepP.textContent = "Waking up the LeetCode service… it runs on a free server that naps between visits, so the first answer can take a few seconds. Your real numbers are on their way.";
+    if(stepP) stepP.textContent = "Waking up the LeetCode service… it runs on a free server that naps between visits, so a cold start can take up to half a minute. Hang tight — your real numbers are on their way.";
   };
   FETCHERS[platform](username, ctrl ? ctrl.signal : undefined, onSlow).then(function(model){
     if(token !== state.reqToken) return; /* superseded or cancelled */
@@ -2618,6 +2650,11 @@ var WrapStore = {
     if(!this.neon()){ cb({ entries: local, recent: local, source: "local" }); return; }
     var self = this, base = this.cfg.neonDataApiUrl.replace(/\/$/, "");
     var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,created_at";
+    /* Same board without headline_label — if the full select fails (e.g. the
+       column is missing / the schema cache is stale), retry with the lite
+       select before giving up to the local fallback. mapRow already treats
+       a missing headline_label as "". */
+    var colsLite = "select=platform,username,display_name,headline_stat,level,avatar_url,created_at";
     function get(path, jwt){
       return fetchWithTimeout(base + path, { headers: { "Authorization": "Bearer " + jwt } }, 9000)
         .then(function(r){ if(!r.ok) throw new Error("neon"); return r.json(); });
@@ -2627,11 +2664,14 @@ var WrapStore = {
         avatarUrl: r.avatar_url || "", heroValue: Number(r.headline_stat) || 0, heroLabel: r.headline_label || "",
         level: r.level || null, at: r.created_at ? new Date(r.created_at).getTime() : 0 };
     }
-    this.token().then(function(jwt){
+    function fetchBoard(jwt, selectCols){
       return Promise.all([
-        get("/wraps?" + cols + "&order=headline_stat.desc&limit=50", jwt),
-        get("/wraps?" + cols + "&order=created_at.desc&limit=24", jwt)
+        get("/wraps?" + selectCols + "&order=headline_stat.desc&limit=50", jwt),
+        get("/wraps?" + selectCols + "&order=created_at.desc&limit=24", jwt)
       ]);
+    }
+    this.token().then(function(jwt){
+      return fetchBoard(jwt, cols).catch(function(){ return fetchBoard(jwt, colsLite); });
     }).then(function(lists){
       if(!Array.isArray(lists[0]) || !Array.isArray(lists[1])) throw new Error("neon");
       cb({ entries: lists[0].map(mapRow), recent: lists[1].map(mapRow), source: "neon" });
