@@ -1379,6 +1379,13 @@ body{overflow-x:hidden;overflow-x:clip}
   DEVWRAPPED_DATA.storage.wrapsKey ("devwrapped.wraps.v1"), shape:
     { platform, username, displayName, avatarUrl, heroLabel,
       heroValue, level, at }   (at = epoch ms)
+  ORG ENCODING (existing columns only — the wraps table has no is_org
+  column): an organization row is stored with level = 0 (persons are
+  1–10, unknown is null) and its headline_label prefixed "ORG · ".
+  level = 0 is the durable sentinel: it survives even the lite board
+  select that omits headline_label. Board rendering treats level 0,
+  the "ORG · " prefix, an isOrg flag, or a runtime org-registry hit
+  as an organization and NEVER renders a LVL chip for it.
   A static browser page CANNOT write into a GitHub repo or any
   server by itself — localStorage is per-device/per-browser and is
   labelled as such in the UI. That is the honest static approach.
@@ -3754,11 +3761,33 @@ function addRecent(platform, username){
   row.hidden = recentSearches.length === 0;
 }
 var LOAD_STEPS = ["Fetching profile…", "Crunching the stats…", "Reading recent activity…", "Designing your Wrapped…"];
+var HOME_TITLE = document.title; /* captured at load, before any Wrapped render replaces it */
+/* Final-verification fix: a FAILED lookup must not leave the previous
+   person's story/results on screen — they sit directly under the
+   error and read as the new lookup's Wrapped (verified live with a
+   LeetCode 429). Every failure path in generate() calls this first:
+   results + story + action bar hide, the sample visual returns, the
+   story timer stops, the model is dropped (so downloads/shares can
+   no longer act on the stale wrap) and the tab title resets. The
+   success path never calls it and is unchanged. Returns true when a
+   previous Wrapped was actually on screen. */
+function clearStaleResults(){
+  var had = !!state.model;
+  clearTimeout(state.timer);
+  state.model = null; state.baseModel = null; state.yearModels = {}; state.slides = []; state.slideEls = {}; state.current = 0;
+  var res = $("results"); if(res) res.classList.remove("show");
+  var sl = $("storyLive"); if(sl) sl.classList.remove("show");
+  var hv = $("heroVisual"); if(hv) hv.style.display = "";
+  var ab = $("actionBar"); if(ab) ab.classList.remove("show");
+  document.body.classList.remove("has-actionbar");
+  document.title = HOME_TITLE;
+  return had;
+}
 function generate(username, platform, isDemoClick){
   username = cleanUsername(username, platform);
   if(platform === "linkedin"){ generateLinkedInManual(username); return; }
-  if(!username){ showStatus("<strong>Type a username first.</strong> Any public " + PLATFORMS[platform].label + " username works — yours or someone else's.", "error"); $("username").focus(); return; }
-  if(!/^[A-Za-z0-9_.-]+$/.test(username)){ showStatus("<strong>That does not look like a valid username.</strong> Letters, numbers, hyphens and underscores only.", "error"); return; }
+  if(!username){ clearStaleResults(); showStatus("<strong>Type a username first.</strong> Any public " + PLATFORMS[platform].label + " username works — yours or someone else's.", "error"); $("username").focus(); return; }
+  if(!/^[A-Za-z0-9_.-]+$/.test(username)){ clearStaleResults(); showStatus("<strong>That does not look like a valid username.</strong> Letters, numbers, hyphens and underscores only.", "error"); return; }
   $("username").value = username;
   var cacheKey = platform + ":" + username.toLowerCase();
   var cached = cacheGet(cacheKey);
@@ -3818,6 +3847,7 @@ function generate(username, platform, isDemoClick){
       showStatus("<strong>Live demo fetch failed, so here is clearly-labelled demo data instead.</strong> Nothing below was fetched.", "info");
       renderResults(demo);
     } else if(err.kind === "sochoices" && err.choices && err.choices.length){
+      clearStaleResults(); /* no wrap was produced — the previous one must not stand in for it */
       var chHtml = "<strong>That name matches a few Stack Overflow users — tap yours:</strong><div class=\"btn-grid\" style=\"margin-top:10px\">" +
         err.choices.map(function(c){ return '<button type="button" class="btn" data-so-pick="' + esc(c.id) + '">@' + esc(c.name) + " · " + fmt(c.rep) + " rep</button>"; }).join("") + "</div>";
       showStatus(chHtml, "info");
@@ -3825,6 +3855,9 @@ function generate(username, platform, isDemoClick){
         b.addEventListener("click", function(){ $("username").value = b.getAttribute("data-so-pick"); generate(b.getAttribute("data-so-pick"), "stackoverflow", false); });
       });
     } else {
+      /* Lookup failed: hide the previous Wrapped BEFORE showing the
+         error, so only the error + form remain (see clearStaleResults). */
+      var hadStale = clearStaleResults();
       var html = apiError(err.kind || "network", PLATFORMS[platform].label);
       if(err.kind === "ratelimit" && err.resetAt){
         html += " The quota resets around " + new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(err.resetAt) + ".";
@@ -3834,6 +3867,7 @@ function generate(username, platform, isDemoClick){
         html += "<br/><span>Tip: usernames can be pasted as a full profile URL, and spelling matters more than case. Or try a known profile:</span>" +
           '<div class="btn-grid" style="margin-top:10px">' + seeds.slice(0, 3).map(function(u){ return '<button type="button" class="btn" data-try-user="' + esc(u) + '">@' + esc(u) + "</button>"; }).join("") + "</div>";
       }
+      if(hadStale) html += "<br/><span>The previous Wrapped has been hidden — it belonged to the earlier lookup, not this one.</span>";
       showStatus(html, "error");
       document.querySelectorAll("[data-try-user]").forEach(function(b){
         b.addEventListener("click", function(){ $("username").value = b.getAttribute("data-try-user"); generate(b.getAttribute("data-try-user"), platform, false); });
@@ -4199,6 +4233,29 @@ function mascotSVG(level, size){
     '<circle cx="47" cy="63" r="3.6" fill="#101014"/><circle cx="73" cy="63" r="3.6" fill="#101014"/>' +
     '<path d="M53 74q7 6 14 0" stroke="#101014" stroke-width="3" fill="none" stroke-linecap="round"/>' + acc + "</svg>";
 }
+/* ---------------- Organization registry (leaderboard leak guard) ----------------
+   Stored wrap rows carry org-ness ONLY via the level = 0 sentinel /
+   "ORG · " headline_label prefix (see the storage docs in the head
+   comment) — but rows written before that convention existed can
+   still hold a person's level for an organization (verified live:
+   @facebook rendered "LVL 2 · Coder" on the board). So every code
+   path that LEARNS a profile is an org — a fresh wrap (recordWrap),
+   a live seed fetch (SeedBoard), a stored row carrying the sentinel
+   — registers it here, and board rendering consults this registry
+   plus the row's own markers. Org-ness is sticky: once any source
+   proves a platform+username is an org, its board entry can never
+   render a level, personality or Dev Sign again. */
+var ORG_KEYS = {};
+function orgKey(platform, username){ return platform + ":" + String(username || "").toLowerCase(); }
+function noteOrg(platform, username){ if(platform && username) ORG_KEYS[orgKey(platform, username)] = 1; }
+function isOrgEntry(e){
+  if(!e) return false;
+  if(e.isOrg) return true;
+  if(e.level === 0) return true; /* stored-row ORG sentinel */
+  var hl = e.heroLabel || e.headline_label || "";
+  if(/^ORG\s*·/.test(hl)) return true; /* stored-row ORG marker */
+  return !!ORG_KEYS[orgKey(e.platform, e.username)];
+}
 /* ---------------- Wrap store: local today, Neon Data API when configured ----------------
    Adapter contract: add(entry), loadLocal(), loadBoard(cb). Neon mode turns on
    only when DEVWRAPPED_DATA.storage.neonDataApiUrl is set — public REST URL +
@@ -4244,12 +4301,17 @@ var WrapStore = {
      row (2xx) — anything else rejects so callers stay honest. */
   insertNeon: function(entry){
     var self = this;
+    /* ORG rows persist org-ness in existing columns only: level = 0
+       sentinel + "ORG · " headline_label prefix (see isOrgEntry). */
+    var orgRow = !!entry.isOrg || entry.level === 0;
+    var hl = entry.heroLabel || "";
+    if(orgRow && !/^ORG\s*·/.test(hl)) hl = "ORG · " + hl;
     return this.token().then(function(jwt){
       return fetchWithTimeout(self.cfg.neonDataApiUrl.replace(/\/$/, "") + "/wraps", {
         method: "POST",
         headers: { "Authorization": "Bearer " + jwt, "Content-Type": "application/json", "Prefer": "return=minimal" },
         body: JSON.stringify({ platform: entry.platform, username: entry.username, display_name: entry.displayName || entry.username,
-          headline_stat: entry.heroValue, headline_label: entry.heroLabel || "", level: entry.level, avatar_url: entry.avatarUrl || "", location: entry.location || null, college: entry.college || null })
+          headline_stat: entry.heroValue, headline_label: hl, level: orgRow ? 0 : entry.level, avatar_url: entry.avatarUrl || "", location: entry.location || null, college: entry.college || null })
       }, 9000).then(function(r){ if(!r.ok) throw new Error("neon insert HTTP " + r.status); return true; });
     });
   },
@@ -4309,7 +4371,7 @@ var WrapStore = {
        device-only board when a cached board exists. */
     try {
       var raw0 = localStorage.getItem("devwrapped.boardCache.v1"), hit0 = raw0 ? JSON.parse(raw0) : null;
-      if(hit0 && Array.isArray(hit0.entries) && hit0.entries.length) cb({ entries: hit0.entries, recent: hit0.recent || hit0.entries, source: "cache", refreshing: true, neonConfigured: true });
+      if(hit0 && Array.isArray(hit0.entries) && hit0.entries.length){ hit0.entries.forEach(function(e){ if(isOrgEntry(e)) noteOrg(e.platform, e.username); }); cb({ entries: hit0.entries, recent: hit0.recent || hit0.entries, source: "cache", refreshing: true, neonConfigured: true }); }
     } catch(e){}
     var self = this, base = this.cfg.neonDataApiUrl.replace(/\/$/, "");
     var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,location,college,created_at";
@@ -4323,9 +4385,16 @@ var WrapStore = {
         .then(function(r){ if(!r.ok) throw new Error("neon"); return r.json(); });
     }
     function mapRow(r){
+      /* level must NOT go through `|| null` — 0 is the ORG sentinel
+         and has to survive the round-trip. The "ORG · " prefix is
+         stripped for display; org-ness rides on isOrg + the registry. */
+      var lv = (r.level === null || r.level === undefined || r.level === "") ? null : Number(r.level);
+      var hl = r.headline_label || "";
+      var org = lv === 0 || /^ORG\s*·/.test(hl);
+      if(org) noteOrg(r.platform, r.username);
       return { platform: r.platform, username: r.username, displayName: r.display_name || r.username,
-        avatarUrl: r.avatar_url || "", heroValue: Number(r.headline_stat) || 0, heroLabel: r.headline_label || "",
-        level: r.level || null, location: r.location || "", college: r.college || "", at: r.created_at ? new Date(r.created_at).getTime() : 0 };
+        avatarUrl: r.avatar_url || "", heroValue: Number(r.headline_stat) || 0, heroLabel: org ? hl.replace(/^ORG\s*·\s*/, "") : hl,
+        level: lv, isOrg: org, location: r.location || "", college: r.college || "", at: r.created_at ? new Date(r.created_at).getTime() : 0 };
     }
     function fetchBoard(jwt, selectCols){
       return Promise.all([
@@ -4358,6 +4427,7 @@ var WrapStore = {
       try {
         var raw = localStorage.getItem("devwrapped.boardCache.v1"), hit = raw ? JSON.parse(raw) : null;
         if(hit && Array.isArray(hit.entries) && hit.entries.length){
+          hit.entries.forEach(function(e){ if(isOrgEntry(e)) noteOrg(e.platform, e.username); });
           cb({ entries: hit.entries, recent: hit.recent || hit.entries, source: "cache", neonConfigured: true });
           return;
         }
@@ -4369,15 +4439,19 @@ var WrapStore = {
 
 function recordWrap(m){
   if(m.isDemo) return;
-  /* Orgs are stored with NO level (cycle-4 #1) — a board row for an
-     organization must never wear a person's LVL chip. */
+  /* Orgs are stored with the level = 0 ORG sentinel (never a person's
+     level, never bare null — null reads as "unknown" and let a legacy
+     row's level win the board merge; 0 is unambiguous). The wrap also
+     registers the org so any older stored row for the same account
+     loses its level on the board from this moment on. */
+  if(m.isOrg) noteOrg(m.platform, m.username);
   var lv = m.isOrg ? null : (m.level || levelFor(m));
   if(lv) m.level = lv;
   /* WrapStore.add returns a promise that settles after the Neon insert
      (incl. its one retry) — re-render the board only then, so a fresh
      wrap actually appears on the global board instead of racing it. */
   var p = WrapStore.add({ platform: m.platform, username: m.username, displayName: m.displayName, avatarUrl: safeAvatarUrl(m.avatarUrl),
-    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv ? lv.level : null, location: m.location || "", college: m.college || "", at: Date.now() });
+    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: m.isOrg ? 0 : (lv ? lv.level : null), isOrg: !!m.isOrg, location: m.location || "", college: m.college || "", at: Date.now() });
   if(p && typeof p.then === "function") p.then(function(){ renderLeaderboard(); }, function(){ renderLeaderboard(); });
   else renderLeaderboard();
 }
@@ -4408,6 +4482,11 @@ var SeedBoard = {
   push: function(entry){
     if(!entry || !entry.username || !PLATFORMS[entry.platform]) return;
     if(!(Number(entry.heroValue) > 0)) return; /* zero-stat seeds are junk rows — hidden, never ranked */
+    /* A live seed fetch that proves an org (GitHub Organization,
+       Dev.to organization) registers it — the board then strips the
+       level from ANY row for that account, including legacy stored
+       wraps that still carry one. */
+    if(isOrgEntry(entry)){ entry.isOrg = true; noteOrg(entry.platform, entry.username); }
     var k = entry.platform + ":" + String(entry.username).toLowerCase();
     for(var i = 0; i < this.entries.length; i++){
       if(this.entries[i].platform + ":" + String(this.entries[i].username).toLowerCase() === k) return;
@@ -4440,7 +4519,7 @@ var SeedBoard = {
         ], heroStat: { label: "stars received across your public repos", value: stars }, activity: null };
         var ghCollege = (user.company && /university|college|institute|school|iit|nit\b/i.test(user.company)) ? String(user.company).replace(/^@\S+\s*/, "").trim() : "";
         self.push({ platform: "github", username: user.login, displayName: user.name || user.login, avatarUrl: safeAvatarUrl(user.avatar_url || ""),
-          heroLabel: mini.heroStat.label, heroValue: stars, level: user.type === "Organization" ? null : self.levelOf(mini), location: user.location || "", company: user.company || "", college: ghCollege, at: 0 });
+          heroLabel: mini.heroStat.label, heroValue: stars, level: user.type === "Organization" ? null : self.levelOf(mini), isOrg: user.type === "Organization", location: user.location || "", company: user.company || "", college: ghCollege, at: 0 });
       }).catch(function(){}));
     });
     /* the delayed GitHub wave lands after the main queue — re-save the
@@ -4522,7 +4601,7 @@ var SeedBoard = {
           var hero = reactions > 0 ? { label: "reactions on Dev.to articles", value: reactions } : { label: "articles published on Dev.to", value: articles.length };
           var mini = { platform: "devto", summary: [ { label: "Articles published", value: String(articles.length) } ], heroStat: hero };
           self.push({ platform: "devto", username: user.username, displayName: user.name || user.username, avatarUrl: safeAvatarUrl(user.profile_image || ""),
-            heroLabel: hero.label, heroValue: hero.value, level: user.type_of === "organization" ? null : self.levelOf(mini), location: user.location || "", at: 0 });
+            heroLabel: hero.label, heroValue: hero.value, level: user.type_of === "organization" ? null : self.levelOf(mini), isOrg: user.type_of === "organization", location: user.location || "", at: 0 });
         });
       }).catch(function(){}));
     });
@@ -4576,17 +4655,26 @@ var boardTab = null;   /* null = auto-pick the fullest board */
 var lastBoard = null;  /* last WrapStore.loadBoard result */
 var PLATFORM_ORDER = ["github", "gitlab", "leetcode", "codeforces", "stackoverflow", "devto", "linkedin"];
 function mergedBoardEntries(){
-  var best = {};
+  var best = {}, orgKeys = {};
   function offer(e, isSeed){
     if(!e || !e.username || !PLATFORMS[e.platform]) return;
     var k = e.platform + ":" + String(e.username).toLowerCase();
+    /* Org-ness is sticky across sources: if ANY candidate row for
+       this account is an org (sentinel, marker, flag or registry),
+       the merged winner is an org too — a legacy stored row with a
+       person's level can never out-rank that fact. */
+    if(isOrgEntry(e)) orgKeys[k] = 1;
     var cur = best[k];
     if(!cur || e.heroValue > cur.heroValue || (e.heroValue === cur.heroValue && cur.seed && !isSeed)) best[k] = e;
   }
   SeedBoard.entries.forEach(function(e){ if(Number(e.heroValue) > 0) offer(e, true); });
   if(lastBoard) (lastBoard.entries || []).forEach(function(e){ offer(e, false); });
   var byPlat = {};
-  Object.keys(best).forEach(function(k){ var e = best[k]; (byPlat[e.platform] = byPlat[e.platform] || []).push(e); });
+  Object.keys(best).forEach(function(k){
+    var e = best[k];
+    if(orgKeys[k] && !e.isOrg) e = Object.assign({}, e, { isOrg: true, level: 0 });
+    (byPlat[e.platform] = byPlat[e.platform] || []).push(e);
+  });
   /* Single sort source for every view (All boards + single tabs + college
        rank): headline stat desc, then username A→Z as a stable tiebreak —
        so tied profiles (e.g. Stack Overflow legends) can never swap
@@ -4604,6 +4692,13 @@ function avaHTML(e, cls){
 }
 function entryName(e){ return (e.displayName && e.displayName !== e.username) ? e.displayName : "@" + e.username; }
 function lvlChipHTML(e){
+  /* Final-verification guard: an org row renders an ORG chip, NEVER
+     a LVL chip — checked before the level so no stored level value
+     (legacy rows included) can leak through. isOrgEntry covers the
+     level = 0 sentinel, the "ORG · " marker, the isOrg flag and the
+     runtime registry, so @facebook on GitHub (and GitLab groups /
+     Dev.to orgs) can never show a level here. */
+  if(isOrgEntry(e)) return '<span class="lvl-chip" style="background:var(--ink);color:var(--paper)">ORG</span>';
   if(!e.level) return "";
   var lv = LEVELS[Math.max(1, Math.min(10, e.level)) - 1];
   return '<span class="lvl-chip" style="background:' + lv.color + '">LVL ' + e.level + " · " + esc(lv.name) + "</span>";
@@ -5723,6 +5818,7 @@ function generateLinkedInManual(rawSlug){
     if(!isNaN(v) && v > 0) summary.push({ label: f[0], value: fmt(v) });
   });
   if(!summary.length){
+    clearStaleResults(); /* no wrap produced — don't leave a previous one standing under the error */
     showStatus("<strong>LinkedIn keeps profile stats behind a login — there is no public API to fetch them.</strong> Type in your own numbers (from your LinkedIn dashboard) and we will wrap exactly those, clearly labelled self-reported. Nothing is invented for you.", "error");
     return;
   }
