@@ -1279,6 +1279,70 @@ body{overflow-x:hidden;overflow-x:clip}
 :root[data-theme="dark"] .tab-new,:root[data-theme="dark"] .demo-badge{color:#101014}
 :root[data-theme="dark"] .platform-tabs [role="tab"] .pdot{color:#101014} /* pastel inline chip bg stays light — text must stay dark */
 
+/* ============================================================
+   v9 — cycle-3 fixes (2026-12-01, live-verification defects):
+   nav solidity, wish sticker, BA slider type, story contrast
+   pins, Study Buddy full frame, challenge ID, board SWR hint.
+   ============================================================ */
+/* #9 · NAV: solid in BOTH themes — the old dark rule was
+   rgba(23,19,16,.94), so results text ghosted through the sticky
+   bar. Opaque paper colour, no blur, both themes. */
+:root .site-head,:root[data-theme="dark"] .site-head{background:var(--paper);background-color:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* #4 · WISH MODAL: the FOR 2027 sticker sat at top:-14px and was
+   clipped by the modal's own overflow. It now lives inside the
+   box, clear of the close button, with headroom above the title. */
+.wish-modal{padding-top:46px}
+.wish-sticker{top:12px;right:66px}
+/* #3 · BA SLIDERS (README cards + LinkedIn teaser): layers get
+   clear space under the BEFORE/AFTER tags and real wrapping —
+   long names, URLs and markdown lines wrap instead of clipping
+   mid-word; tags/handles stack above the text. */
+.ba-wrap{height:230px}
+.ba-layer{padding:38px 14px 12px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.ba-tag{z-index:4}
+.ba-handle{z-index:5}
+/* #6 · STUDY BUDDY: the frame matches the 700×470 screenshots
+   exactly and uses contain — the full screenshot width always
+   shows; headlines can never crop at the edges again. */
+.sb-shot{background:var(--surface-2)}
+.sb-shot img{aspect-ratio:700/470;object-fit:contain;background:var(--surface-2)}
+/* #5 · STORY CONTRAST: slides are fixed vivid posters in both
+   themes. Every slide-internal colour that read var(--ink*) —
+   light in dark mode — is pinned to its dark-on-light value, so
+   dark mode can no longer produce white-on-white pills or
+   washed-out headlines. The blue theme also ends lighter, and
+   the big number gets a light halo for separation. */
+.slide{color:#101014}
+.slide .big{color:#0B0B0E;text-shadow:0 2px 0 rgba(255,255,255,.5),0 0 26px rgba(255,255,255,.35)}
+.slide-head{background:#FFFDF7;color:#101014}
+.slide-head .sh-name{color:#101014}
+.slide-head .sh-sub{color:#3E3E46}
+.slide-head .sh-plat{background:#101014;color:#F4F1EA}
+.sticker{background:#101014;color:#FFF6DE;border-color:#101014}
+.flame-badge{background:#101014;color:#FFF6DE}
+.medallion .med-core{background:#101014;color:#FFF6DE}
+.stat-chip{background:#FFFDF7;color:#101014}
+.stat-chip small{color:#3E3E46}
+.badge-chip,.diff-row,.slide .langrow{color:#101014}
+.postermini .pm-k{color:#1D4ED8}
+.postermini .pm-lab{color:#3E3E46}
+.repocard .rc-label{color:#6E6E78}
+.viz .legend{color:rgba(16,16,20,.78)}
+.th-0{background:linear-gradient(160deg,#A8DCFF,#5B93FF)}
+/* #7 · CHALLENGE ID chip + labelled delete-form fields */
+.chal-id{font-family:var(--font-mono);font-size:12px;font-weight:700;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
+.chal-id-static{cursor:default}
+.chal-delete-form label{flex:1 1 180px;display:grid;gap:5px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);min-width:min(210px,100%)}
+.chal-delete-form label input{width:100%;text-transform:none;letter-spacing:0;font-family:var(--font-body)}
+/* #8 · BOARD refreshing hint: subtle, never an alarm */
+#boardNote.refreshing{opacity:.78}
+#boardNote.refreshing::before{content:"↻ ";font-weight:700}
+@media(max-width:560px){
+  .wish-sticker{right:60px;font-size:12px;padding:4px 10px}
+  .ba-wrap{height:238px}
+}
+
+
 </style>
 
 <!--
@@ -1688,9 +1752,9 @@ body{overflow-x:hidden;overflow-x:clip}
     <div class="chal-grid" id="challengeFeed" style="margin-top:18px" aria-live="polite"></div>
     <p class="board-note" id="challengeNote"></p>
     <form class="chal-delete-form" id="chalDeleteForm" novalidate>
-      <span class="chal-delete-label">Sent a challenge from another browser? Delete it with its code:</span>
-      <input id="chalDelId" type="text" inputmode="numeric" placeholder="Challenge ID" aria-label="Challenge ID"/>
-      <input id="chalDelCode" type="text" placeholder="Delete code" aria-label="Delete code" autocomplete="off"/>
+      <span class="chal-delete-label">Sent a challenge from another browser? Delete it here — both values are printed on the challenge card above:</span>
+      <label>Challenge ID (the “ID #…” on the card)<input id="chalDelId" type="text" inputmode="numeric" placeholder="e.g. 12" aria-label="Challenge ID"/></label>
+      <label>Delete code (shown on your own card)<input id="chalDelCode" type="text" placeholder="Delete code" aria-label="Delete code" autocomplete="off"/></label>
       <button class="btn" type="submit">Delete</button>
       <span class="chal-delete-msg" id="chalDeleteMsg" role="status" aria-live="polite"></span>
     </form>
@@ -3843,6 +3907,14 @@ var WrapStore = {
   loadBoard: function(cb){
     var local = this.loadLocal();
     if(!this.neon()){ cb({ entries: local, recent: local, source: "local", neonConfigured: false }); return; }
+    /* Stale-while-revalidate (cycle-3 #8): paint the last good global
+       board IMMEDIATELY, then call back again with the fresh board.
+       A slow or blipping Neon must never flash a collapsed
+       device-only board when a cached board exists. */
+    try {
+      var raw0 = localStorage.getItem("devwrapped.boardCache.v1"), hit0 = raw0 ? JSON.parse(raw0) : null;
+      if(hit0 && Array.isArray(hit0.entries) && hit0.entries.length) cb({ entries: hit0.entries, recent: hit0.recent || hit0.entries, source: "cache", refreshing: true, neonConfigured: true });
+    } catch(e){}
     var self = this, base = this.cfg.neonDataApiUrl.replace(/\/$/, "");
     var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,location,college,created_at";
     /* Same board without headline_label — if the full select fails (e.g. the
@@ -4240,8 +4312,11 @@ function drawBoard(){
     note.textContent = src === "neon"
       ? "Global board (Neon) — same for every visitor. Featured profiles fetched live; a failed fetch is hidden, never faked."
       : (src === "cache"
-        ? "Global board unreachable just now — showing the last board this device loaded; it refreshes when Neon responds."
-        : "Global board unreachable just now — showing this device only; entries join the global board when it responds.");
+        ? "Global board (Neon) — showing the last loaded board while it refreshes…"
+        : (lastBoard && lastBoard.neonConfigured
+          ? "Couldn't reach the global board just now — showing this device's wraps; they join the global board when it responds."
+          : "Wraps you generate appear on this board."));
+    note.classList.toggle("refreshing", src === "cache");
   }
   [wall, podium, groups].forEach(function(host){ if(host) host.querySelectorAll("[data-board-user]").forEach(wireBoardTap); });
   /* .b-chal is a real <button> now (N2) — native Enter/Space activation,
@@ -5367,7 +5442,7 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
     function add(cat){ if(!byKey[cat.key]){ byKey[cat.key] = cat; cats.push(cat); } return byKey[cat.key]; }
     add({ key: "hero", label: "Headline stat", aVal: A.heroStat.value, bVal: B.heroStat.value, aDisp: fmt(A.heroStat.value), bDisp: fmt(B.heroStat.value) });
     var la = levelFor(A), lb = levelFor(B);
-    add({ key: "level", label: "DevWrapped level", aVal: la.level * 10000000 + la.xp, bVal: lb.level * 10000000 + lb.xp, aDisp: "Level " + la.level + " · " + la.name, bDisp: "Level " + lb.level + " · " + lb.name });
+    add({ key: "level", label: "DevWrapped level", aVal: la.level, bVal: lb.level, aDisp: "Level " + la.level + " · " + la.name, bDisp: "Level " + lb.level + " · " + lb.name }); /* LEVEL ONLY: an XP tiebreak inside the same level must read as a Draw, never a win (cycle-3 #1) */
     function scan(m, side){
       (m.summary || []).forEach(function(row){
         var n = cmpNum(row.value);
@@ -5423,9 +5498,10 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
       if(win === "a") winsA++; else if(win === "b") winsB++;
       return '<div class="cmp-row"><span class="cmp-val' + (win === "a" ? " win" : "") + '">' + esc(c.aDisp) + '</span><span class="cmp-lab">' + esc(c.label) + (win === "" ? " · Draw" : "") + '</span><span class="cmp-val r' + (win === "b" ? " win" : "") + '">' + esc(c.bDisp) + "</span></div>";
     }).join("");
+    var draws = sel.length - winsA - winsB;
     var verdict = winsA === winsB
-      ? "Dead heat — " + winsA + " categor" + (winsA === 1 ? "y" : "ies") + " each across " + sel.length + " compared. Toggle categories for a rematch."
-      : "@" + (winsA > winsB ? A.username : B.username) + " (" + PLATFORMS[(winsA > winsB ? A : B).platform].label + ") takes it — " + Math.max(winsA, winsB) + " of " + sel.length + " categories.";
+      ? "Dead heat — " + winsA + " categor" + (winsA === 1 ? "y" : "ies") + " each" + (draws ? ", " + draws + " drawn" : "") + " across " + sel.length + " compared. Drawn categories count for neither side."
+      : "@" + (winsA > winsB ? A.username : B.username) + " (" + PLATFORMS[(winsA > winsB ? A : B).platform].label + ") takes it — " + Math.max(winsA, winsB) + " of " + sel.length + " categories" + (draws ? " (" + draws + " drawn)" : "") + ".";
     gridEl.innerHTML = head + rows + '<div class="cmp-verdict">' + esc(verdict) + "</div>";
     gridEl.hidden = false;
   }
@@ -5631,6 +5707,7 @@ function renderChallenges(){
       var mine = !!toks[key];
       return '<article class="chal-card"><div class="chal-vs">@' + esc(c.fromUsername) + " <small>" + esc(PLATFORMS[c.fromPlatform] ? PLATFORMS[c.fromPlatform].label : c.fromPlatform) + '</small> ⚔ → @' + esc(c.toUsername) + " <small>" + esc(PLATFORMS[c.toPlatform] ? PLATFORMS[c.toPlatform].label : c.toPlatform) + '</small></div><p>' + esc(c.message) + '</p>' +
         '<div class="chal-meta"><small>' + esc(when) + ' · <a href="' + esc(challengeLinkFor(c.fromPlatform, c.fromUsername)) + '">Duel link</a></small>' +
+        (c.id != null ? '<button type="button" class="chal-id" data-copy-id="' + esc(String(c.id)) + '" title="Copy the challenge ID — you need it with the delete code to delete from another browser">ID #' + esc(String(c.id)) + ' ⧉</button>' : '<span class="chal-id chal-id-static">On this device only</span>') +
         (days !== null ? '<span class="chal-exp">⏳ expires in ' + days + "d</span>" : "") +
         (mine ? '<span class="chal-code">your delete code: ' + esc(toks[key]) + '</span><button type="button" class="chal-del" data-chal-del="' + esc(key) + '">Delete</button>' : "") +
         "</div></article>";
@@ -5648,6 +5725,9 @@ function renderChallenges(){
           else showToast("Delete failed — the board could not be reached. Nothing was deleted; try again.");
         });
       });
+    });
+    feed.querySelectorAll("[data-copy-id]").forEach(function(b){
+      b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy-id"), "Challenge ID copied — paste it into the delete form below with your delete code."); });
     });
     if(note) note.textContent = res.source === "neon"
       ? "Public board (Neon) — same wall for everyone. Challenges expire after 30 days."
@@ -5881,13 +5961,16 @@ function wireBA(wrap){
 document.querySelectorAll(".ba-wrap").forEach(wireBA);
 /* ---------- README studio ---------- */
 var README_DEMO = { name: "Ada Lovelace (demo)", username: "ada-demo", avatar: "", topLanguage: "JavaScript", stars: "1,240", followers: "860", repos: "42", heroValue: "1,240", heroLabel: "stars received across your public repos", level: "5 · Craftsman", sign: "The Weaver", personality: "Steady Shipper", langs: [{ name: "JavaScript", pct: 54 }, { name: "Python", pct: 28 }, { name: "CSS", pct: 18 }], streak: 12, isDemo: true };
+var lastGithubProfile = null; /* cycle-3 #2: the last real GitHub wrap owns the README studio for the whole session — a later LeetCode/Codeforces/etc. wrap must never revert the cards to the demo */
 function readmeProfile(){
   var m = state.model;
   if(m && m.platform === "github" && !m.isDemo && !m.isYearView){
     var get = function(label){ var row = (m.summary || []).filter(function(r){ return r.label.indexOf(label) !== -1; })[0]; return row ? row.value : "—"; };
     var lv = m.level || levelFor(m), sg = devSignFor(m);
-    return { name: m.displayName, username: m.username, avatar: safeAvatarUrl(m.avatarUrl) || ("https://github.com/" + encodeURIComponent(m.username) + ".png"), topLanguage: (m.languages && m.languages[0]) ? m.languages[0].name : "—", stars: get("Stars received"), followers: get("Followers"), repos: get("Public repositories"), heroValue: fmt(m.heroStat.value), heroLabel: m.heroStat.label, level: lv.level + " · " + lv.name, sign: sg.name, personality: m.personality.name, langs: m.languages || [], streak: (m.activity && m.activity.streak) || 0, isDemo: false };
+    lastGithubProfile = { name: m.displayName, username: m.username, avatar: safeAvatarUrl(m.avatarUrl) || ("https://github.com/" + encodeURIComponent(m.username) + ".png"), topLanguage: (m.languages && m.languages[0]) ? m.languages[0].name : "—", stars: get("Stars received"), followers: get("Followers"), repos: get("Public repositories"), heroValue: fmt(m.heroStat.value), heroLabel: m.heroStat.label, level: lv.level + " · " + lv.name, sign: sg.name, personality: m.personality.name, langs: m.languages || [], streak: (m.activity && m.activity.streak) || 0, isDemo: false };
+    return lastGithubProfile;
   }
+  if(lastGithubProfile) return lastGithubProfile;
   return README_DEMO;
 }
 function fillTpl(md, prof){
