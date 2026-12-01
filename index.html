@@ -54,16 +54,22 @@
 {"@type":"Organization","name":"Developer Wrapped","url":"https://vidipidi.github.io/devwrapped2026/","logo":"https://vidipidi.github.io/devwrapped2026/assets/icon-512.png"},
 {"@type":"WebApplication","name":"Developer Wrapped","alternateName":["GitHub Wrapped","LeetCode Wrapped","Codeforces Wrapped","Dev Wrapped","Coding Wrapped 2026","Developer Year in Review"],"url":"https://vidipidi.github.io/devwrapped2026/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","keywords":"github wrapped, leetcode wrapped, developer wrapped, codeforces wrapped, year in code, developer year in review, github year in review, coding wrapped 2026, programmer wrapped, spotify wrapped for developers, dev wrapped","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":"GitHub Wrapped generator, GitLab Wrapped generator, LeetCode Wrapped generator, Codeforces Wrapped generator, Stack Overflow Wrapped generator, Dev.to Wrapped generator, developer year in review, coding streaks and top languages, per-platform developer leaderboards, 2027 wish board, downloadable poster PNG, story PNG and Developer ID card, LinkedIn / X / WhatsApp sharing"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is Developer Wrapped?","acceptedAnswer":{"@type":"Answer","text":"Developer Wrapped is a free year-in-review generator for developers. Enter a public GitHub, GitLab or LeetCode username and it builds a shareable story, poster and Developer ID card from your public stats — commits, streaks, top languages, solved problems and your coding personality."}},
-{"@type":"Question","name":"Is Developer Wrapped free? Do I need to log in?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free and there is no login. Developer Wrapped only reads public profile data from the GitHub, GitLab and LeetCode public APIs, so a username is all it needs. Never enter your password anywhere."}},
-{"@type":"Question","name":"What stats does my Wrapped include?","acceptedAnswer":{"@type":"Answer","text":"For GitHub and GitLab: public repositories, stars received, top languages, followers, most-starred project and recent public activity, including active days and a coding personality. For LeetCode: problems solved (Easy, Medium, Hard), ranking, submission streak and total active days."}},
-{"@type":"Question","name":"How do I share my Wrapped on LinkedIn?","acceptedAnswer":{"@type":"Answer","text":"After generating your Wrapped, download the poster or ID card PNG, then use the Share on LinkedIn button. It copies a ready-made post with your headline stats, the DevWrapped 2026 brand credit and hashtags, and opens LinkedIn's share dialog so you can paste, attach the image and post."}},
-{"@type":"Question","name":"Is my data stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"Stats are computed in your browser and images are built locally on a canvas — no account, no tracking. The only thing stored is your public leaderboard entry (the username wrapped, its headline stat and level) in the global board database, so every visitor sees the same ranking."}},
+{"@type":"Question","name":"How does it work?","acceptedAnswer":{"@type":"Answer","text":"Pick a platform, type any public username, press Unwrap. Story, poster and ID card in about ten seconds — no sign-up."}},
+{"@type":"Question","name":"What is Developer Wrapped?","acceptedAnswer":{"@type":"Answer","text":"Spotify Wrapped, but for code: a tap-through story, poster and ID card built from your public stats."}},
+{"@type":"Question","name":"Is it free? Do I need to log in or connect my account?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, no login, no account connection. Public APIs only, so a username is all it needs. Never type your platform password into any Wrapped tool — there is deliberately no password field here."}},
+{"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"GitHub, GitLab, LeetCode, Codeforces, Stack Overflow (numeric ID or profile URL) and Dev.to — each with its own leaderboard. LinkedIn runs in manual mode: you type your numbers, labelled self-reported."}},
 {"@type":"Question","name":"Is there a GitHub Wrapped?","acceptedAnswer":{"@type":"Answer","text":"GitHub does not publish an official Wrapped. Developer Wrapped builds your GitHub Wrapped for you from your public GitHub data — repositories, stars received, top languages, followers and recent activity — as a story, poster and ID card, free with no login."}},
 {"@type":"Question","name":"Is there a LeetCode Wrapped or Codeforces Wrapped?","acceptedAnswer":{"@type":"Answer","text":"Yes — the same generator wraps LeetCode (problems solved, Easy/Medium/Hard split, ranking and streaks) and Codeforces (rating, rank and problems solved), plus GitLab, Stack Overflow and Dev.to. Each platform has its own leaderboard, ranked by that platform's headline stat."}},
-{"@type":"Question","name":"What is the 2027 Wish Board?","acceptedAnswer":{"@type":"Answer","text":"The Wish Board is a wall where you drop a short message for your future self in 2027 — a goal, a promise or a note to next year's you. Open the wish popup, write your message with an optional name, and it appears on the board, newest first. Wishes are stored on the public board for everyone to read; only if the board cannot be reached are they kept in your browser on this device instead, and the note under the board always states exactly which."}},
-{"@type":"Question","name":"Can I see my Wrapped for previous years?","acceptedAnswer":{"@type":"Answer","text":"Yes — after generating a Wrapped, the year switcher above your results rebuilds any earlier year back to account creation from date-stamped public data only: repositories and projects created that year on GitHub and GitLab, Codeforces submissions and rating changes with your year-end rating, LeetCode per-day submission counts (active days and submissions, not unique solved), Dev.to articles published that year, and Stack Overflow questions and answers posted that year. Stats a platform cannot prove for a past year are marked not available, never estimated."}},
-{"@type":"Question","name":"Does Developer Wrapped update for the new year automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. The wrap year is read from your device's date at load, so every January the site rolls to the new year by itself — hero, story, posters, ID card, share text and page title — while previous years stay available in the year switcher and the leaderboard and wish board keep their history."}}
+{"@type":"Question","name":"What is the 2027 Wish Board?","acceptedAnswer":{"@type":"Answer","text":"Drop a short message for your 2027 self — it pins to the public board, newest first. If the board can't be reached, it stays in this browser instead, and the note under the board says which."}},
+{"@type":"Question","name":"How accurate are the stats?","acceptedAnswer":{"@type":"Answer","text":"Counts, stars, languages and solve counts come straight from the public APIs — exact for public data. Commits, active days and streaks come from your recent public activity feed (the APIs cap it), so read them as recent activity, not a lifetime audit. Private repos are never counted."}},
+{"@type":"Question","name":"Can I see my Wrapped for previous years?","acceptedAnswer":{"@type":"Answer","text":"Yes — after generating a Wrapped, use the year switcher above your results to jump to any year back to when the account was created. Each past year is rebuilt live from date-stamped public data only: GitHub and GitLab repositories/projects created that year and their languages; Codeforces submissions and rating changes (including your rating at that year's end); LeetCode per-day submission counts — active days and submissions, since LeetCode does not publish unique solved counts per year; Dev.to articles published that year; Stack Overflow questions and answers posted that year. What a platform cannot prove for a past year — GitHub commits, for example, whose public events feed only covers about 90 days — is marked not available, never estimated. Wraps generated on this site are also stored on the global leaderboard, so from next year onward real stored year-over-year comparisons will exist."}},
+{"@type":"Question","name":"Does the site roll over to the new year by itself?","acceptedAnswer":{"@type":"Answer","text":"Yes. The wrap year is read from your device's date at load, so every 1 January the whole site rolls over by itself. Previous years stay in the switcher; boards keep their history."}},
+{"@type":"Question","name":"How do I share my Wrapped on LinkedIn?","acceptedAnswer":{"@type":"Answer","text":"Download the poster or ID card, then press “Share on LinkedIn” — it copies a ready-made post from your real stats and opens LinkedIn's dialog. Paste, attach, post. Same flow for X and WhatsApp."}},
+{"@type":"Question","name":"Why does LeetCode sometimes fail?","acceptedAnswer":{"@type":"Answer","text":"Your LeetCode username is sent to leetcode.com; if your browser blocks that, it is sent to the public alfa-leetcode-api relay (alfa-leetcode-api.onrender.com) as a fallback. Nothing else is sent. Some browsers and regions block the direct cross-origin call to leetcode.com — that is exactly when the relay fallback kicks in, so most blocked lookups still succeed with real numbers. The relay is a public service that can be slow to wake up (up to ~30 seconds) and can rate-limit; if the relay rate-limits, you'll see a message saying so (try again in about an hour). Only if both the direct call and the relay fail do you get an honest error — numbers are never invented. Successful lookups are cached in your browser for 24 hours."}},
+{"@type":"Question","name":"What are the story games, challenges and paper planes?","acceptedAnswer":{"@type":"Answer","text":"Story slides play back: guess your headline number, tap to reveal, answer a data-settled poll (Skip toggle under the story). Challenges fold into a paper plane and land on the public board with a duel link — opening one re-fetches the challenger's stats live and opens the duel in Compare."}},
+{"@type":"Question","name":"How do the location and college leaderboards work?","acceptedAnswer":{"@type":"Answer","text":"Locations come only from public profile fields — never invented; profiles without one appear only under \"All\". College is self-declared, or read from a public field that names a university (Codeforces organization, GitHub company) and labelled with its source. Your in-college rank shows above your results."}},
+{"@type":"Question","name":"What is the README Studio? Does it change my GitHub profile?","acceptedAnswer":{"@type":"Answer","text":"20 GitHub profile README templates with BEFORE/AFTER sliders, a live editor and an SVG widget generator. Filled with your real session data after a GitHub Wrapped (labelled demo otherwise). Copy/download only — it never writes to GitHub."}},
+{"@type":"Question","name":"Is my data stored or tracked?","acceptedAnswer":{"@type":"Answer","text":"Stats are computed in your browser — no account, tracking or analytics. The only thing stored is your public leaderboard entry (username, headline stat, level) on the global board."}}
 ]}
 ]}
 </script>
@@ -87,24 +93,16 @@
   --font-hand:"Caveat",cursive; --font-marker:"Kalam",cursive; --font-mono:"JetBrains Mono",ui-monospace,monospace;
   --maxw:1200px;
 }
-/* ---------- dark theme (toggle persisted; system preference by default) ---------- */
-:root[data-theme="dark"]{
-  --paper:#171310; --surface:#241C15; --surface-2:#2E241A;
-  --ink:#F3EAD8; --ink-soft:#D8C6A8; --ink-faint:#B09A78;
-  --sky:#6FC3EC; --sky-deep:#8FD0F5; --sky-soft:#1D3448;
-  --kraft:#8A6B35; --kraft-deep:#E7CD9E; --mustard:#F0B429; --mustard-soft:#4A3A14;
-  --sage:#8FC496; --sage-soft:#22331F; --rose:#F0937A; --rose-soft:#472419;
-  --line:#E9DCC0; --focus:#8FD0F5;
-  --shadow:0 2px 6px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.45);
-  --shadow-pop:0 3px 0 rgba(233,220,192,.85);
-}
+/* ---------- dark theme (toggle persisted; system preference by default) ----------
+   Cycle-3 cleanup: the dead v1 dark palette block was removed — every
+   variable it set is redefined by the v2 dark block further down,
+   except --mustard, whose dark value (#F0B429) is preserved in that
+   block. The four overrides below are still live (nothing later
+   replaces them); the old input-row / site-head / pdot / progress-line
+   overrides duplicated base or later rules exactly and went with it. */
 :root[data-theme="dark"] .alert.error{color:#FBD9CD}
 :root[data-theme="dark"] .alert.info{color:#D6ECFB}
 :root[data-theme="dark"] .card .step{color:#D6ECFB}
-:root[data-theme="dark"] .input-row input{background:var(--surface);color:var(--ink)}
-:root[data-theme="dark"] .site-head{background:rgba(23,19,16,.94)}
-:root[data-theme="dark"] .platform-tabs [role="tab"] .pdot{background:var(--surface)}
-:root[data-theme="dark"] .progress-line{background:var(--surface)}
 :root[data-theme="dark"] .skeleton i{background:linear-gradient(90deg,var(--surface-2) 25%,#3D2F1F 50%,var(--surface-2) 75%);background-size:200% 100%}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -118,7 +116,7 @@ a{color:var(--sky-deep)}
 .hand{font-family:var(--font-hand)}
 
 /* ---------- header ---------- */
-.site-head{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.site-head{position:sticky;top:0;z-index:var(--z-sticky);background:rgba(250,246,238,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
 .brand img{width:42px;height:42px;border-radius:12px;border:2px solid var(--line)}
@@ -329,7 +327,7 @@ button{touch-action:manipulation}
 .site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .site-foot a{color:var(--ink-soft)}
 .foot-base{margin-top:24px;padding-top:16px;border-top:2px dashed rgba(92,74,56,.35);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:var(--ink-faint)}
-#toast{position:fixed;left:50%;bottom:22px;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,140px);background:var(--surface);color:var(--ink);border:2.5px solid var(--line);padding:13px 20px;border-radius:14px;font-weight:600;font-size:15.5px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:99;max-width:92vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,140px);background:var(--surface);color:var(--ink);border:2.5px solid var(--line);padding:13px 20px;border-radius:14px;font-weight:600;font-size:15.5px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:var(--z-toast);max-width:92vw;text-align:center}
 #toast.show{visibility:visible;opacity:1;transform:translate(-50%,0)}
 
 /* ---------- header actions / misc chrome ---------- */
@@ -391,7 +389,7 @@ button{touch-action:manipulation}
 .diff-rows{display:grid;gap:8px}
 .diff-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,253,247,.88);border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-size:15.5px}
 .diff-row b{font-family:var(--font-hand);font-size:21px}
-.repocard{background:#FFFDF7;border:2.5px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 5px 0 rgba(46,36,28,.3);color:var(--ink)}
+.repocard{background:#FFFDF7;border:2.5px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 5px 0 rgba(46,36,28,.3);color:#101014}
 .repocard .rc-top{display:flex;align-items:center;gap:6px;margin-bottom:10px}
 .repocard .rc-top i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}
 .repocard .rc-top .rc-label{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint)}
@@ -411,7 +409,7 @@ button{touch-action:manipulation}
 .trait-track{height:16px;border:2.5px solid var(--line);border-radius:99px;background:rgba(255,253,247,.55);overflow:hidden}
 .trait-track i{display:block;height:100%;background:var(--ink)}
 .trait-row b{font-family:var(--font-hand);font-size:19px;text-align:right}
-.postermini{background:#FFFDF7;border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 5px 0 rgba(46,36,28,.3);color:var(--ink);transform:rotate(-1.5deg)}
+.postermini{background:#FFFDF7;border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 5px 0 rgba(46,36,28,.3);color:#101014;transform:rotate(-1.5deg)}
 .postermini .pm-k{font-family:var(--font-marker);font-size:12px;letter-spacing:.08em;color:var(--sky-deep)}
 .postermini .pm-name{font-family:var(--font-hand);font-weight:700;font-size:25px;line-height:1.1}
 .postermini .pm-num{font-family:var(--font-hand);font-weight:700;font-size:44px;line-height:1}
@@ -529,7 +527,7 @@ button{touch-action:manipulation}
 :root[data-theme="dark"]{
   --paper:#0C0C0F; --surface:#16161A; --surface-2:#1F1F24;
   --ink:#F4F1EA; --ink-soft:#C9C9CF; --ink-faint:#9A9AA3;
-  --mustard-soft:#2E3A12; --sky:#6E97FF; --sky-deep:#8FB0FF; --sky-soft:#1B2440;
+  --mustard:#F0B429; --mustard-soft:#2E3A12; --sky:#6E97FF; --sky-deep:#8FB0FF; --sky-soft:#1B2440;
   --sage:#5ED97E; --sage-soft:#12351F; --rose:#FF8AC2; --rose-soft:#3D1B2C;
   --kraft-deep:#FFB25E; --line:#F4F1EA; --focus:#8FB0FF;
   --shadow:0 2px 6px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.5);
@@ -705,7 +703,7 @@ body{font-family:var(--font-body)}
 /* sheet — bottom sheet on mobile, centered popover on desktop */
 .sheet-backdrop{position:fixed;inset:0;background:rgba(10,10,14,.52);z-index:110;opacity:0;transition:opacity .3s ease}
 .sheet-backdrop.open{opacity:1}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:120;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(106%);transition:transform .4s cubic-bezier(.2,.85,.3,1);max-height:88dvh;overflow-y:auto;box-shadow:0 -14px 44px rgba(0,0,0,.3)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-overlay);background:var(--surface);color:var(--ink);border:3px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(106%);transition:transform .4s cubic-bezier(.2,.85,.3,1);max-height:88dvh;overflow-y:auto;box-shadow:0 -14px 44px rgba(0,0,0,.3)}
 .sheet.open{transform:translateY(0)}
 @media(min-width:769px){
   .sheet{left:50%;right:auto;top:50%;bottom:auto;width:470px;border-bottom:3px solid var(--line);border-radius:26px;transform:translate(-50%,-46%) scale(.95);opacity:0;transition:transform .32s cubic-bezier(.2,.85,.3,1),opacity .25s ease}
@@ -1048,14 +1046,14 @@ body{overflow-x:hidden;overflow-x:clip}
 .chal-card .chal-vs{font-weight:800;font-size:15.5px}
 .chal-card p{margin:6px 0;font-size:15px;color:var(--ink-soft)}
 .chal-card small{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint)}
-.chal-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:150;width:min(520px,calc(100% - 28px));max-height:90dvh;overflow-y:auto;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:24px;padding:24px;box-shadow:10px 10px 0 rgba(205,244,99,.9)}
+.chal-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:var(--z-modal);width:min(520px,calc(100% - 28px));max-height:90dvh;overflow-y:auto;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:24px;padding:24px;box-shadow:10px 10px 0 rgba(205,244,99,.9)}
 .chal-modal h3{font-family:var(--font-display);font-size:26px;margin:0 0 6px}
 .chal-modal label{display:grid;gap:6px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
 .chal-modal input,.chal-modal select,.chal-modal textarea{border:2.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:var(--font-body);background:var(--surface);color:var(--ink);width:100%}
 .chal-backdrop{position:fixed;inset:0;background:rgba(10,10,14,.6);z-index:145}
 @keyframes foldStage{0%{transform:translate(-50%,-50%) rotateX(0) scale(1);opacity:1}35%{transform:translate(-50%,-50%) rotateX(52deg) scale(.86, .62);opacity:1}70%{transform:translate(-50%,-50%) rotateX(78deg) scale(.6,.3) rotate(-8deg);opacity:.95}100%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}}
 .chal-modal.folding{animation:foldStage .8s cubic-bezier(.3,.7,.3,1) forwards;pointer-events:none}
-#planeStage{position:fixed;inset:0;z-index:200;pointer-events:auto;display:none}
+#planeStage{position:fixed;inset:0;z-index:var(--z-plane);pointer-events:auto;display:none}
 #planeStage.show{display:block}
 #paperPlane{position:absolute;left:0;top:0;width:74px;height:74px;filter:drop-shadow(0 10px 14px rgba(16,16,20,.35));will-change:transform,opacity}
 .plane-trail{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--lime);border:2px solid #101014;pointer-events:none}
@@ -1215,7 +1213,7 @@ body{overflow-x:hidden;overflow-x:clip}
 .slide .finale-score{position:relative;z-index:2;align-self:center;margin-top:10px;background:#101014;color:#F4F1EA;border:2.5px solid #101014;border-radius:999px;padding:7px 16px;font-family:var(--font-mono);font-size:13px;font-weight:700;text-align:center;box-shadow:0 3px 0 rgba(16,16,20,.35)}
 .sl-final .viz{flex:none;margin-top:10px}
 .sl-final .postermini{transform:rotate(-1deg)}
-.confetti-bit{position:fixed;z-index:400}
+.confetti-bit{position:fixed;z-index:var(--z-confetti)}
 #toast{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
 /* ---------- 14 · STUDY BUDDY: 3:2 hero frames ---------- */
 .sb-shot img{aspect-ratio:3/2;object-fit:cover;object-position:top center}
@@ -1331,7 +1329,7 @@ body{overflow-x:hidden;overflow-x:clip}
 .viz .legend{color:rgba(16,16,20,.78)}
 .th-0{background:linear-gradient(160deg,#A8DCFF,#5B93FF)}
 /* #7 · CHALLENGE ID chip + labelled delete-form fields */
-.chal-id{font-family:var(--font-mono);font-size:12px;font-weight:700;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
+.chal-id{font-family:var(--font-mono);font-size:12px;font-weight:700;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .chal-id-static{cursor:default}
 .chal-delete-form label{flex:1 1 180px;display:grid;gap:5px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);min-width:min(210px,100%)}
 .chal-delete-form label input{width:100%;text-transform:none;letter-spacing:0;font-family:var(--font-body)}
