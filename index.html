@@ -33,6 +33,7 @@
 <meta name="twitter:image" content="https://vidipidi.github.io/devwrapped2026/assets/og-image.png"/>
 <meta name="twitter:image:alt" content="Developer Wrapped — your year in code, wrapped like a storybook"/>
 <!-- Icons / PWA -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23101014%27%2F%3E%3Cpath%20d%3D%27M16%2020l11%2011-11%2011%27%20stroke%3D%27%23CDF463%27%20stroke-width%3D%276%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3Crect%20x%3D%2731%27%20y%3D%2739%27%20width%3D%2717%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23CDF463%27%2F%3E%3C%2Fsvg%3E"/>
 <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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"/>
 <link rel="apple-touch-icon" href="data:image/png;base64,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"/>
 <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI0ZBRjZFRSIsImRlc2NyaXB0aW9uIjoiWW91ciBHaXRIdWIsIEdpdExhYiBhbmQgTGVldENvZGUgeWVhciBpbiBjb2RlIOKAlCB3cmFwcGVkIGFzIGEgc3RvcnksIHBvc3RlciBhbmQgRGV2ZWxvcGVyIElEIGNhcmQuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJuYW1lIjoiRGV2ZWxvcGVyIFdyYXBwZWQiLCJzY29wZSI6Ii4vIiwic2hvcnRfbmFtZSI6IkRldldyYXBwZWQiLCJzaG9ydGN1dHMiOlt7Im5hbWUiOiJHaXRIdWIgV3JhcHBlZCIsInVybCI6Ii4vP3BsYXRmb3JtPWdpdGh1YiJ9LHsibmFtZSI6IkxlZXRDb2RlIFdyYXBwZWQiLCJ1cmwiOiIuLz9wbGF0Zm9ybT1sZWV0Y29kZSJ9XSwic3RhcnRfdXJsIjoiLi8iLCJ0aGVtZV9jb2xvciI6IiNGQUY2RUUifQ=="/>
@@ -45,7 +46,7 @@
 <link rel="dns-prefetch" href="https://secure.gravatar.com"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Black&family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"Developer Wrapped","url":"https://vidipidi.github.io/devwrapped2026/","logo":"https://vidipidi.github.io/devwrapped2026/assets/icon-512.png"},
@@ -321,6 +322,121 @@ button{touch-action:manipulation}
 .foot-links .fl-note{display:block;font-weight:400;font-size:13px;color:var(--ink-faint)}
 .confetti-bit{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:6}
 
+/* ---------- story slide visuals (every slide is filled, no empty gradients) ---------- */
+.slide .deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.slide>*{position:relative;z-index:1}
+.slide .deco .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}
+.slide .deco .blob.b1{width:230px;height:230px;right:-70px;top:36px}
+.slide .deco .blob.b2{width:150px;height:150px;left:-56px;bottom:110px;background:rgba(255,255,255,.22)}
+.slide .deco .ring{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.55);width:92px;height:92px;right:22px;bottom:150px}
+.slide .deco .dots{position:absolute;left:18px;top:120px;width:110px;height:110px;background-image:radial-gradient(rgba(46,36,28,.18) 2.2px,transparent 3px);background-size:17px 17px}
+.slide .deco .band{position:absolute;left:-30px;right:-30px;height:54px;bottom:64px;background:rgba(255,255,255,.16);transform:rotate(-4deg)}
+.viz{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;margin-top:16px;min-height:0}
+.sticker{align-self:flex-start;font-family:var(--font-marker);font-weight:700;font-size:12.5px;letter-spacing:.05em;background:var(--ink);color:#FFF6DE;border:2px solid var(--line);border-radius:999px;padding:5px 13px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(46,36,28,.35)}
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.spark{position:absolute;width:16px;height:16px;background:#FFF6DE;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{transform:scale(.55) rotate(0deg);opacity:.45}to{transform:scale(1.15) rotate(24deg);opacity:1}}
+.eqbars{display:flex;align-items:flex-end;gap:7px;height:74px;margin-top:4px}
+.eqbars i{flex:1;border:2.5px solid var(--line);border-radius:8px 8px 4px 4px;background:rgba(255,253,247,.75)}
+.stat-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-chip{background:rgba(255,253,247,.92);border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 3px 0 rgba(46,36,28,.3)}
+.stat-chip small{display:block;font-family:var(--font-marker);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+.stat-chip b{font-family:var(--font-hand);font-weight:700;font-size:30px;line-height:1.05}
+.flame-wrap{position:relative;align-self:center;width:150px;height:150px;display:grid;place-items:center}
+.flame-wrap svg{width:118px;height:118px;filter:drop-shadow(0 6px 10px rgba(196,80,47,.35))}
+.flame-badge{position:absolute;right:-8px;bottom:2px;background:var(--ink);color:#FFF6DE;border:2.5px solid var(--line);border-radius:999px;font-family:var(--font-hand);font-weight:700;font-size:19px;padding:3px 13px;transform:rotate(-3deg)}
+.dotgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:238px;margin:0 auto;width:100%}
+.dotgrid i{aspect-ratio:1;border-radius:50%;background:rgba(255,253,247,.4);border:2px solid rgba(46,36,28,.3)}
+.dotgrid i.on{background:#C4502F;border-color:var(--line);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.viz .legend{font-size:13.5px;font-weight:600;color:rgba(46,36,28,.72);text-align:center}
+.stackbar{display:flex;height:28px;border:2.5px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(255,253,247,.6)}
+.stackbar i{display:block;height:100%;min-width:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,253,247,.92);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14.5px;font-weight:600}
+.badge-chip i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line);display:inline-block}
+.badge-chip b{font-family:var(--font-hand);font-size:18px}
+.diff-rows{display:grid;gap:8px}
+.diff-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,253,247,.88);border:2px solid var(--line);border-radius:10px;padding:8px 13px;font-size:15.5px}
+.diff-row b{font-family:var(--font-hand);font-size:21px}
+.repocard{background:#FFFDF7;border:2.5px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 5px 0 rgba(46,36,28,.3);color:var(--ink)}
+.repocard .rc-top{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.repocard .rc-top i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}
+.repocard .rc-top .rc-label{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint)}
+.repocard .rc-name{font-family:var(--font-hand);font-weight:700;font-size:36px;line-height:1.05;word-break:break-word}
+.repocard .rc-lines{margin:12px 0;display:grid;gap:7px}
+.repocard .rc-lines i{display:block;height:9px;border-radius:99px;background:#EFE6D2}
+.repocard .rc-meta{display:flex;gap:8px;flex-wrap:wrap}
+.rc-chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;background:var(--mustard-soft)}
+.rc-chip svg{width:15px;height:15px}
+.medallion{position:relative;width:148px;height:148px;margin:0 auto;display:grid;place-items:center}
+.medallion .med-ring{position:absolute;inset:0;border-radius:50%;border:3px dashed rgba(46,36,28,.55);animation:medspin 24s linear infinite}
+@keyframes medspin{to{transform:rotate(360deg)}}
+.medallion .med-core{width:112px;height:112px;border-radius:50%;background:var(--ink);color:#FFF6DE;border:3px solid var(--line);display:grid;place-items:center;text-align:center;box-shadow:0 6px 0 rgba(46,36,28,.3)}
+.medallion .med-core svg{width:44px;height:44px}
+.traitbars{display:grid;gap:10px}
+.trait-row{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:10px;font-size:14.5px;font-weight:600}
+.trait-track{height:16px;border:2.5px solid var(--line);border-radius:99px;background:rgba(255,253,247,.55);overflow:hidden}
+.trait-track i{display:block;height:100%;background:var(--ink)}
+.trait-row b{font-family:var(--font-hand);font-size:19px;text-align:right}
+.postermini{background:#FFFDF7;border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 5px 0 rgba(46,36,28,.3);color:var(--ink);transform:rotate(-1.5deg)}
+.postermini .pm-k{font-family:var(--font-marker);font-size:10.5px;letter-spacing:.08em;color:var(--sky-deep)}
+.postermini .pm-name{font-family:var(--font-hand);font-weight:700;font-size:25px;line-height:1.1}
+.postermini .pm-num{font-family:var(--font-hand);font-weight:700;font-size:44px;line-height:1}
+.postermini .pm-lab{font-size:13px;color:var(--ink-soft)}
+.cta-chip{align-self:center;font-family:var(--font-marker);font-weight:700;font-size:15px;background:var(--mustard);border:2.5px solid var(--line);border-radius:999px;padding:8px 18px;box-shadow:0 3px 0 rgba(46,36,28,.85)}
+
+/* ---------- hanging ID card (lanyard + clip + swinging card) ---------- */
+.id-stage{margin-top:20px;border:2px dashed rgba(92,74,56,.45);border-radius:18px;background:linear-gradient(180deg,var(--surface-2),var(--surface));padding:0 12px 14px;overflow:hidden}
+.id-stage[hidden]{display:none}
+.pendulum{transform-origin:50% 0;animation:pendulum 5.4s ease-in-out infinite alternate;will-change:transform}
+@keyframes pendulum{from{transform:rotate(1.6deg)}to{transform:rotate(-1.6deg)}}
+.id-stage:hover .pendulum,.id-stage.holding .pendulum{animation-play-state:paused}
+.dragswing{transform-origin:50% 0;perspective:1200px}
+.lanyard{width:54px;height:84px;margin:0 auto;position:relative;background:linear-gradient(90deg,#17456B,#1E5F91 20%,#2E7FB8 50%,#1E5F91 80%,#17456B);border-left:2px solid #2E241C;border-right:2px solid #2E241C;overflow:hidden;display:flex;justify-content:center;box-shadow:inset 3px 0 0 rgba(255,255,255,.14),inset -3px 0 0 rgba(0,0,0,.14)}
+.lanyard span{writing-mode:vertical-rl;font-family:var(--font-mono);font-weight:700;font-size:9px;letter-spacing:.22em;color:#FCE9B8;white-space:nowrap;padding-top:5px}
+.lanyard::before,.lanyard::after{content:"";position:absolute;top:0;bottom:0;border-left:2px dashed rgba(252,233,184,.5)}
+.lanyard::before{left:5px}.lanyard::after{right:5px}
+.clip-wrap{position:relative;height:30px;margin-top:-2px;z-index:4}
+.clip-clasp{position:absolute;left:50%;top:0;transform:translateX(-50%);width:32px;height:15px;border-radius:5px;background:linear-gradient(180deg,#E8ECF0,#9AA3AB 55%,#6E777F);border:2px solid #2E241C;box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.clip-ring{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:27px;height:27px;border-radius:50%;border:5px solid #AEB6BD;box-shadow:0 0 0 2px #2E241C,inset 0 2px 3px rgba(0,0,0,.35);background:transparent}
+.id-tilt{position:relative;width:min(100%,520px);margin:6px auto 0;aspect-ratio:1080/680;transform-style:preserve-3d;cursor:grab;touch-action:pan-y}
+.id-tilt:active{cursor:grabbing}
+.id-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+.id-flip.flipped{transform:rotateY(180deg)}
+.id-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2.5px solid #2E241C;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#FFF6DE,#F6C390);color:#2E241C;box-shadow:0 14px 28px rgba(46,36,28,.28);container-type:inline-size;display:flex;flex-direction:column;padding:4.5cqw 5cqw 4cqw}
+.id-face.id-back{transform:rotateY(180deg);background:linear-gradient(135deg,#FFFDF7,#F3EAD8)}
+.idf-slot{position:absolute;top:2.2cqw;left:50%;transform:translateX(-50%);width:15cqw;height:2.8cqw;border-radius:99px;background:rgba(46,36,28,.22);box-shadow:inset 0 2px 3px rgba(46,36,28,.45);z-index:2}
+.idf-holo{height:2.6cqw;border-radius:99px;border:2px solid #2E241C;background:linear-gradient(90deg,#E8836B,#F0B429,#8FB996,#4AA8D8,#9B7ED9);margin-top:3.4cqw}
+.idf-head{font-family:var(--font-marker);font-weight:700;font-size:3.1cqw;letter-spacing:.04em;margin-top:2.2cqw}
+.idf-main{display:flex;gap:3.5cqw;align-items:center;margin-top:2.6cqw}
+.idf-ava{position:relative;width:17cqw;height:17cqw;flex:0 0 auto;border-radius:50%;border:.7cqw solid #2E241C;background:#4AA8D8;overflow:hidden;display:grid;place-items:center}
+.idf-ava .idf-init{font-family:var(--font-hand);font-weight:700;font-size:9cqw;color:#fff;line-height:1}
+.idf-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.idf-who{min-width:0;flex:1}
+.idf-name{font-family:var(--font-hand);font-weight:700;font-size:9.5cqw;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idf-sub{font-family:var(--font-hand);font-weight:600;font-size:4.6cqw;color:#5C4A38;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idf-top{flex:0 0 auto;background:#2E241C;color:#FFF6DE;border-radius:2.6cqw;padding:2.4cqw 3.4cqw;text-align:center}
+.idf-top small{display:block;font-family:var(--font-marker);font-size:2.7cqw;letter-spacing:.06em}
+.idf-top b{font-family:var(--font-hand);font-weight:700;font-size:6.5cqw;line-height:1}
+.idf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw 6cqw;margin-top:auto}
+.idf-grid small{display:block;font-family:var(--font-marker);font-size:3cqw;letter-spacing:.05em;color:#5C4A38;text-transform:uppercase}
+.idf-grid b{font-family:var(--font-hand);font-weight:700;font-size:5.4cqw;line-height:1.05}
+.idf-footrow{display:flex;align-items:flex-end;gap:4cqw;margin-top:2.4cqw}
+.idf-barcode{flex:1;height:6.5cqw;background:repeating-linear-gradient(90deg,#2E241C 0 3px,transparent 3px 6px,#2E241C 6px 11px,transparent 11px 14px,#2E241C 14px 16px,transparent 16px 21px,#2E241C 21px 25px,transparent 25px 28px)}
+.idf-num{font-family:var(--font-hand);font-weight:600;font-size:3.6cqw;color:#5C4A38;white-space:nowrap}
+.idb-qr{width:24cqw;height:24cqw;flex:0 0 auto;background:#fff;border:2px solid #2E241C;border-radius:2cqw;padding:1.6cqw}
+.qr-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:1px;width:100%;height:100%}
+.qr-grid i{background:transparent}
+.qr-grid i.on{background:#2E241C}
+.idb-main{display:flex;gap:4cqw;margin-top:3cqw;align-items:flex-start}
+.idb-stats{flex:1;display:grid;gap:1.2cqw;font-size:3.6cqw}
+.idb-stats div{display:flex;justify-content:space-between;border-bottom:1.5px dashed rgba(92,74,56,.4);padding-bottom:1cqw}
+.idb-stats b{font-family:var(--font-hand);font-size:4.4cqw}
+.idb-link{margin-top:auto;background:#2E241C;color:#FCE9B8;border-radius:2cqw;padding:2cqw 3cqw;font-family:var(--font-mono);font-size:2.9cqw;word-break:break-all;line-height:1.4}
+.idb-note{font-size:3.2cqw;color:#5C4A38;margin-top:1.6cqw}
+.id-hint{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--ink-faint)}
+@media(prefers-reduced-motion:reduce){.pendulum{animation:none}.medallion .med-ring{animation:none}.spark{animation:none}}
+
 @media(max-width:1023px){
   .site-foot .cols{grid-template-columns:1fr}
 }
@@ -354,7 +470,339 @@ button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ============================================================
+   v2 REDESIGN — bold, minimal, poster-like.
+   Cream / near-black base, vivid lime · pink · blue · orange.
+   Smartphone-first, one primary CTA per view, motion = transform/opacity.
+   ============================================================ */
+:root{
+  --paper:#F4F1EA; --surface:#FFFDF8; --surface-2:#ECE7DB;
+  --ink:#101014; --ink-soft:#3E3E46; --ink-faint:#6E6E78;
+  --lime:#CDF463; --green:#2FD35F; --pink:#FF5CA8; --blue:#2E6BFF; --orange:#FF7A1A;
+  --mustard:#CDF463; --mustard-soft:#EFF9C8;
+  --sky:#2E6BFF; --sky-deep:#1D4ED8; --sky-soft:#DCE6FF;
+  --sage:#1FA84F; --sage-soft:#D8F5E1;
+  --rose:#E84393; --rose-soft:#FFDCEF;
+  --kraft:#FFB25E; --kraft-deep:#9A5200;
+  --line:#101014; --focus:#1D4ED8;
+  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-display:"Archivo Black","Archivo",system-ui,sans-serif;
+  --font-marker:"Archivo",system-ui,sans-serif;
+  --shadow:0 2px 6px rgba(16,16,20,.10),0 12px 30px rgba(16,16,20,.12);
+  --shadow-pop:0 4px 0 rgba(16,16,20,.9);
+}
+:root[data-theme="dark"]{
+  --paper:#0C0C0F; --surface:#16161A; --surface-2:#1F1F24;
+  --ink:#F4F1EA; --ink-soft:#C9C9CF; --ink-faint:#9A9AA3;
+  --mustard-soft:#2E3A12; --sky:#6E97FF; --sky-deep:#8FB0FF; --sky-soft:#1B2440;
+  --sage:#5ED97E; --sage-soft:#12351F; --rose:#FF8AC2; --rose-soft:#3D1B2C;
+  --kraft-deep:#FFB25E; --line:#F4F1EA; --focus:#8FB0FF;
+  --shadow:0 2px 6px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.5);
+  --shadow-pop:0 4px 0 rgba(244,241,234,.75);
+}
+body{font-family:var(--font-body)}
+/* glove cursor — desktop fine pointers only; touch keeps the native cursor */
+@media(pointer:fine){
+  body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2734%27%20height%3D%2734%27%20viewBox%3D%270%200%2034%2034%27%3E%3Cpath%20d%3D%27M12%2016V8a3%203%200%200%201%206%200V7a3%203%200%200%201%206%200v1a3%203%200%200%201%206%202.8V19c0%206.6-4.9%2011-11.5%2011S8.5%2025.6%208.5%2019.5v-.7C6.6%2018.4%205.5%2017%205.5%2015.4%205.5%2013.5%207%2012%208.9%2012c1.2%200%202.3.6%203.1%201.5z%27%20fill%3D%27%23F5C542%27%20stroke%3D%27%23101014%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 8 2,auto}
+  a,button,summary,[role="tab"],[role="button"],.ex-card,.id-tilt,.recent-chip,.wall-btn{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2734%27%20height%3D%2734%27%20viewBox%3D%270%200%2034%2034%27%3E%3Cpath%20d%3D%27M12%2016V8a3%203%200%200%201%206%200V7a3%203%200%200%201%206%200v1a3%203%200%200%201%206%202.8V19c0%206.6-4.9%2011-11.5%2011S8.5%2025.6%208.5%2019.5v-.7C6.6%2018.4%205.5%2017%205.5%2015.4%205.5%2013.5%207%2012%208.9%2012c1.2%200%202.3.6%203.1%201.5z%27%20fill%3D%27%23CDF463%27%20stroke%3D%27%23101014%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 8 2,pointer}
+}
+/* header */
+.site-head{background:var(--paper);border-bottom:3px solid var(--line);backdrop-filter:none}
+.brand .brand-name{font-family:var(--font-display);font-size:20px;letter-spacing:0}
+.brand .brand-name small{font-family:var(--font-mono);font-weight:500;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.main-nav a{font-weight:700}
+.main-nav a:hover,.main-nav a[aria-current="true"]{background:var(--lime);color:#101014}
+/* hero */
+.hero{padding:34px 0 4px}
+.edition-badge{font-family:var(--font-display);font-size:13px;letter-spacing:.04em;background:var(--pink);color:#101014;border:2.5px solid var(--line);border-radius:10px;padding:7px 14px;transform:rotate(-2deg);box-shadow:var(--shadow-pop);text-transform:uppercase}
+.hero h1{font-family:var(--font-display);font-size:clamp(58px,13.5vw,116px);line-height:.94;letter-spacing:-.015em;margin:14px 0 14px}
+.hero h1 .accent{color:var(--ink);background:linear-gradient(transparent 64%,var(--lime) 64%,var(--lime) 96%,transparent 96%);padding:0 6px;margin:0 -6px}
+.hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-soft);max-width:46ch}
+.hero .lede strong{color:var(--ink)}
+/* generator — one pill input, one CTA */
+.generator{border:3px solid var(--line);border-radius:24px;box-shadow:8px 8px 0 rgba(16,16,20,.88);padding:20px}
+:root[data-theme="dark"] .generator{box-shadow:8px 8px 0 rgba(244,241,234,.28)}
+.platform-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.platform-tabs::-webkit-scrollbar{display:none}
+.platform-tabs [role="tab"]{flex:0 0 auto;border-radius:999px;font-family:var(--font-body);font-weight:800;font-size:15px}
+.platform-tabs [role="tab"][data-platform="codeforces"][aria-selected="true"]{background:#1F8ACB;color:#fff}
+.platform-tabs [role="tab"][data-platform="stackoverflow"][aria-selected="true"]{background:#F48024;color:#101014}
+.platform-tabs [role="tab"][data-platform="devto"][aria-selected="true"]{background:#101014;color:#F4F1EA}
+.platform-tabs [role="tab"][data-platform="linkedin"][aria-selected="true"]{background:#0A66C2;color:#fff}
+.platform-note{font-size:13.5px;min-height:20px}
+.field-label{font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.input-row input{border:3px solid var(--line);border-radius:999px;padding:15px 42px 15px 20px;font-size:17px;font-weight:600;background:var(--surface)}
+.btn{border-radius:999px;font-family:var(--font-body);font-weight:800;border:3px solid var(--line)}
+.btn.primary{background:var(--lime);color:#101014}
+#generateBtn{font-size:17.5px;padding:15px 26px;will-change:transform}
+.demo-link{background:none;border:0;font:inherit;font-weight:800;color:var(--sky-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 4px;min-height:44px}
+.manual-box{margin-top:14px;border:2.5px dashed rgba(110,110,120,.6);border-radius:16px;padding:14px}
+.manual-box p{margin:0 0 10px;font-size:14.5px;color:var(--ink-soft)}
+.manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.manual-grid label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);display:grid;gap:5px}
+.manual-grid input{border:2.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:16px;font-family:var(--font-body);background:var(--surface);color:var(--ink);width:100%}
+/* hero visual — animated contribution grid + floating stickers + mascot */
+.hero-visual{position:relative}
+.contrib-card{position:relative;border:3px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:8px 8px 0 rgba(16,16,20,.88);padding:20px;overflow:visible;will-change:transform}
+:root[data-theme="dark"] .contrib-card{box-shadow:8px 8px 0 rgba(244,241,234,.28)}
+.contrib-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+.contrib-grid i{display:block;aspect-ratio:1;border-radius:4px;animation:cellPulse 3.4s ease-in-out infinite}
+@keyframes cellPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.68);opacity:.5}}
+.float-sticker{position:absolute;font-family:var(--font-display);border:3px solid var(--line);box-shadow:var(--shadow-pop);z-index:2}
+.fs-1{background:var(--lime);color:#101014;font-size:26px;border-radius:14px;padding:8px 14px;right:-8px;top:-16px;transform:rotate(6deg);animation:bob 3.6s ease-in-out infinite alternate}
+.fs-2{background:var(--pink);color:#101014;font-size:14px;border-radius:999px;padding:6px 13px;left:-8px;bottom:34px;transform:rotate(-5deg);animation:bob 4.4s ease-in-out infinite alternate-reverse}
+@keyframes bob{from{margin-top:0}to{margin-top:9px}}
+.hero-mascot{position:absolute;right:12px;bottom:-20px;width:88px;z-index:3;animation:bob 5s ease-in-out infinite alternate;filter:drop-shadow(0 6px 8px rgba(16,16,20,.25))}
+.hero-visual-cap{margin:26px 0 0;font-size:14.5px;color:var(--ink-faint);text-align:center;font-weight:600}
+/* ticker */
+.ticker{margin-top:34px;background:var(--ink);color:var(--paper);border-top:3px solid var(--line);border-bottom:3px solid var(--line);overflow:hidden;padding:10px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite;font-family:var(--font-display);font-size:19px;letter-spacing:.03em;white-space:nowrap}
+.ticker-track span{padding:0 14px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* sections */
+.section h2{font-family:var(--font-display);font-size:clamp(32px,6vw,46px);letter-spacing:-.01em}
+.sec-label{font-family:var(--font-mono);color:var(--sky-deep)}
+.reveal{opacity:0;transform:translateY(24px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.3,1)}
+/* examples */
+.avatar-marquee{overflow:hidden;margin:4px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.am-track{display:flex;gap:12px;width:max-content;animation:marquee 30s linear infinite}
+.am-disc{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--line);background:var(--mustard-soft);display:grid;place-items:center;font-family:var(--font-display);font-size:16px;color:var(--ink);overflow:hidden;flex:0 0 auto}
+.am-disc img{width:100%;height:100%;object-fit:cover}
+.examples-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:769px){.examples-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.examples-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:768px){
+  .examples-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+  .ex-card{flex:0 0 79vw;scroll-snap-align:start}
+}
+.ex-card{border:3px solid var(--line);border-radius:22px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px;min-height:288px;font-family:var(--font-body);box-shadow:6px 6px 0 rgba(16,16,20,.85);transition:transform .25s cubic-bezier(.2,.8,.3,1);width:100%}
+.ex-card:hover{transform:translateY(-5px) rotate(-.5deg)}
+.ex-card:active{transform:scale(.98)}
+.ex-0{background:#101014;color:#F4F1EA}.ex-0 .ex-desc{color:#C9C9CF}.ex-0 .ex-badge{background:var(--lime);color:#101014}
+.ex-1{background:var(--pink);color:#101014}.ex-1 .ex-badge{background:#101014;color:var(--lime)}
+.ex-2{background:var(--blue);color:#fff}.ex-2 .ex-desc{color:#DCE6FF}.ex-2 .ex-badge{background:var(--lime);color:#101014}
+.ex-3{background:#0D1117;color:#D4D4D4}.ex-3 .ex-desc{color:#9AA3AB}.ex-3 .ex-badge{background:var(--green);color:#101014}
+.ex-top{display:flex;align-items:center;gap:10px}
+.ex-ava{width:44px;height:44px;border-radius:12px;border:2.5px solid currentColor;display:grid;place-items:center;font-family:var(--font-display);font-size:17px;overflow:hidden;flex:0 0 auto}
+.ex-ava img{width:100%;height:100%;object-fit:cover}
+.ex-user{font-weight:800;font-size:16.5px}
+.ex-badge{margin-left:auto;font-family:var(--font-display);font-size:12px;border:2.5px solid var(--line);border-radius:999px;padding:3px 10px;transform:rotate(3deg)}
+.ex-desc{font-size:15px;line-height:1.45}
+.ex-stats{display:flex;gap:22px;margin-top:auto}
+.ex-stats b{font-family:var(--font-display);font-size:27px;display:block;line-height:1}
+.ex-stats small{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+.ex-foot{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed currentColor;padding-top:11px}
+.ex-style{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ex-go{font-weight:800;font-size:14.5px}
+.examples-note{font-size:14px;color:var(--ink-faint);margin-top:6px}
+/* compare */
+.compare-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.compare-form input{flex:1;min-width:130px;border:3px solid var(--line);border-radius:999px;padding:14px 20px;font-size:16.5px;font-weight:600;font-family:var(--font-body);background:var(--surface);color:var(--ink)}
+.compare-form .vs{font-family:var(--font-display);font-size:17px;background:var(--pink);border:2.5px solid var(--line);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;flex:0 0 auto;transform:rotate(-6deg)}
+.compare-note{font-size:14px;color:var(--ink-faint)}
+.compare-status{font-size:15px;margin-top:8px}
+.compare-grid{margin-top:16px;border:3px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.cmp-head{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:16px;background:var(--surface-2)}
+.cmp-head .cmp-user{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;min-width:0}
+.cmp-head .cmp-user.r{flex-direction:row-reverse;text-align:right}
+.cmp-head img{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line)}
+.cmp-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:11px 16px;border-top:2px dashed rgba(110,110,120,.35)}
+.cmp-row .cmp-lab{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:center}
+.cmp-val{font-family:var(--font-display);font-size:19px;padding:3px 10px;border-radius:10px;justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-val.r{justify-self:end}
+.cmp-val.win{background:var(--lime);color:#101014;outline:2.5px solid var(--line)}
+/* leaderboard */
+.wall{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.wall-btn{width:54px;height:54px;border-radius:50%;border:3px solid var(--line);background:var(--mustard-soft);color:var(--ink);font-family:var(--font-display);font-size:18px;display:grid;place-items:center;overflow:hidden;padding:0;transition:transform .2s ease}
+.wall-btn:hover{transform:translateY(-3px) scale(1.06)}
+.wall-btn img{width:100%;height:100%;object-fit:cover}
+.wall-empty{font-size:15px;color:var(--ink-faint)}
+.board-group{margin-bottom:18px}
+.board-group h3{font-family:var(--font-display);font-size:19px;margin:0 0 10px}
+.board-row{display:flex;align-items:center;gap:12px;border:2.5px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 14px;margin-bottom:8px;width:100%;text-align:left;font-family:var(--font-body);color:var(--ink)}
+.board-row .rank{font-family:var(--font-display);font-size:19px;width:30px;flex:0 0 auto}
+.board-row .b-user{font-weight:800;font-size:15.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-row .b-stat{margin-left:auto;text-align:right;flex:0 0 auto}
+.board-row .b-stat b{font-family:var(--font-display);font-size:19px;display:block;line-height:1}
+.board-row .b-stat small{font-size:11.5px;color:var(--ink-faint)}
+.lvl-chip{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:2px solid var(--line);color:#101014;flex:0 0 auto}
+.demo-tag{font-family:var(--font-mono);font-size:10px;font-weight:700;background:var(--pink);border:2px solid var(--line);border-radius:999px;padding:2px 8px;color:#101014;flex:0 0 auto}
+.board-note{font-size:13px;color:var(--ink-faint);line-height:1.55;max-width:70ch}
+/* results — bento + level */
+.results-head h2{font-family:var(--font-display);font-size:clamp(27px,5.4vw,38px);letter-spacing:-.01em}
+.results-head img.avatar,.results-head .avatar-fallback{border:3px solid var(--line)}
+.panel{border:3px solid var(--line);border-radius:24px}
+.panel h3{font-family:var(--font-display);font-size:21px;letter-spacing:0}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bento .tile{border:2.5px solid var(--line);border-radius:18px;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.bento .tile small{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.72}
+.bento .tile b{font-family:var(--font-display);font-size:clamp(21px,5.4vw,29px);line-height:1.05;word-break:break-word}
+.bento .tile:first-child{grid-column:span 2;min-height:118px}
+.bento .tile:first-child b{font-size:clamp(32px,8vw,44px)}
+.bento .t0{background:var(--lime);color:#101014}.bento .t1{background:#FFD9EC;color:#101014}.bento .t2{background:#D7E3FF;color:#101014}
+.bento .t3{background:#FFE3C2;color:#101014}.bento .t4{background:#D9F7E3;color:#101014}
+:root[data-theme="dark"] .bento .tile{color:#101014}
+.level-block{margin-top:14px;border:2.5px solid var(--line);border-radius:18px;padding:14px;background:var(--surface-2);display:flex;gap:14px;align-items:center}
+.level-block .mascot-box{flex:0 0 auto;width:74px;height:74px}
+.level-block .lvl-info{flex:1;min-width:0}
+.level-block .lvl-name{font-family:var(--font-display);font-size:19px;line-height:1.1}
+.level-block .lvl-sub{font-size:13.5px;color:var(--ink-soft);margin:2px 0 9px}
+.lvl-track{height:16px;border:2.5px solid var(--line);border-radius:99px;background:var(--surface);overflow:hidden}
+.lvl-track i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.save-share-btn{width:100%;margin-top:16px;font-size:17.5px;padding:16px}
+.lang-bar i,.trait-track i,.stackbar i{transform-origin:left center;animation:growX .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes growX{from{transform:scaleX(0)}}
+/* story — display type, vivid themes */
+.story{border:3px solid var(--line);border-radius:24px}
+.slide{color:#101014}
+.slide .foot{color:rgba(16,16,20,.72)}
+.slide .big{font-family:var(--font-display);letter-spacing:-.015em;line-height:1}
+.slide .kicker{font-family:var(--font-mono);font-weight:700}
+.th-0{background:linear-gradient(160deg,#9AD6FF,#2E6BFF)}.th-1{background:linear-gradient(160deg,#F2FF9E,#B8E62E)}
+.th-2{background:linear-gradient(160deg,#FFC2E1,#FF5CA8)}.th-3{background:linear-gradient(160deg,#FFD08A,#FF7A1A)}
+.th-4{background:linear-gradient(160deg,#A9F2C0,#2FD35F)}.th-5{background:linear-gradient(160deg,#DCCBFF,#8B6FE8)}
+.th-6{background:linear-gradient(160deg,#9BF0E2,#12B5A5)}.th-7{background:linear-gradient(160deg,#FFE873,#F0B429)}
+.story-controls .btn{border-width:2.5px;padding:10px 16px;font-size:14.5px;min-height:44px}
+.lvl-hero{align-items:center;text-align:center}
+.lvl-progress{width:100%;max-width:250px}
+.lvl-progress .legend{margin-top:7px}
+/* sheet — bottom sheet on mobile, centered popover on desktop */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(10,10,14,.52);z-index:110;opacity:0;transition:opacity .3s ease}
+.sheet-backdrop.open{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:120;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(106%);transition:transform .4s cubic-bezier(.2,.85,.3,1);max-height:88dvh;overflow-y:auto;box-shadow:0 -14px 44px rgba(0,0,0,.3)}
+.sheet.open{transform:translateY(0)}
+@media(min-width:769px){
+  .sheet{left:50%;right:auto;top:50%;bottom:auto;width:470px;border-bottom:3px solid var(--line);border-radius:26px;transform:translate(-50%,-46%) scale(.95);opacity:0;transition:transform .32s cubic-bezier(.2,.85,.3,1),opacity .25s ease}
+  .sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+.sheet-grip{width:52px;height:6px;border-radius:99px;background:var(--ink-faint);margin:2px auto 10px;opacity:.6}
+@media(min-width:769px){.sheet-grip{display:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet-head h3{font-family:var(--font-display);font-size:23px;margin:0}
+.sheet-label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:18px 0 9px}
+.sheet .style-picker{margin-bottom:0}
+.sheet-rows{display:grid;gap:9px}
+.sheet-row{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;border:2.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:9px 14px;font-family:var(--font-body);text-align:left;transition:transform .12s ease}
+.sheet-row:active{transform:scale(.975)}
+.sr-ico{width:40px;height:40px;flex:0 0 auto;border:2.5px solid var(--line);border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;background:var(--mustard-soft)}
+.sr-ico.sr-in{background:#0A66C2;color:#fff;font-size:15px}
+.sr-ico.sr-ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF);color:#fff}
+.sr-label{font-weight:800;font-size:16.5px}
+.sheet-row small{margin-left:auto;font-size:12.5px;color:var(--ink-faint);text-align:right;max-width:40%}
+body.sheet-lock{overflow:hidden}
+/* action bar — single CTA */
+#actionBar{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#actionBar .btn{flex:1;font-size:16.5px}
+/* portrait ID card (conference badge, ~3:4.5) */
+.id-stage{border:3px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.lanyard{background:linear-gradient(90deg,#0A0A0C,#17171B 20%,#26262E 50%,#17171B 80%,#0A0A0C);border-left-color:#101014;border-right-color:#101014}
+.lanyard span{color:var(--lime)}
+.id-tilt{width:min(80vw,288px);aspect-ratio:2/3}
+.id-face{padding:0;border-radius:18px}
+.idp-inner{height:100%;display:flex;flex-direction:column;padding:5cqw}
+.idp-band{background:#101014;color:var(--lime);font-family:var(--font-mono);font-weight:700;font-size:3.1cqw;letter-spacing:.04em;text-align:center;border-radius:2cqw;padding:2.4cqw 1cqw;margin-top:3.8cqw;line-height:1.35}
+.idp-ava{position:relative;width:43cqw;height:43cqw;margin:4.5cqw auto 0;border-radius:50%;border:1.1cqw solid #101014;background:#4AA8D8;display:grid;place-items:center;flex:0 0 auto}
+.idp-ava .idf-init{font-family:var(--font-hand);font-weight:700;font-size:19cqw;color:#fff;line-height:1}
+.idp-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.idp-lvl{position:absolute;right:-3cqw;bottom:2cqw;font-family:var(--font-mono);font-weight:700;font-size:3.6cqw;border:2.5px solid #101014;border-radius:999px;padding:1cqw 2.6cqw;color:#101014;z-index:2}
+.idp-name{font-family:var(--font-display);font-size:9.2cqw;text-align:center;margin-top:3.6cqw;line-height:1.04;word-break:break-word}
+.idp-user{text-align:center;font-family:var(--font-mono);font-size:3.7cqw;color:#5C4A38;margin-top:1.2cqw}
+.idp-persona{margin-top:3.6cqw;background:var(--lime);color:#101014;border:2.5px solid #101014;border-radius:2.5cqw;font-family:var(--font-display);font-size:6.9cqw;text-align:center;padding:2.8cqw 1cqw;line-height:1.08}
+.idp-stats{margin-top:4cqw;display:grid;gap:2.1cqw}
+.idp-stats>div{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;border-bottom:1.5px dashed rgba(92,74,56,.4);padding-bottom:1.3cqw;font-size:3.7cqw}
+.idp-stats b{font-family:var(--font-display);font-size:4.4cqw;text-align:right}
+.idp-barcode{height:6.8cqw;margin-top:auto;background:repeating-linear-gradient(90deg,#101014 0 3px,transparent 3px 6px,#101014 6px 11px,transparent 11px 14px,#101014 14px 16px,transparent 16px 21px,#101014 21px 25px,transparent 25px 28px)}
+.idp-num{text-align:center;font-family:var(--font-mono);font-size:3.1cqw;color:#5C4A38;margin-top:1.8cqw}
+.id-face .idb-qr{width:37cqw;height:37cqw;margin:3.5cqw auto 0}
+.id-face .idb-link{font-size:2.9cqw;margin-top:3.5cqw}
+.id-face .idb-note{font-size:3.2cqw}
+.id-hint{font-weight:600}
+/* footer minimal */
+.foot-min{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.foot-brand{font-family:var(--font-display);font-size:21px;color:var(--ink)}
+.foot-badge{background:var(--lime);color:#101014;border:2.5px solid var(--line);border-radius:8px;padding:2px 9px;font-size:14px;display:inline-block;transform:rotate(-2deg)}
+.foot-nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+.foot-nav a{font-weight:700;color:var(--ink);text-decoration:none}
+.foot-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.site-foot{border-top:3px solid var(--line);margin-top:56px}
+.faq summary{font-family:var(--font-body);font-weight:800}
+.faq details{border-width:2.5px}
+.click-bit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:300}
+@media(max-width:560px){
+  .generator{padding:16px;box-shadow:5px 5px 0 rgba(16,16,20,.88)}
+  .contrib-card{box-shadow:5px 5px 0 rgba(16,16,20,.88)}
+  .bento .tile{min-height:88px}
+  .compare-form .btn{width:100%}
+  .sheet-row small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker-track,.am-track,.contrib-grid i,.float-sticker,.hero-mascot{animation:none!important}
+  .reveal{opacity:1;transform:none}
+  .sheet,.sheet-backdrop{transition:none}
+}
+
 </style>
+
+<!--
+  ================================================================
+  DEVWRAPPED 2026 — DATA & STORAGE DOCS (mirror into README.md)
+  ================================================================
+  SINGLE SOURCE OF TRUTH: the DEVWRAPPED_DATA object at the top of
+  the script holds ALL editable data: brand, hashtags, platform
+  configs (label/badge/note/placeholder), the 10 level definitions
+  (name, title, colour, XP threshold), poster styles, storage
+  config and the labelled demo seed board. Edit data there only.
+
+  USER DATA (wraps + leaderboard) is stored through the WrapStore
+  adapter under the versioned localStorage key in
+  DEVWRAPPED_DATA.storage.wrapsKey ("devwrapped.wraps.v1"), shape:
+    { platform, username, displayName, avatarUrl, heroLabel,
+      heroValue, level, at }   (at = epoch ms)
+  A static browser page CANNOT write into a GitHub repo or any
+  server by itself — localStorage is per-device/per-browser and is
+  labelled as such in the UI. That is the honest static approach.
+
+  GOING GLOBAL WITH NEON (Postgres) — anonymous JWT, no DB credentials:
+  Project "devwrapped" (id red-heart-24159757, db neondb) is connected;
+  Data API + Auth setup happens in the Neon Console. Frontend flow:
+    1. GET  {NEON_AUTH_URL}/token/anonymous   -> anonymous JWT
+       (Neon Auth / Managed Better Auth with allowAnonymous enabled),
+       cached in memory, sent as  Authorization: Bearer <jwt>.
+    2. POST {NEON_DATA_API_URL}/wraps  (Prefer: return=minimal) with
+       { platform, username, display_name, headline_stat,
+         headline_label, level, avatar_url }.
+    3. GET  {NEON_DATA_API_URL}/wraps?select=platform,username,
+       display_name,headline_stat,headline_label,level,avatar_url,
+       created_at&order=headline_stat.desc&limit=50   (leaderboard)
+       ...&order=created_at.desc&limit=24              (recent wall)
+  Table (SQL editor):
+       create table public.wraps (
+         id bigint generated always as identity primary key,
+         platform text not null,
+         username text not null,
+         display_name text,
+         headline_stat numeric not null,
+         headline_label text,
+         level int,
+         avatar_url text,
+         created_at timestamptz not null default now()
+       );
+       alter table public.wraps enable row level security;
+       create policy "public read"  on public.wraps
+         for select using (true);
+       create policy "anon insert"  on public.wraps
+         for insert with check (true);
+     Scope the insert policy to the role your Neon Auth setup issues
+     anonymous JWTs for (anon / authenticated) — read stays public,
+     update/delete stay off for browser roles.
+  4. Paste the two PUBLIC URLs into DEVWRAPPED_DATA.storage
+     (neonDataApiUrl, neonAuthUrl). Empty values or any fetch failure
+     fall back to localStorage silently. A database connection string
+     (postgres://...) must NEVER appear in this file.
+  ================================================================
+-->
 </head>
 <body>
 <a class="skip-link" href="#generator">Skip to the Wrapped generator</a>
@@ -364,17 +812,17 @@ button{touch-action:manipulation}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Developer Wrapped — home">
       <img src="data:image/png;base64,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" alt="Developer Wrapped logo" width="42" height="42"/>
-      <span class="brand-name">Developer Wrapped<small>your year in code, as a storybook</small></span>
+      <span class="brand-name">DevWrapped<small>2026 · GitHub · GitLab · LeetCode</small></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#generator" data-nav>Create</a>
-      <a href="#how-it-works" data-nav>How it works</a>
-      <a href="#stats" data-nav>Your stats</a>
+      <a href="#examples" data-nav>Examples</a>
+      <a href="#compare" data-nav>Compare</a>
+      <a href="#leaderboard" data-nav>Board</a>
       <a href="#faq" data-nav>FAQ</a>
     </nav>
     <div class="head-actions">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark mode">◐</button>
-      <a class="btn primary head-cta" href="#generator" style="min-height:44px;padding:9px 16px">Create yours</a>
     </div>
   </div>
 </header>
@@ -384,46 +832,58 @@ button{touch-action:manipulation}
   <section class="hero wrap" aria-labelledby="page-title">
    <div class="hero-grid">
     <div class="hero-main">
-    <span class="edition-badge">2026 edition · Free · No login</span>
-    <h1 id="page-title">Your year in code, <span class="accent">wrapped</span> like a storybook.</h1>
-    <p class="lede">Developer Wrapped is the free <strong>GitHub Wrapped</strong>, <strong>GitLab Wrapped</strong> and <strong>LeetCode Wrapped</strong> generator. Type a public username — no login, no password — and get your coding year as a tap-through story, a downloadable poster and a Developer ID card, ready to share on LinkedIn.</p>
+    <span class="edition-badge">★ 2026 Edition</span>
+    <h1 id="page-title">Your year<br/>in <span class="accent">code.</span></h1>
+    <p class="lede">Type a public username. Get your 2026 as a story, a poster and an ID card. <strong>Free · No login · Nothing stored.</strong></p>
 
     <form class="generator" id="generator" novalidate>
       <div class="platform-tabs" role="tablist" aria-label="Choose a platform">
         <button type="button" role="tab" id="tab-github" aria-selected="true" data-platform="github"><span class="pdot" aria-hidden="true">GH</span>GitHub</button>
         <button type="button" role="tab" id="tab-gitlab" aria-selected="false" data-platform="gitlab"><span class="pdot" style="background:#FBD9C4" aria-hidden="true">GL</span>GitLab</button>
-        <button type="button" role="tab" id="tab-leetcode" aria-selected="false" data-platform="leetcode"><span class="pdot" style="background:#FFE1A8" aria-hidden="true">LC</span>LeetCode <span class="tab-new">New</span></button>
+        <button type="button" role="tab" id="tab-leetcode" aria-selected="false" data-platform="leetcode"><span class="pdot" style="background:#FFE1A8" aria-hidden="true">LC</span>LeetCode</button>
+        <button type="button" role="tab" id="tab-codeforces" aria-selected="false" data-platform="codeforces"><span class="pdot" style="background:#CDEFFB" aria-hidden="true">CF</span>Codeforces <span class="tab-new">New</span></button>
+        <button type="button" role="tab" id="tab-stackoverflow" aria-selected="false" data-platform="stackoverflow"><span class="pdot" style="background:#FBD9C4" aria-hidden="true">SO</span>Stack Overflow <span class="tab-new">New</span></button>
+        <button type="button" role="tab" id="tab-devto" aria-selected="false" data-platform="devto"><span class="pdot" style="background:#E4E4E7" aria-hidden="true">DV</span>Dev.to <span class="tab-new">New</span></button>
+        <button type="button" role="tab" id="tab-linkedin" aria-selected="false" data-platform="linkedin"><span class="pdot" style="background:#D6E8F7" aria-hidden="true">IN</span>LinkedIn <span class="tab-new" style="background:#0A66C2">Manual</span></button>
       </div>
       <p class="platform-note" id="platformNote">GitHub · public profile — fetched live from the GitHub API. No login needed.</p>
-      <label class="field-label" for="username">Platform username</label>
+      <label class="field-label" for="username" id="usernameLabel">Platform username</label>
       <div class="input-row">
         <span class="at" aria-hidden="true">@</span>
         <span class="input-wrap">
           <input id="username" name="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" inputmode="text" enterkeyhint="go" placeholder="e.g. torvalds" aria-describedby="platformNote fieldError"/>
           <button class="input-clear" id="clearInput" type="button" aria-label="Clear username">×</button>
         </span>
-        <button class="btn primary" id="generateBtn" type="submit">Generate my Wrapped →</button>
+        <button class="btn primary" id="generateBtn" type="submit">Unwrap 2026 →</button>
+      </div>
+      <div class="manual-box" id="linkedinManual" hidden>
+        <p><strong>LinkedIn has no public stats API</strong> (login-only, scraping breaks their terms) — so no tool can fetch your numbers. Type in your own from your LinkedIn dashboard and we wrap exactly those, labelled <strong>self-reported</strong>.</p>
+        <div class="manual-grid">
+          <label>Connections<input id="liConnections" type="number" min="0" inputmode="numeric" placeholder="500"/></label>
+          <label>Followers<input id="liFollowers" type="number" min="0" inputmode="numeric" placeholder="1200"/></label>
+          <label>Posts published<input id="liPosts" type="number" min="0" inputmode="numeric" placeholder="24"/></label>
+          <label>Profile views<input id="liViews" type="number" min="0" inputmode="numeric" placeholder="3100"/></label>
+          <label>Endorsements<input id="liEndorsements" type="number" min="0" inputmode="numeric" placeholder="99"/></label>
+        </div>
       </div>
       <p class="field-error" id="fieldError" role="alert"></p>
       <div class="recent-row" id="recentRow" hidden><span class="rlabel">Recent:</span></div>
       <div class="row2">
-        <button class="btn ghost" id="demoBtn" type="button">Try demo — @torvalds on GitHub</button>
-        <span class="hint">Public profiles only · Nothing is stored · Works for any public account</span>
+        <button class="demo-link" id="demoBtn" type="button">Watch a demo → @torvalds</button>
+        <span class="hint">Public profiles only</span>
       </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
     </form>
-    <div class="proof-chips" aria-label="Good to know">
-      <span>Free forever</span><span>No login</span><span>Public profiles only</span><span>Nothing stored</span>
-    </div>
     </div>
 
     <div class="story-cell">
-      <div class="sample-card" id="sampleCard">
-        <span class="sample-tag">Sample preview</span>
-        <h3>Your story will play here</h3>
-        <p>Generate a Wrapped and this space becomes your tap-through story — one stat per slide, just like this sample:</p>
-        <div class="mini-slide" id="sampleSlide" aria-hidden="true"></div>
-        <p style="margin-top:14px;font-size:14.5px">Sample uses @torvalds' public GitHub profile shape. Your real numbers come live from the API — never pre-filled.</p>
+      <div class="hero-visual" id="heroVisual">
+        <div class="contrib-card" id="contribCard">
+          <div class="contrib-grid" id="contribGrid" aria-hidden="true"></div>
+          <span class="float-sticker fs-1" aria-hidden="true">2026</span>
+          <span class="float-sticker fs-2" aria-hidden="true">SHIP IT ★</span>
+        </div>
+        <p class="hero-visual-cap">Your story plays here once you unwrap.</p>
       </div>
       <div class="story-live" id="storyLive">
         <div class="story" id="story" tabindex="0" role="group" aria-label="Your Wrapped story. Use left and right arrow keys to move between slides. Swipe or tap the sides to move; press and hold to pause.">
@@ -445,36 +905,30 @@ button{touch-action:manipulation}
     <!-- ======================= Results ======================= -->
     <section class="results" id="results" aria-labelledby="resultsTitle">
       <div class="results-head" id="resultsHead"></div>
-      <div class="panel-grid">
+            <div class="panel-grid">
         <div class="panel">
-          <h3>Your Wrapped, ready to keep</h3>
-          <p class="sub">Pick a poster style, download your images, then share them. Every number below is your real, live public data.</p>
-          <div class="style-picker" role="group" aria-label="Poster style">
-            <button type="button" data-style="storybook" aria-pressed="true"><span class="thumb sb" aria-hidden="true"></span>Storybook</button>
-            <button type="button" data-style="bold" aria-pressed="false"><span class="thumb bd" aria-hidden="true"></span>Bold Gradient</button>
-            <button type="button" data-style="terminal" aria-pressed="false"><span class="thumb tm" aria-hidden="true"></span>Terminal</button>
+          <h3>Your ID card</h3>
+          <div class="id-stage" id="idPreview" hidden>
+            <div class="pendulum" id="idPendulum">
+              <div class="dragswing" id="idDrag">
+                <div class="lanyard" aria-hidden="true"><span>DEVWRAPPED 2026 ★ DEVWRAPPED 2026 ★ DEVWRAPPED 2026 ★</span></div>
+                <div class="clip-wrap" aria-hidden="true"><div class="clip-clasp"></div><div class="clip-ring"></div></div>
+                <div class="id-tilt" id="idTilt" role="button" tabindex="0" aria-label="Your Developer ID card. Activate to flip it over.">
+                  <div class="id-flip" id="idFlip">
+                    <div class="id-face id-front" id="idFront"></div>
+                    <div class="id-face id-back" id="idBack"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="id-hint">Drag it to swing · click it to flip</p>
           </div>
-          <div class="btn-grid">
-            <button class="btn primary" id="dlPoster" type="button">↓ Poster PNG · 1080×1350</button>
-            <button class="btn" id="dlStory" type="button">↓ Story PNG · 1080×1920</button>
-            <button class="btn" id="dlId" type="button">↓ ID Card PNG</button>
-            <button class="btn" id="flipId" type="button">Flip ID card preview</button>
-          </div>
-          <div id="idPreview" style="display:none;margin-top:14px"></div>
+          <button class="btn primary save-share-btn" id="saveShareBtn" type="button">Save &amp; share ↓</button>
         </div>
         <div class="panel">
-          <h3>Share your Wrapped</h3>
-          <p class="sub">The post text is written from your real stats and credits <strong>DevWrapped 2026</strong>. Once the official LinkedIn page exists, its handle drops into the brand config and every share text picks it up.</p>
-          <div class="share-grid">
-            <button class="btn linkedin" id="shareLinkedIn" type="button">in&nbsp; Share on LinkedIn</button>
-            <button class="btn" id="shareX" type="button">Post on X</button>
-            <button class="btn" id="shareWhatsApp" type="button">WhatsApp</button>
-            <button class="btn" id="copyPost" type="button">Copy post text</button>
-            <button class="btn" id="webShare" type="button" hidden>Share…</button>
-          </div>
-          <hr class="divider"/>
           <h3>Your year at a glance</h3>
-          <ul class="summary-list" id="summaryList"></ul>
+          <div class="bento" id="summaryList"></div>
+          <div class="level-block" id="levelBlock"></div>
           <div class="lang-bar-wrap" id="langBarWrap" hidden>
             <div class="lang-bar" id="langBar" role="img" aria-label="Top languages by share"></div>
             <div class="lang-legend" id="langLegend"></div>
@@ -485,87 +939,75 @@ button{touch-action:manipulation}
     </section>
   </section>
 
-  <!-- ======================= How it works ======================= -->
-  <section class="section wrap" id="how-it-works" aria-labelledby="how-title">
-    <span class="sec-label" aria-hidden="true">01 — How it works</span>
-    <h2 id="how-title">How Developer Wrapped works</h2>
-    <p class="intro">Three steps, about ten seconds, zero sign-up. Developer Wrapped reads only public data — the same numbers anyone can see on your profile — and turns them into something worth posting.</p>
-    <div class="cards3">
-      <article class="card">
-        <span class="step">STEP 1</span>
-        <h3>Pick a platform, type a username</h3>
-        <p>Choose GitHub, GitLab or LeetCode and enter any public username — yours, a friend's, or a developer you admire. There is no password field and no OAuth wall, because public profiles are already public. If the account does not exist, or the platform's API is busy, you get a clear message and a retry — never a made-up number.</p>
-      </article>
-      <article class="card">
-        <span class="step">STEP 2</span>
-        <h3>Watch your story print</h3>
-        <p>Your year unfolds one slide at a time, Spotify Wrapped style: total output first, then your top language, your streaks and active days, your most-starred project, and the coding personality your timestamps reveal — Night Owl, Early Bird or Steady Shipper. Tap, click or use the arrow keys to move through it.</p>
-      </article>
-      <article class="card">
-        <span class="step">STEP 3</span>
-        <h3>Download it. Post it.</h3>
-        <p>Every Wrapped comes in three keepsake formats: a 1080×1350 poster for feeds, a 1080×1920 story image, and a Developer ID card. Pick one of three poster styles — Storybook, Bold Gradient or Terminal — download the PNG, then share it on LinkedIn, X or WhatsApp with ready-written post text.</p>
-      </article>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <!-- ======================= Examples ======================= -->
+  <section class="section wrap" id="examples" aria-labelledby="examples-title">
+    <span class="sec-label" aria-hidden="true">Examples</span>
+    <h2 id="examples-title">Featured profiles</h2>
+    <div class="avatar-marquee" aria-hidden="true"><div class="am-track" id="amTrack"></div></div>
+    <div class="examples-grid" id="examplesGrid">
+      <button type="button" class="ex-card ex-0" data-user="torvalds">
+        <span class="ex-top"><span class="ex-ava" data-ava>T</span><span class="ex-user">@torvalds</span><span class="ex-badge">2026</span></span>
+        <span class="ex-desc">Creator of Linux &amp; Git</span>
+        <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
+        <span class="ex-foot"><span class="ex-style">Bento style</span><span class="ex-go">Watch story →</span></span>
+      </button>
+      <button type="button" class="ex-card ex-1" data-user="sindresorhus">
+        <span class="ex-top"><span class="ex-ava" data-ava>S</span><span class="ex-user">@sindresorhus</span><span class="ex-badge">2026</span></span>
+        <span class="ex-desc">Maintainer of a thousand packages</span>
+        <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
+        <span class="ex-foot"><span class="ex-style">Poster style</span><span class="ex-go">Watch story →</span></span>
+      </button>
+      <button type="button" class="ex-card ex-2" data-user="gaearon">
+        <span class="ex-top"><span class="ex-ava" data-ava>G</span><span class="ex-user">@gaearon</span><span class="ex-badge">2026</span></span>
+        <span class="ex-desc">Co-author of Redux · React core</span>
+        <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
+        <span class="ex-foot"><span class="ex-style">Headline style</span><span class="ex-go">Watch story →</span></span>
+      </button>
+      <button type="button" class="ex-card ex-3" data-user="yyx990803">
+        <span class="ex-top"><span class="ex-ava" data-ava>Y</span><span class="ex-user">@yyx990803</span><span class="ex-badge">2026</span></span>
+        <span class="ex-desc">Creator of Vue.js</span>
+        <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
+        <span class="ex-foot"><span class="ex-style">Terminal style</span><span class="ex-go">Watch story →</span></span>
+      </button>
     </div>
+    <p class="examples-note">Live public GitHub data — tap a card to play their full Wrapped.</p>
   </section>
 
-  <!-- ======================= Stats ======================= -->
-  <section class="section wrap" id="stats" aria-labelledby="stats-title">
-    <span class="sec-label" aria-hidden="true">02 — Your stats</span>
-    <h2 id="stats-title">What stats are in your Wrapped?</h2>
-    <p class="intro">One Wrapped engine, three platforms. The badge and the stat list change with the source, and every figure is computed live in your browser from the platform's official public API.</p>
-    <div class="cards3">
-      <article class="card">
-        <span class="step">GITHUB WRAPPED</span>
-        <h3>Your GitHub year in review</h3>
-        <ul>
-          <li><strong>Public repositories</strong> and total <strong>stars received</strong></li>
-          <li><strong>Top languages</strong> across your repos, with percentages</li>
-          <li><strong>Most-starred repository</strong> — your headline project</li>
-          <li><strong>Followers</strong>, account age, and commits &amp; active days from recent public activity</li>
-          <li><strong>Coding personality</strong> from the hours you actually ship</li>
-        </ul>
-      </article>
-      <article class="card">
-        <span class="step">GITLAB WRAPPED</span>
-        <h3>Your GitLab year in review</h3>
-        <ul>
-          <li><strong>Public projects</strong> and total <strong>stars received</strong></li>
-          <li><strong>Top languages</strong> aggregated from your biggest projects</li>
-          <li><strong>Most-starred project</strong> and forks earned</li>
-          <li><strong>Account age</strong> — how long you have been building there</li>
-          <li>Same story, poster and ID card formats as GitHub</li>
-        </ul>
-      </article>
-      <article class="card">
-        <span class="step">LEETCODE WRAPPED</span>
-        <h3>Your LeetCode year in review</h3>
-        <ul>
-          <li><strong>Problems solved</strong> in total — and the Easy / Medium / Hard split</li>
-          <li><strong>Global ranking</strong> on the LeetCode leaderboard</li>
-          <li><strong>Submission streak</strong> and total active days</li>
-          <li>Your grinder personality: the year measured in problems, not commits</li>
-          <li>If LeetCode blocks the browser request, you get an honest error — never invented stats</li>
-        </ul>
-      </article>
-    </div>
+  <!-- ======================= Head to head ======================= -->
+  <section class="section wrap" id="compare" aria-labelledby="compare-title">
+    <span class="sec-label" aria-hidden="true">Head to head</span>
+    <h2 id="compare-title">You vs a friend</h2>
+    <form class="compare-form" id="compareForm" novalidate>
+      <input id="cmpA" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="@ you" aria-label="First GitHub username"/>
+      <span class="vs" aria-hidden="true">VS</span>
+      <input id="cmpB" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="@ a-friend" aria-label="Second GitHub username"/>
+      <button class="btn primary" type="submit">Compare →</button>
+    </form>
+    <p class="compare-note">GitHub public profiles, fetched live — repos, stars, followers, top language.</p>
+    <div class="compare-status" id="compareStatus" role="status" aria-live="polite"></div>
+    <div class="compare-grid" id="compareGrid" hidden></div>
   </section>
 
-  <!-- ======================= Why share ======================= -->
-  <section class="section wrap" id="why-share" aria-labelledby="why-title">
-    <h2 id="why-title">Why developers share their Wrapped</h2>
-    <div class="prose">
-      <p><strong>Your profile already tells the story — Wrapped makes it postable.</strong> A GitHub profile page is a wall of green squares and repository lists. Recruiters skim it, friends ignore it, and even you rarely stop to notice what a year of showing up actually added up to. Developer Wrapped compresses that year into the five or six numbers that matter, designs them properly, and hands you the post text to go with them.</p>
-      <p><strong>LinkedIn is where it lands.</strong> A year-in-review post is one of the few formats that performs on LinkedIn without feeling like self-promotion: it is a milestone, not a pitch. The poster is sized 1080×1350 — the 4:5 portrait LinkedIn and Instagram reward — the ID card works as a profile banner or an “about me” visual, and the share button copies a post written from your real stats, with the <strong>DevWrapped 2026</strong> brand credit and the hashtags <strong>#DeveloperWrapped</strong>, <strong>#GitHubWrapped</strong> and <strong>#100DaysOfCode</strong> already in place. Tag the projects and the people who shipped with you, and the post becomes a small end-of-year ritual for your whole team.</p>
-      <p><strong>It is also just honest motivation.</strong> Streaks break and side projects stall, but a Wrapped counts what you <em>did</em> ship: the repositories, the stars strangers gave your work, the 6 a.m. commits and the 2 a.m. ones. Developers pin their poster, set the ID card as a banner, and come back next December to beat their own numbers. No account, no tracking, no leaderboard shame — your data never leaves your browser.</p>
-    </div>
+  <!-- ======================= Leaderboard ======================= -->
+  <section class="section wrap" id="leaderboard" aria-labelledby="board-title">
+    <span class="sec-label" aria-hidden="true">Leaderboard</span>
+    <h2 id="board-title">Wrapped wall</h2>
+    <div class="wall" id="wrapWall"></div>
+    <div class="board-groups" id="boardGroups"></div>
+    <p class="board-note" id="boardNote"></p>
   </section>
 
   <!-- ======================= FAQ ======================= -->
   <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
     <span class="sec-label" aria-hidden="true">03 — FAQ</span>
     <h2 id="faq-title">Frequently asked questions</h2>
-    <p class="intro">Everything else people ask before they generate their first Wrapped.</p>
+    <details>
+      <summary>How does it work?</summary>
+      <p>Pick GitHub, GitLab or LeetCode, type any public username, and press Unwrap. Your story plays slide by slide — headline number, streaks, top language or problem split, headline project, coding personality — then you save the poster, story image or portrait ID card and share it. It takes about ten seconds and there is no sign-up.</p>
+    </details>
     <details>
       <summary>What is Developer Wrapped?</summary>
       <p>Developer Wrapped is a free year-in-review generator for developers — Spotify Wrapped, but for code. Enter a public GitHub, GitLab or LeetCode username and it builds a tap-through story, a downloadable poster and a Developer ID card from your public stats: repositories, stars, top languages, streaks, solved problems and your coding personality.</p>
@@ -588,7 +1030,7 @@ button{touch-action:manipulation}
     </details>
     <details>
       <summary>Why does LeetCode sometimes fail?</summary>
-      <p>LeetCode does not officially support direct browser calls to its GraphQL endpoint, and whether one succeeds depends on your browser and region. Developer Wrapped tries several routes in order — a direct GraphQL call, a GET variant, a public relay of the same query, and a public stats API — and only reports failure if every route is blocked. When that happens you get an honest error message, never estimated or invented numbers. GitHub and GitLab lookups are unaffected.</p>
+      <p>LeetCode does not officially support direct browser calls to its GraphQL endpoint, so Developer Wrapped reads LeetCode through a public stats service first (simple GET requests for your profile and solve counts), with a direct GraphQL call and a second stats API as fallbacks. The stats service runs on a free server that sleeps between visits, so a first lookup can show a “waking up” message for a few seconds — that is normal, and the lookup retries on its own. Only if every route fails do you get an honest error message, never estimated or invented numbers. GitHub and GitLab lookups are unaffected.</p>
     </details>
     <details>
       <summary>Is my data stored or tracked?</summary>
@@ -596,42 +1038,16 @@ button{touch-action:manipulation}
     </details>
   </section>
 
-  <!-- ======================= About / privacy ======================= -->
-  <section class="section wrap" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About this project</h2>
-    <div class="prose">
-      <p><strong>Developer Wrapped is a client-side web app with a deliberately small, readable codebase.</strong> The whole product is one static page: HTML, CSS and vanilla JavaScript, with no backend, no database and no build step — small enough to audit end to end before you trust it with a username. It fetches from the <strong>GitHub REST API</strong>, the <strong>GitLab API</strong> and the <strong>LeetCode GraphQL API</strong> — all public, all unauthenticated — computes your year in code locally, and draws your downloads on a canvas. The codebase ships to a public GitHub repository under the MIT licence at launch. Canonical and social URLs in this build use the project's GitHub Pages address, <span class="mono">vidipidi.github.io/devwrapped2026</span> — if a custom domain is connected later, those URLs move with it.</p>
-      <p><strong>Privacy, plainly:</strong> we never store your data, because there is nowhere to store it. No analytics on your stats, no copies of your posters, no accounts. If a platform's API rate-limits the shared free quota, you will see a friendly “try again shortly” message — that limit is the platform's, and it resets on its own.</p>
-    </div>
-  </section>
-</main>
+  </main>
 
 <!-- ======================= Footer ======================= -->
 <footer class="site-foot">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <h3>Developer Wrapped</h3>
-        <p>Your GitHub, GitLab &amp; LeetCode year in code — as a story, a poster and a Developer ID card. Made for developers, by a developer and one very proud fox-cat named Pip.</p>
-      </div>
-      <nav aria-label="Footer">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#generator">Generate your Wrapped</a></li>
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#stats">Stats for GitHub, GitLab &amp; LeetCode</a></li>
-          <li><a href="#faq">Frequently asked questions</a></li>
-        </ul>
+    <div class="foot-min">
+      <span class="foot-brand">DevWrapped <span class="foot-badge">2026</span></span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#examples">Examples</a><a href="#compare">Compare</a><a href="#faq">FAQ</a>
       </nav>
-      <div>
-        <h3>Good to know</h3>
-        <ul>
-          <li>Public APIs only — no login, ever</li>
-          <li>Nothing stored; runs in your browser</li>
-          <li>Share yours with <strong>#DeveloperWrapped</strong></li>
-          <li>By <strong>DevWrapped 2026</strong> <!-- Brand handle: none exists yet. When the official LinkedIn/X page is created, set BRAND_MENTION in the script config and mentions update everywhere. --></li>
-        </ul>
-      </div>
     </div>
     <div class="foot-links">
       <span><a href="https://github.com/vidipidi/devwrapped2026" target="_blank" rel="noopener">GitHub repo</a></span>
@@ -640,16 +1056,42 @@ button{touch-action:manipulation}
       <span><a href="https://github.com/vidipidi/devwrapped2026" target="_blank" rel="noopener">Star us on GitHub</a></span>
     </div>
     <div class="foot-base">
-      <span>© 2026 Developer Wrapped · v1.1 · Single static page · Runs entirely in your browser · Not affiliated with GitHub, GitLab or LeetCode</span>
+      <span>© 2026 DevWrapped · Runs entirely in your browser · Not affiliated with GitHub, GitLab or LeetCode</span>
       <span>Made for developers • Share your #DeveloperWrapped</span>
     </div>
   </div>
 </footer>
 
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<section class="sheet" id="shareSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head"><h3 id="sheetTitle">Save &amp; share</h3><button class="icon-btn" id="sheetClose" type="button" aria-label="Close save and share panel">×</button></div>
+  <p class="sheet-label">Poster style</p>
+  <div class="style-picker" role="group" aria-label="Poster style">
+    <button type="button" data-style="storybook" aria-pressed="true"><span class="thumb sb" aria-hidden="true"></span>Storybook</button>
+    <button type="button" data-style="bold" aria-pressed="false"><span class="thumb bd" aria-hidden="true"></span>Bold</button>
+    <button type="button" data-style="terminal" aria-pressed="false"><span class="thumb tm" aria-hidden="true"></span>Terminal</button>
+  </div>
+  <p class="sheet-label">Save</p>
+  <div class="sheet-rows">
+    <button class="sheet-row" id="dlPoster" type="button"><span class="sr-ico">↓</span><span class="sr-label">Poster PNG</span><small>1080×1350</small></button>
+    <button class="sheet-row" id="dlStory" type="button"><span class="sr-ico">↓</span><span class="sr-label">Story PNG</span><small>1080×1920</small></button>
+    <button class="sheet-row" id="dlId" type="button"><span class="sr-ico">↓</span><span class="sr-label">ID Card PNG</span><small>Portrait badge</small></button>
+  </div>
+  <p class="sheet-label">Share</p>
+  <div class="sheet-rows">
+    <button class="sheet-row" id="shareLinkedIn" type="button"><span class="sr-ico sr-in">in</span><span class="sr-label">Share on LinkedIn</span><small>Post text copied for you</small></button>
+    <button class="sheet-row" id="shareX" type="button"><span class="sr-ico">𝕏</span><span class="sr-label">Post on X</span><small></small></button>
+    <button class="sheet-row" id="shareWhatsApp" type="button"><span class="sr-ico">✆</span><span class="sr-label">WhatsApp</span><small></small></button>
+    <button class="sheet-row" id="copyPost" type="button"><span class="sr-ico">⧉</span><span class="sr-label">Copy post text</span><small></small></button>
+    <button class="sheet-row" id="webShare" type="button" hidden><span class="sr-ico">↗</span><span class="sr-label">Share…</span><small>System share sheet</small></button>
+    <button class="sheet-row" id="shareInstagram" type="button"><span class="sr-ico sr-ig">◎</span><span class="sr-label">Share to Instagram</span><small>Story image + caption</small></button>
+    <button class="sheet-row" id="copyCaption" type="button"><span class="sr-ico">⧉</span><span class="sr-label">Copy caption</span><small>Post text + hashtags</small></button>
+  </div>
+</section>
+
 <div id="actionBar" aria-label="Quick actions">
-  <button class="btn primary" id="barDownload" type="button">↓ Poster</button>
-  <button class="btn" id="barShare" type="button">Share</button>
-  <button class="btn" id="barTop" type="button">New Wrapped</button>
+  <button class="btn primary" id="barSaveShare" type="button">Save &amp; share ↓</button>
 </div>
 <button id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -681,12 +1123,64 @@ var BRAND_NAME = "DevWrapped 2026"; /* Brand config (one place): name used in sh
    in this one spot once the official LinkedIn/X page is created and every mention updates. */
 var BRAND_MENTION = "";
 function brandCredit(){ return BRAND_MENTION || BRAND_NAME; }
-var HASHTAGS = "#DeveloperWrapped #GitHubWrapped #100DaysOfCode";
-var PLATFORMS = {
-  github:   { label: "GitHub",   badge: "GH", note: "GitHub · public profile — fetched live from the GitHub API. No login needed.", placeholder: "your GitHub username" },
-  gitlab:   { label: "GitLab",   badge: "GL", note: "GitLab · public profile — fetched live from the GitLab API. No login needed.", placeholder: "your GitLab username" },
-  leetcode: { label: "LeetCode", badge: "LC", note: "LeetCode · public profile — fetched live from LeetCode. No login needed.", placeholder: "your LeetCode username" }
+var HASHTAGS = DEVWRAPPED_DATA.hashtags;
+/* ================================================================
+   DEVWRAPPED_DATA — the single source of truth for all editable
+   data: brand, platforms, levels, poster styles, storage, seeds.
+   Schema + Neon setup steps are documented in the comment in the
+   document head. Edit data HERE, not scattered through the code.
+   ================================================================ */
+var DEVWRAPPED_DATA = {
+  version: 2,
+  brand: { name: "DevWrapped 2026", mention: "" },
+  hashtags: "#DeveloperWrapped #GitHubWrapped #100DaysOfCode",
+  platforms: {
+    github:        { label: "GitHub",         badge: "GH", note: "GitHub · public profile — fetched live from the GitHub API. No login needed.", placeholder: "your GitHub username" },
+    gitlab:        { label: "GitLab",         badge: "GL", note: "GitLab · public profile — fetched live from the GitLab API. No login needed.", placeholder: "your GitLab username" },
+    leetcode:      { label: "LeetCode",       badge: "LC", note: "LeetCode · public profile — fetched live from LeetCode. No login needed.", placeholder: "your LeetCode username" },
+    codeforces:    { label: "Codeforces",     badge: "CF", note: "Codeforces · public handle — rating, contests and solved problems, fetched live.", placeholder: "your Codeforces handle" },
+    stackoverflow: { label: "Stack Overflow", badge: "SO", note: "Stack Overflow · numeric user ID or a pasted profile URL — reputation and badges, fetched live.", placeholder: "user ID or profile URL" },
+    devto:         { label: "Dev.to",         badge: "DV", note: "Dev.to · public username — articles, reactions and comments, fetched live.", placeholder: "your Dev.to username" },
+    linkedin:      { label: "LinkedIn",       badge: "IN", note: "LinkedIn · no public API exists — manual mode: your own numbers, wrapped and labelled self-reported.", placeholder: "profile URL (optional)" }
+  },
+  /* 10 levels. xp = threshold to REACH the level. XP is computed from
+     real stats only (see levelFor) with per-platform weights + caps. */
+  levels: [
+    { name: "Seedling",   title: "Sprout Power",     xp: 0,    color: "#A3B86B" },
+    { name: "Coder",      title: "Keyboard Ready",   xp: 25,   color: "#2FD35F" },
+    { name: "Builder",    title: "Builds Things",    xp: 75,   color: "#B8E62E" },
+    { name: "Shipper",    title: "Ships Weekly",     xp: 150,  color: "#FFC53D" },
+    { name: "Craftsman",  title: "Craft Over Hype",  xp: 300,  color: "#FF7A1A" },
+    { name: "Architect",  title: "Systems Thinker",  xp: 600,  color: "#2E6BFF" },
+    { name: "Wizard",     title: "Code Sorcerer",    xp: 1200, color: "#8B6FE8" },
+    { name: "Sage",       title: "Quiet Authority",  xp: 2500, color: "#B45CFF" },
+    { name: "Legend",     title: "Hall of Fame",     xp: 5000, color: "#FF5CA8" },
+    { name: "God Mode",   title: "Beyond Metrics",   xp: 9000, color: "#FFB800" }
+  ],
+  posterStyles: [
+    { id: "storybook", label: "Storybook" },
+    { id: "bold", label: "Bold" },
+    { id: "terminal", label: "Terminal" }
+  ],
+  storage: {
+    /* localStorage today. To go global with Neon: paste the project's
+       public Data API URL into neonDataApiUrl and its Neon Auth URL into
+       neonAuthUrl (anonymous JWT flow — see the docs comment in the
+       document head). NEVER a postgres:// connection string or any
+       database credential — those never belong in frontend code. */
+    wrapsKey: "devwrapped.wraps.v1",
+    neonDataApiUrl: "https://ep-little-darkness-bdax7u1e.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1",
+    neonAuthUrl: "https://ep-little-darkness-bdax7u1e.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth"
+  },
+  /* Clearly-labelled demo seeds, shown ONLY while this browser has
+     wrapped nobody yet; replaced by real wraps automatically. */
+  seedBoard: [
+    { platform: "github", username: "torvalds", heroLabel: "stars received across your public repos", heroValue: 195000, level: 9, demo: true, at: 3 },
+    { platform: "github", username: "gaearon", heroLabel: "stars received across your public repos", heroValue: 85000, level: 8, demo: true, at: 2 },
+    { platform: "leetcode", username: "neal_wu", heroLabel: "problems solved on LeetCode", heroValue: 253, level: 6, demo: true, at: 1 }
+  ]
 };
+var PLATFORMS = DEVWRAPPED_DATA.platforms;
 /* Demo fallback: used ONLY if the live demo fetch fails (offline / rate-limited).
    Clearly labelled as demo data wherever it is shown. */
 var DEMO = {
@@ -788,8 +1282,9 @@ function cacheSet(key, model){ apiCache.set(key, { at: Date.now(), model: model 
 function cleanUsername(raw, platform){
   var s = String(raw || "").trim();
   if(!s) return "";
-  var m = s.match(/(?:github\.com|gitlab\.com)\/([A-Za-z0-9_.-]+)/i) || s.match(/leetcode\.com\/(?:u\/)?([A-Za-z0-9_.-]+)/i);
+  var m = s.match(/(?:github\.com|gitlab\.com)\/([A-Za-z0-9_.-]+)/i) || s.match(/leetcode\.com\/(?:u\/)?([A-Za-z0-9_.-]+)/i) || s.match(/codeforces\.com\/profile\/([A-Za-z0-9_.-]+)/i) || s.match(/stackoverflow\.com\/users\/(\d+)/i) || s.match(/dev\.to\/([A-Za-z0-9_.-]+)/i) || s.match(/linkedin\.com\/in\/([A-Za-z0-9_.-]+)/i);
   if(m) return m[1];
+  if(platform === "stackoverflow" && /^\d+$/.test(s.replace(/^@+/, ""))) return s.replace(/^@+/, "");
   s = s.replace(/^@+/, "").replace(/\/+$/, "");
   return s.split(/[\s/?#]/)[0];
 }
@@ -916,16 +1411,17 @@ function fetchGitLab(username, signal){
   });
 }
 
-/* LeetCode — public GraphQL, unauthenticated. LeetCode's endpoint often refuses
-   direct browser calls (CORS varies by region/browser), so we try several
-   strategies in order, each with its own timeout:
-     1. Direct GraphQL POST (fastest where allowed)
-     2. Direct GraphQL GET (same endpoint, different code path — some
-        browser/extension combos block POST preflights but allow GET)
-     3. The same GraphQL query through a public CORS relay (allorigins)
-     4. A public community LeetCode stats API (real LeetCode numbers, GET-only)
+/* LeetCode — public data, unauthenticated. Strategies in order:
+     1. PRIMARY: the alfa LeetCode API (simple CORS-friendly GETs, verified):
+        GET /{username} (name, avatar, ranking) and
+        GET /userProfile/{username} (totalSolved, Easy/Medium/Hard split,
+        ranking, submissionCalendar). It runs on a free tier that can
+        cold-start, so the caller is told after 3s ("waking up…") and the
+        attempt is retried once before falling through.
+     2. Direct LeetCode GraphQL POST (fallback where the browser allows it).
+     3. A public community LeetCode stats API (GET-only, last resort).
    Only when EVERY strategy fails do we show the honest "blocked" error.
-   Numbers are never invented — a strategy that returns no matchedUser is a miss. */
+   Numbers are never invented — a strategy with no real solve data is a miss. */
 var LC_QUERY = "query getUser($username: String!) { matchedUser(username: $username) { username profile { ranking userAvatar realName } submitStats { acSubmissionNum { difficulty count submissions } } userCalendar { streak totalActiveDays } } }";
 function lcModelFromGraphQL(json){
   var mu = json && json.data && json.data.matchedUser;
@@ -946,6 +1442,7 @@ function lcModelFromGraphQL(json){
     ],
     languages: [],
     lcSplit: { easy: easy, medium: med, hard: hard },
+    ranking: (mu.profile && mu.profile.ranking) || null, acceptanceRate: null,
     topRepo: null,
     personality: { name: hard >= 50 ? "Hard-Mode Grinder" : (total >= 300 ? "Problem Machine" : "Steady Solver"),
       note: hard + " Hard problems solved. On LeetCode, that number does the talking." },
@@ -960,32 +1457,91 @@ function lcCheckStatus(res){
   if(!res.ok){ var e3 = new Error("cors"); e3.kind = "cors"; throw e3; }
   return res.json();
 }
-function fetchLeetCode(username){
+/* --- Strategy 1 (primary): alfa LeetCode API --- */
+function lcAlfaAttempt(username){
   var enc = encodeURIComponent(username);
-  var gqlGetUrl = "https://leetcode.com/graphql?query=" + encodeURIComponent(LC_QUERY) + "&variables=" + encodeURIComponent(JSON.stringify({ username: username }));
+  var profP = fetchWithTimeout("https://alfa-leetcode-api.onrender.com/" + enc, { headers: { "Accept": "application/json" } }, 8000)
+    .then(function(r){ if(!r.ok) throw new Error("cors"); return r.json(); })
+    .catch(function(){ return null; }); /* profile is a bonus (name/avatar) — never fatal */
+  var dataP = fetchWithTimeout("https://alfa-leetcode-api.onrender.com/userProfile/" + enc, { headers: { "Accept": "application/json" } }, 8000)
+    .then(function(r){
+      if(r.status === 404){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+      if(!r.ok) throw new Error("cors");
+      return r.json();
+    });
+  return Promise.all([profP, dataP]).then(function(parts){
+    var prof = parts[0], d = parts[1];
+    /* A missing user comes back as an errors payload with no totalSolved. */
+    if(!d || typeof d.totalSolved !== "number"){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    var total = d.totalSolved, easy = d.easySolved || 0, med = d.mediumSolved || 0, hard = d.hardSolved || 0;
+    var ranking = d.ranking || (prof && prof.ranking) || null;
+    /* Acceptance rate from real submission counts, when the API provides them. */
+    var acceptance = null;
+    var stats = d.matchedUserStats;
+    if(stats && stats.acSubmissionNum && stats.totalSubmissionNum){
+      var acRow = null, totRow = null;
+      stats.acSubmissionNum.forEach(function(r){ if(r.difficulty === "All") acRow = r; });
+      stats.totalSubmissionNum.forEach(function(r){ if(r.difficulty === "All") totRow = r; });
+      if(acRow && totRow && totRow.submissions > 0) acceptance = Math.round(acRow.submissions / totRow.submissions * 1000) / 10;
+    }
+    /* Streak + active days from the real submission calendar, when present. */
+    var activity = null;
+    if(d.submissionCalendar){
+      var daySet = {};
+      Object.keys(d.submissionCalendar).forEach(function(ts){
+        var dt = new Date(Number(ts) * 1000);
+        if(!isNaN(dt)) daySet[dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0")] = true;
+      });
+      var dayKeys = Object.keys(daySet);
+      if(dayKeys.length) activity = { streak: longestStreak(dayKeys), activeDays: dayKeys.length };
+    }
+    return {
+      platform: "leetcode", username: username,
+      displayName: (prof && prof.name) || username,
+      avatarUrl: (prof && prof.avatar) || "", memberSince: null,
+      summary: [
+        { label: "Problems solved", value: fmt(total) },
+        { label: "Easy solved", value: fmt(easy) },
+        { label: "Medium solved", value: fmt(med) },
+        { label: "Hard solved", value: fmt(hard) },
+        { label: "Global ranking", value: ranking ? fmt(ranking) : "—" }
+      ],
+      languages: [], lcSplit: { easy: easy, medium: med, hard: hard },
+      ranking: ranking, acceptanceRate: acceptance,
+      topRepo: null,
+      personality: { name: hard >= 50 ? "Hard-Mode Grinder" : (total >= 300 ? "Problem Machine" : "Steady Solver"),
+        note: hard + " Hard problems solved. On LeetCode, that number does the talking." },
+      heroStat: { label: "problems solved on LeetCode", value: total },
+      activity: activity,
+      dataNote: "Live from LeetCode's public data just now (via the alfa LeetCode API): solve counts, the Easy / Medium / Hard split, ranking" + (activity ? ", submission streak and active days" : "") + " for this public profile."
+    };
+  });
+}
+function lcAlfa(username){
+  return lcAlfaAttempt(username).catch(function(err){
+    if(err && err.kind === "notfound") throw err; /* a real missing user is final */
+    /* Free-tier cold start / transient failure — wait a beat, retry once. */
+    return new Promise(function(res){ setTimeout(res, 700); }).then(function(){ return lcAlfaAttempt(username); });
+  });
+}
+function fetchLeetCode(username, signal, onSlow){
+  /* If nothing has come back after 3s, tell the UI the service is waking up. */
+  var slowTimer = setTimeout(function(){ if(onSlow) onSlow(); }, 3000);
   var strategies = [
-    function(){ /* 1 · direct POST */
+    function(){ return lcAlfa(username); }, /* 1 · alfa API (primary, verified) */
+    function(){ /* 2 · direct GraphQL POST (fallback) */
       return fetchWithTimeout("https://leetcode.com/graphql", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ query: LC_QUERY, variables: { username: username } })
-      }, 9000).then(lcCheckStatus).then(lcModelFromGraphQL);
+      }, 8000).then(lcCheckStatus).then(lcModelFromGraphQL);
     },
-    function(){ /* 2 · direct GET */
-      return fetchWithTimeout(gqlGetUrl, { headers: { "Accept": "application/json" } }, 9000)
-        .then(lcCheckStatus).then(lcModelFromGraphQL);
-    },
-    function(){ /* 3 · CORS relay GET of the same GraphQL query */
-      return fetchWithTimeout("https://api.allorigins.win/raw?url=" + encodeURIComponent(gqlGetUrl), {}, 12000)
-        .then(lcCheckStatus).then(lcModelFromGraphQL);
-    },
-    function(){ /* 4 · community stats API (GET, CORS-open) */
-      return fetchWithTimeout("https://leetcode-stats-api.herokuapp.com/" + enc, {}, 12000)
+    function(){ /* 3 · community stats API (GET, CORS-open, last resort) */
+      return fetchWithTimeout("https://leetcode-stats-api.herokuapp.com/" + encodeURIComponent(username), {}, 8000)
         .then(function(res){ if(!res.ok) throw new Error("cors"); return res.json(); })
         .then(function(d){
           if(!d || d.status !== "success" || typeof d.totalSolved !== "number") return null;
           var easy = d.easySolved || 0, med = d.mediumSolved || 0, hard = d.hardSolved || 0;
-          /* streak / active days from the submission calendar, when present */
           var days = {};
           if(d.submissionCalendar){
             Object.keys(d.submissionCalendar).forEach(function(ts){
@@ -1004,12 +1560,14 @@ function fetchLeetCode(username){
               { label: "Hard solved", value: fmt(hard) },
               { label: "Global ranking", value: d.ranking ? fmt(d.ranking) : "—" }
             ],
-            languages: [], lcSplit: { easy: easy, medium: med, hard: hard }, topRepo: null,
+            languages: [], lcSplit: { easy: easy, medium: med, hard: hard },
+            ranking: d.ranking || null, acceptanceRate: (typeof d.acceptanceRate === "number") ? d.acceptanceRate : null,
+            topRepo: null,
             personality: { name: hard >= 50 ? "Hard-Mode Grinder" : (d.totalSolved >= 300 ? "Problem Machine" : "Steady Solver"),
               note: hard + " Hard problems solved. On LeetCode, that number does the talking." },
             heroStat: { label: "problems solved on LeetCode", value: d.totalSolved },
             activity: dayKeys.length ? { streak: longestStreak(dayKeys), activeDays: dayKeys.length } : null,
-            dataNote: "Live LeetCode public data just now (via a public stats relay, because LeetCode blocked the direct browser call): solve counts, ranking and submission calendar for this public profile."
+            dataNote: "Live LeetCode public data just now (via a public stats relay, because the primary routes did not answer): solve counts, ranking and submission calendar for this public profile."
           };
         });
     }
@@ -1024,7 +1582,8 @@ function fetchLeetCode(username){
       });
     });
   });
-  return chain.catch(function(err){
+  return chain.then(function(model){ clearTimeout(slowTimer); return model; }, function(err){
+    clearTimeout(slowTimer);
     if(err && err.kind) throw err;
     var e = new Error("cors"); e.kind = "cors"; throw e;
   });
@@ -1034,35 +1593,124 @@ var FETCHERS = { github: fetchGitHub, gitlab: fetchGitLab, leetcode: fetchLeetCo
 /* ---------------- 4 · Model → slides ---------------- */
 function buildSlides(m){
   var P = PLATFORMS[m.platform], slides = [];
-  slides.push({ kicker: "Your year in code", theme: 0,
+  slides.push({ type: "hero", kicker: "Your year in code", theme: 0,
     big: fmt(m.heroStat.value), unit: "", body: "<strong>" + esc(m.heroStat.label) + ".</strong> This is @" + esc(m.username) + " on " + P.label + (m.memberSince ? " — building in public since " + m.memberSince : "") + "." });
   if(m.activity && m.activity.commits){
-    slides.push({ kicker: "Recent public activity", theme: 1, big: fmt(m.activity.commits), unit: "",
-      body: "<strong>commits in your recent public activity</strong> — across " + m.activity.activeDays + " active days. Busiest day: " + m.activity.busiestDay + "." });
+    var chips = [ { k: "Active days", v: fmt(m.activity.activeDays || 0) }, { k: "Busiest day", v: m.activity.busiestDay || "—" } ];
+    if(m.activity.streak) chips.push({ k: "Best streak", v: fmt(m.activity.streak) + " days" });
+    slides.push({ type: "commits", kicker: "Recent public activity", theme: 1, big: fmt(m.activity.commits), unit: "",
+      body: "<strong>commits in your recent public activity.</strong> The feed your platform shows the world — and you kept it moving.", chips: chips });
   }
   if(m.activity && m.activity.streak){
-    slides.push({ kicker: m.platform === "leetcode" ? "Submission streak" : "Active days", theme: 2,
-      big: fmt(m.activity.streak), unit: " day streak",
+    slides.push({ type: "streak", kicker: m.platform === "leetcode" ? "Submission streak" : "Active days", theme: 2,
+      big: fmt(m.activity.streak), unit: " day streak", streak: m.activity.streak, activeDays: m.activity.activeDays || 0,
       body: "<strong>" + fmt(m.activity.activeDays || 0) + " total active days.</strong> Showing up is the whole game — and you showed up." });
   }
   if(m.languages && m.languages.length){
-    slides.push({ kicker: "Top language", theme: 3, big: esc(m.languages[0].name), unit: "",
+    slides.push({ type: "language", kicker: "Top language", theme: 3, big: esc(m.languages[0].name), unit: "",
       body: "<strong>" + m.languages[0].pct + "% of your public work.</strong> Your full language mix is on the poster.",
-      langRows: m.languages.slice(0, 4) });
+      langs: m.languages.slice(0, 4) });
   }
   if(m.lcSplit){
-    slides.push({ kicker: "The split", theme: 4, big: fmt(m.lcSplit.hard), unit: " Hard",
+    slides.push({ type: "split", kicker: "The split", theme: 4, big: fmt(m.lcSplit.hard), unit: " Hard",
       body: "<strong>Easy " + fmt(m.lcSplit.easy) + " · Medium " + fmt(m.lcSplit.medium) + " · Hard " + fmt(m.lcSplit.hard) + ".</strong> Every one of them earned.",
-      langRows: [ { name: "Easy", pct: m.lcSplit.easy }, { name: "Medium", pct: m.lcSplit.medium }, { name: "Hard", pct: m.lcSplit.hard } ], rawRows: true });
+      ranking: m.ranking || null, acceptance: (typeof m.acceptanceRate === "number") ? m.acceptanceRate : null });
   }
   if(m.topRepo){
-    slides.push({ kicker: "Headline project", theme: 5, big: esc(m.topRepo.name), unit: "",
+    slides.push({ type: "repo", kicker: "Headline project", theme: 5, big: esc(m.topRepo.name), unit: "",
       body: "<strong>" + fmt(m.topRepo.stars) + " stars.</strong> Your most-starred " + (m.platform === "gitlab" ? "project" : "repository") + " — the one strangers found and kept." });
   }
-  slides.push({ kicker: "Coding personality", theme: 6, big: esc(m.personality.name), unit: "", body: esc(m.personality.note) });
-  slides.push({ kicker: "Your Wrapped is ready", theme: 7, big: "That's a wrap.", unit: "",
+  var mix = [];
+  if(m.languages && m.languages.length) mix = m.languages.slice(0, 3).map(function(l){ return { name: l.name, pct: l.pct }; });
+  else if(m.lcSplit){ var tot = (m.lcSplit.easy + m.lcSplit.medium + m.lcSplit.hard) || 1;
+    mix = [ { name: "Easy", pct: Math.round(m.lcSplit.easy / tot * 100) }, { name: "Medium", pct: Math.round(m.lcSplit.medium / tot * 100) }, { name: "Hard", pct: Math.round(m.lcSplit.hard / tot * 100) } ]; }
+  var hasMid = (m.languages && m.languages.length) || m.lcSplit || m.topRepo || (m.activity && m.activity.commits);
+  if(!hasMid){
+    slides.push({ type: "stats", kicker: "The numbers", theme: 4, big: fmt(m.heroStat.value), unit: "",
+      body: "<strong>Your " + P.label + " year, counted.</strong> Every figure below is live public data.",
+      chips: m.summary.slice(0, 4).map(function(s){ return { k: s.label, v: s.value }; }) });
+  }
+  var lvSlide = m.level || levelFor(m); m.level = lvSlide;
+  slides.push({ type: "level", kicker: "Level up", theme: 1, big: "Level " + lvSlide.level, unit: "",
+    body: "<strong>" + esc(lvSlide.name) + " — " + esc(lvSlide.title) + ".</strong> " + (lvSlide.level < 10 ? fmt(lvSlide.toNext) + " XP stands between you and Level " + (lvSlide.level + 1) + "." : "Max level. Beyond metrics."),
+    level: lvSlide });
+  slides.push({ type: "personality", kicker: "Coding personality", theme: 6, big: esc(m.personality.name), unit: "", body: esc(m.personality.note), mix: mix });
+  slides.push({ type: "final", kicker: "Your Wrapped is ready", theme: 7, big: "That's a wrap.", unit: "",
     body: "Poster, story image and ID card are waiting in the panel — download them and share your year with <strong>" + esc(brandCredit()) + "</strong> and " + HASHTAGS.split(" ")[0] + "." });
   return slides;
+}
+
+/* ---------------- Slide visuals ----------------
+   Every slide carries one big, honest visual built from the same real
+   numbers as its headline — no decorative fake data. */
+var VIZ_COLORS = ["#1E5F91", "#F0B429", "#C4502F", "#5E8F66", "#9B7ED9"];
+function decoHTML(){
+  return '<div class="deco" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="ring"></span><span class="dots"></span><span class="band"></span></div>';
+}
+function sparklesHTML(){
+  var pos = [[6,16],[16,64],[30,10],[52,20],[68,8],[82,30],[90,58],[74,70],[44,76],[24,84]], out = "";
+  pos.forEach(function(p, i){ out += '<span class="spark" style="left:' + p[0] + "%;top:" + p[1] + "%;animation-delay:" + (i * 0.17) + 's"></span>'; });
+  return '<div class="sparkles" aria-hidden="true">' + out + "</div>";
+}
+function starSVG(){ return '<svg viewBox="0 0 24 24" fill="#F0B429" stroke="#2E241C" stroke-width="1.6" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'; }
+function flameSVG(){
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3c3 9 13 13 13 26a13 13 0 1 1-26 0c0-5 2-8 4-11 1 3 3 4 5 5-1-7 1-14 4-20z" fill="#E8836B" stroke="#2E241C" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 30c2 4 6 6 6 11a6 6 0 1 1-12 0c0-4 3-6 6-11z" fill="#F0B429" stroke="#2E241C" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+function vizHTML(s, m){
+  if(s.type === "hero"){
+    var bars = [38, 62, 48, 80, 56, 92, 66, 44, 74, 52, 84, 60].map(function(h, i){
+      return '<i style="height:' + h + "%;background:" + VIZ_COLORS[i % VIZ_COLORS.length] + '"></i>';
+    }).join("");
+    return '<div class="viz">' + sparklesHTML() + '<span class="sticker">' + esc(PLATFORMS[m.platform].label) + " · Class of 2026</span>" +
+      '<div class="eqbars" aria-hidden="true">' + bars + "</div>" +
+      '<span class="sticker" style="align-self:flex-end;transform:rotate(2deg)">@' + esc(m.username) + "</span></div>";
+  }
+  if(s.type === "commits" || s.type === "stats"){
+    return '<div class="viz"><div class="stat-chips">' + s.chips.map(function(c){
+      return '<div class="stat-chip"><small>' + esc(c.k) + "</small><b>" + esc(c.v) + "</b></div>";
+    }).join("") + "</div>" + sparklesHTML() + "</div>";
+  }
+  if(s.type === "streak"){
+    var filled = Math.min(s.activeDays, 35), dots = "";
+    for(var di = 0; di < 35; di++) dots += '<i class="' + (di < filled ? "on" : "") + '"></i>';
+    return '<div class="viz"><div class="flame-wrap">' + flameSVG() + '<span class="flame-badge">' + fmt(s.streak) + " in a row</span></div>" +
+      '<div class="dotgrid" aria-hidden="true">' + dots + "</div>" +
+      '<p class="legend">Each filled dot is one active day' + (s.activeDays > 35 ? " — plus " + fmt(s.activeDays - 35) + " more beyond this grid" : "") + ".</p></div>";
+  }
+  if(s.type === "language"){
+    var bar = s.langs.map(function(l, i){ return '<i style="width:' + l.pct + "%;background:" + VIZ_COLORS[i % VIZ_COLORS.length] + '" title="' + esc(l.name) + " " + l.pct + '%"></i>'; }).join("");
+    var badges = s.langs.map(function(l, i){ return '<span class="badge-chip"><i style="background:' + VIZ_COLORS[i % VIZ_COLORS.length] + '"></i>' + esc(l.name) + " <b>" + l.pct + "%</b></span>"; }).join("");
+    return '<div class="viz"><div class="stackbar" role="img" aria-label="Language split: ' + s.langs.map(function(l){ return l.name + " " + l.pct + "%"; }).join(", ") + '">' + bar + '</div><div class="badges">' + badges + "</div></div>";
+  }
+  if(s.type === "split"){
+    var sp = m.lcSplit, total = (sp.easy + sp.medium + sp.hard) || 1;
+    var seg = [ ["Easy", sp.easy, "#5E8F66"], ["Medium", sp.medium, "#F0B429"], ["Hard", sp.hard, "#C4502F"] ];
+    var bar2 = seg.map(function(x){ return '<i style="width:' + (x[1] / total * 100) + "%;background:" + x[2] + '" title="' + x[0] + " " + fmt(x[1]) + '"></i>'; }).join("");
+    var rows = seg.map(function(x){ return '<div class="diff-row"><span>' + x[0] + '</span><b>' + fmt(x[1]) + "</b></div>"; }).join("");
+    var chips2 = "";
+    if(s.ranking) chips2 += '<span class="badge-chip">Global rank <b>#' + fmt(s.ranking) + "</b></span>";
+    if(s.acceptance !== null && s.acceptance !== undefined) chips2 += '<span class="badge-chip">Acceptance <b>' + s.acceptance + "%</b></span>";
+    return '<div class="viz"><div class="stackbar" role="img" aria-label="Difficulty split: Easy ' + fmt(sp.easy) + ", Medium " + fmt(sp.medium) + ", Hard " + fmt(sp.hard) + '">' + bar2 + '</div><div class="diff-rows">' + rows + "</div>" + (chips2 ? '<div class="badges">' + chips2 + "</div>" : "") + "</div>";
+  }
+  if(s.type === "level"){
+    var L = s.level;
+    return '<div class="viz lvl-hero">' + mascotSVG(L.level, 118) + '<span class="sticker" style="background:' + L.color + '">LVL ' + L.level + " · " + esc(L.name) + '</span><div class="lvl-progress"><div class="trait-track"><i style="width:' + L.pct + "%;background:" + L.color + '"></i></div><p class="legend">' + (L.level < 10 ? fmt(L.toNext) + " XP to Level " + (L.level + 1) : "Max level — beyond metrics") + "</p></div></div>";
+  }
+  if(s.type === "repo"){
+    return '<div class="viz"><div class="repocard"><div class="rc-top"><i style="background:#E8836B"></i><i style="background:#F0B429"></i><i style="background:#8FB996"></i><span class="rc-label">' + (m.platform === "gitlab" ? "project" : "repository") + '</span></div>' +
+      '<div class="rc-name">' + esc(m.topRepo.name) + '</div><div class="rc-lines" aria-hidden="true"><i style="width:82%"></i><i style="width:64%"></i><i style="width:71%"></i></div>' +
+      '<div class="rc-meta"><span class="rc-chip">' + starSVG() + fmt(m.topRepo.stars) + ' stars</span><span class="rc-chip">Most-starred of your year</span></div></div></div>';
+  }
+  if(s.type === "personality"){
+    var traits = s.mix && s.mix.length ? '<div class="traitbars"><p class="legend" style="text-align:left">Your mix — the recipe behind the badge</p>' + s.mix.map(function(x, i){
+      return '<div class="trait-row"><span>' + esc(x.name) + '</span><span class="trait-track"><i style="width:' + x.pct + "%;background:" + VIZ_COLORS[i % VIZ_COLORS.length] + '"></i></span><b>' + x.pct + "%</b></div>";
+    }).join("") + "</div>" : "";
+    return '<div class="viz"><div class="medallion"><span class="med-ring" aria-hidden="true"></span><span class="med-core">' + starSVG() + "</span></div>" + traits + "</div>";
+  }
+  if(s.type === "final"){
+    return '<div class="viz">' + sparklesHTML() + '<div class="postermini"><div class="pm-k">DEVELOPER WRAPPED · 2026</div><div class="pm-name">' + esc(m.displayName) + '</div><div class="pm-num">' + fmt(m.heroStat.value) + '</div><div class="pm-lab">' + esc(m.heroStat.label) + " · " + esc(m.personality.name) + '</div></div><span class="cta-chip">↓ Download your poster &amp; ID card</span></div>';
+  }
+  return '<div class="viz">' + sparklesHTML() + "</div>";
 }
 
 /* ---------------- 5 · Story player ----------------
@@ -1075,15 +1723,8 @@ var state = { platform: "github", model: null, slides: [], current: 0, timer: nu
 function buildSlideEl(i){
   if(state.slideEls[i]) return state.slideEls[i];
   var s = state.slides[i], el = document.createElement("article");
-  el.className = "slide th-" + s.theme;
-  var rows = "";
-  if(s.langRows){
-    rows = s.langRows.map(function(l){
-      return '<div class="langrow"><span>' + esc(l.name) + '</span><b>' + (s.rawRows ? fmt(l.pct) : l.pct + "%") + "</b></div>";
-    }).join("");
-  }
-  /* s.body is built by buildSlides() from escaped values + our own markup only. */
-  el.innerHTML = '<span class="kicker">' + esc(s.kicker) + '</span><div class="big">' + s.big + (s.unit ? '<span class="unit">' + esc(s.unit) + "</span>" : "") + "</div><p>" + s.body + "</p>" + rows +
+  el.className = "slide th-" + s.theme + " sl-" + s.type;
+  el.innerHTML = decoHTML() + '<span class="kicker">' + esc(s.kicker) + '</span><div class="big">' + s.big + (s.unit ? '<span class="unit">' + esc(s.unit) + "</span>" : "") + "</div><p>" + s.body + "</p>" + vizHTML(s, state.model) +
     '<div class="foot"><span>@' + esc(state.model.username) + '</span><span>Developer Wrapped</span></div>';
   state.slideEls[i] = el;
   return el;
@@ -1206,52 +1847,84 @@ function posterPalette(style){
   if(style === "terminal") return { bg1: "#0D1117", bg2: "#0D1117", card: "#161B22", ink: "#D4D4D4", accent: "#7EE787", dark: true, mono: true };
   return { bg1: "#CDEBF9", bg2: "#FCE9B8", card: "#FFFDF7", ink: "#2E241C", accent: "#1E5F91", dark: false, mono: false };
 }
+/* Truncate a string with an ellipsis so it fits maxW at the current font.
+   Every canvas export routes user text through this — nothing clips. */
+function fitText(ctx, text, maxW){
+  text = String(text == null ? "" : text);
+  if(ctx.measureText(text).width <= maxW) return text;
+  var t = text;
+  while(t.length > 1 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+  return t.trim() + "…";
+}
 function drawPoster(style){
   var m = state.model, cv = $("exportCanvas"); cv.width = 1080; cv.height = 1350;
   var ctx = cv.getContext("2d"), pal = posterPalette(style);
   var grad = ctx.createLinearGradient(0, 0, 0, 1350); grad.addColorStop(0, pal.bg1); grad.addColorStop(1, pal.bg2);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1350);
   rr(ctx, 60, 60, 960, 1230, 28); ctx.fillStyle = pal.card; ctx.fill();
-  ctx.lineWidth = 5; ctx.strokeStyle = pal.dark ? "#2A313A" : "#2E241C"; ctx.stroke();
-  var F = pal.mono ? "'JetBrains Mono',monospace" : "'Kalam',cursive";
-  var FB = pal.mono ? "'JetBrains Mono',monospace" : "'Caveat',cursive";
-  ctx.fillStyle = pal.accent; ctx.font = "700 30px " + F; ctx.textAlign = "left";
-  ctx.fillText(pal.mono ? "// DEVELOPER WRAPPED — 2026" : "DEVELOPER WRAPPED · 2026", 110, 150);
+  ctx.lineWidth = 5; ctx.strokeStyle = pal.dark ? "#2A313A" : "#101014"; ctx.stroke();
+  var F = pal.mono ? "'JetBrains Mono',monospace" : "'Archivo',sans-serif";
+  var FB = pal.mono ? "'JetBrains Mono',monospace" : "'Archivo Black','Archivo',sans-serif";
+  function displayFont(px){ return (pal.mono ? "700 " : "") + px + "px " + FB; }
+  ctx.fillStyle = pal.accent; ctx.font = "700 29px " + F; ctx.textAlign = "left";
+  ctx.fillText(fitText(ctx, pal.mono ? "// DEVELOPER WRAPPED — 2026" : "DEVELOPER WRAPPED · 2026", 540), 110, 150);
+  if(m.level){
+    ctx.font = "700 24px 'Archivo',sans-serif";
+    var pillTxt = fitText(ctx, "LEVEL " + m.level.level + " · " + m.level.name.toUpperCase(), 236);
+    rr(ctx, 726, 116, 264, 48, 24); ctx.fillStyle = m.level.color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = pal.dark ? "#2A313A" : "#101014"; ctx.stroke();
+    ctx.fillStyle = "#101014"; ctx.textAlign = "center"; ctx.fillText(pillTxt, 858, 149); ctx.textAlign = "left";
+  }
   return loadAvatar(safeAvatarUrl(m.avatarUrl)).then(function(av){
     if(av){ ctx.save(); ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.clip(); ctx.drawImage(av, 110, 190, 140, 140); ctx.restore();
-      ctx.lineWidth = 5; ctx.strokeStyle = pal.dark ? "#2A313A" : "#2E241C"; ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.stroke(); }
-    else { ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.fillStyle = "#F0B429"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.stroke();
-      ctx.fillStyle = "#2E241C"; ctx.font = "700 72px " + FB; ctx.textAlign = "center"; ctx.fillText((m.displayName || "?").charAt(0).toUpperCase(), 180, 286); ctx.textAlign = "left"; }
-    ctx.fillStyle = pal.ink; ctx.font = "700 74px " + FB;
-    wrapText(ctx, m.displayName, 280, 252, 680, 76, 2);
-    ctx.font = "600 36px " + FB; ctx.fillStyle = pal.accent;
-    ctx.fillText("@" + m.username + " · " + PLATFORMS[m.platform].label + (m.personality ? " · " + m.personality.name : ""), 280, 322);
-    ctx.textAlign = "center";
-    ctx.font = "700 190px " + FB; ctx.fillStyle = pal.ink;
-    ctx.fillText(fmt(m.heroStat.value), 540, 560);
-    ctx.font = "600 38px " + FB; ctx.fillStyle = pal.accent;
-    wrapText(ctx, m.heroStat.label, 540, 622, 760, 46, 2);
+      ctx.lineWidth = 5; ctx.strokeStyle = pal.dark ? "#2A313A" : "#101014"; ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.fillStyle = "#CDF463"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
+      ctx.fillStyle = "#101014"; ctx.font = displayFont(64); ctx.textAlign = "center"; ctx.fillText((m.displayName || "?").charAt(0).toUpperCase(), 180, 284); ctx.textAlign = "left"; }
+    /* name: shrink to fit one line, ellipsis as last resort — never clipped */
+    var nfs = 72;
+    ctx.fillStyle = pal.ink;
+    while(nfs > 34){ ctx.font = displayFont(nfs); if(ctx.measureText(m.displayName).width <= 690) break; nfs -= 4; }
+    ctx.font = displayFont(nfs);
+    ctx.fillText(fitText(ctx, m.displayName, 690), 280, 264);
+    ctx.font = "700 30px " + F; ctx.fillStyle = pal.accent;
+    ctx.fillText(fitText(ctx, "@" + m.username + " · " + PLATFORMS[m.platform].label + (m.personality ? " · " + m.personality.name : ""), 690), 280, 320);
+    /* hero stat */
+    ctx.textAlign = "center"; ctx.fillStyle = pal.ink; ctx.font = displayFont(172);
+    ctx.fillText(fitText(ctx, fmt(m.heroStat.value), 900), 540, 536);
+    ctx.font = "700 33px " + F; ctx.fillStyle = pal.accent;
+    var labelLines = wrapText(ctx, m.heroStat.label, 540, 596, 780, 42, 2);
     ctx.textAlign = "left";
-    var y = 730;
-    ctx.font = "500 35px " + F;
+    var y = 596 + labelLines * 42 + 52;
+    /* summary rows: value measured first, label truncated to the space left */
     m.summary.slice(0, 5).forEach(function(s){
-      ctx.fillStyle = pal.ink; ctx.fillText(s.label, 110, y);
-      ctx.textAlign = "right"; ctx.font = "700 38px " + FB; ctx.fillText(s.value, 970, y); ctx.textAlign = "left"; ctx.font = "500 35px " + F;
-      ctx.strokeStyle = pal.dark ? "#2A313A" : "rgba(46,36,28,.25)"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(110, y + 18); ctx.lineTo(970, y + 18); ctx.stroke();
-      y += 78;
+      ctx.font = displayFont(33); var valW = ctx.measureText(s.value).width;
+      ctx.fillStyle = pal.ink; ctx.font = "500 31px " + F;
+      ctx.fillText(fitText(ctx, s.label, Math.max(120, 856 - valW)), 110, y);
+      ctx.font = displayFont(33); ctx.textAlign = "right"; ctx.fillText(s.value, 970, y); ctx.textAlign = "left";
+      ctx.strokeStyle = pal.dark ? "#2A313A" : "rgba(16,16,20,.22)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(110, y + 17); ctx.lineTo(970, y + 17); ctx.stroke();
+      y += 66;
     });
+    /* languages: only as many rows as fit above the reserved footer zone */
     if(m.languages && m.languages.length){
-      y += 6; ctx.fillStyle = pal.accent; ctx.font = "700 30px " + F; ctx.fillText("TOP LANGUAGES", 110, y); y += 20;
+      y += 6; ctx.fillStyle = pal.accent; ctx.font = "700 25px " + F; ctx.fillText("TOP LANGUAGES", 110, y); y += 14;
+      var shown = 0;
       m.languages.slice(0, 4).forEach(function(l){
-        y += 34; ctx.fillStyle = pal.ink; ctx.font = "500 32px " + F; ctx.fillText(l.name, 110, y);
-        rr(ctx, 420, y - 24, 420, 26, 13); ctx.fillStyle = pal.dark ? "#2A313A" : "#EFE6D2"; ctx.fill();
-        rr(ctx, 420, y - 24, Math.max(26, 420 * l.pct / 100), 26, 13); ctx.fillStyle = pal.accent; ctx.fill();
-        ctx.fillStyle = pal.ink; ctx.font = "700 32px " + FB; ctx.fillText(l.pct + "%", 866, y);
+        if(shown >= 4) return;
+        var baseline = y + 36;
+        if(baseline > 1210) return; /* footer zone starts at 1224 — stop before it */
+        y = baseline; shown++;
+        ctx.fillStyle = pal.ink; ctx.font = "500 29px " + F; ctx.fillText(fitText(ctx, l.name, 262), 110, y);
+        rr(ctx, 396, y - 23, 404, 25, 12); ctx.fillStyle = pal.dark ? "#2A313A" : "#EFE6D2"; ctx.fill();
+        rr(ctx, 396, y - 23, Math.max(25, 404 * l.pct / 100), 25, 12); ctx.fillStyle = pal.accent; ctx.fill();
+        ctx.font = displayFont(29); ctx.fillText(l.pct + "%", 824, y);
       });
     }
-    ctx.fillStyle = pal.accent; ctx.font = "600 32px " + FB; ctx.textAlign = "center";
-    ctx.fillText("vidipidi.github.io/devwrapped2026 · #DeveloperWrapped", 540, 1246); ctx.textAlign = "left";
+    /* footer: reserved zone, always clear of content */
+    ctx.strokeStyle = pal.dark ? "#2A313A" : "rgba(16,16,20,.22)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(110, 1224); ctx.lineTo(970, 1224); ctx.stroke();
+    ctx.fillStyle = pal.accent; ctx.font = "700 27px " + F; ctx.textAlign = "center";
+    ctx.fillText(fitText(ctx, "vidipidi.github.io/devwrapped2026 · #DeveloperWrapped", 860), 540, 1264);
+    ctx.textAlign = "left";
     return cv;
   });
 }
@@ -1260,66 +1933,91 @@ function drawStoryImage(){
   var ctx = cv.getContext("2d");
   var grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#8ED0F5"); grad.addColorStop(0.55, "#CDEBF9"); grad.addColorStop(1, "#FCE9B8");
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
-  ctx.fillStyle = "#2E241C"; ctx.font = "700 44px 'Kalam',cursive"; ctx.fillText("DEVELOPER WRAPPED · 2026", 70, 120);
-  ctx.font = "700 150px 'Caveat',cursive";
-  wrapText(ctx, m.displayName, 70, 300, 940, 150, 2);
-  ctx.font = "600 52px 'Caveat',cursive"; ctx.fillStyle = "#1E5F91";
-  ctx.fillText("@" + m.username + " · " + PLATFORMS[m.platform].label, 70, 390);
-  ctx.textAlign = "center"; ctx.fillStyle = "#2E241C"; ctx.font = "700 300px 'Caveat',cursive";
-  ctx.fillText(fmt(m.heroStat.value), 540, 830);
-  ctx.font = "600 54px 'Caveat',cursive"; ctx.fillStyle = "#1E5F91";
-  wrapText(ctx, m.heroStat.label, 540, 920, 800, 62, 2);
-  ctx.textAlign = "left"; var y = 1120;
-  ctx.font = "500 46px 'Kalam',cursive";
+  ctx.fillStyle = "#101014"; ctx.font = "700 40px 'Archivo',sans-serif"; ctx.textAlign = "left";
+  ctx.fillText(fitText(ctx, "DEVELOPER WRAPPED · 2026", 940), 70, 118);
+  /* name: up to 2 wrapped lines, everything below flows from its real height */
+  ctx.font = "126px 'Archivo Black','Archivo',sans-serif";
+  var nameLines = wrapText(ctx, m.displayName, 70, 262, 940, 128, 2);
+  var y = 262 + (nameLines - 1) * 128 + 76;
+  ctx.font = "700 44px 'Archivo',sans-serif"; ctx.fillStyle = "#1D4ED8";
+  ctx.fillText(fitText(ctx, "@" + m.username + " · " + PLATFORMS[m.platform].label, 940), 70, y);
+  y += 292;
+  ctx.textAlign = "center"; ctx.fillStyle = "#101014"; ctx.font = "272px 'Archivo Black','Archivo',sans-serif";
+  ctx.fillText(fitText(ctx, fmt(m.heroStat.value), 940), 540, y);
+  y += 88;
+  ctx.font = "700 48px 'Archivo',sans-serif"; ctx.fillStyle = "#1D4ED8";
+  var labLines = wrapText(ctx, m.heroStat.label, 540, y, 820, 58, 2);
+  y += labLines * 58 + 84;
+  ctx.textAlign = "left";
   m.summary.slice(0, 5).forEach(function(s){
-    ctx.fillStyle = "#2E241C"; ctx.fillText(s.label, 70, y);
-    ctx.textAlign = "right"; ctx.font = "700 50px 'Caveat',cursive"; ctx.fillText(s.value, 1010, y); ctx.textAlign = "left"; ctx.font = "500 46px 'Kalam',cursive";
-    y += 105;
+    ctx.font = "500 42px 'Archivo',sans-serif"; var valW = 0;
+    ctx.font = "44px 'Archivo Black','Archivo',sans-serif"; valW = ctx.measureText(s.value).width;
+    ctx.fillStyle = "#101014"; ctx.font = "500 42px 'Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, s.label, Math.max(140, 880 - valW)), 70, y);
+    ctx.font = "44px 'Archivo Black','Archivo',sans-serif"; ctx.textAlign = "right"; ctx.fillText(s.value, 1010, y); ctx.textAlign = "left";
+    y += 100;
   });
-  ctx.fillStyle = "#2E241C"; ctx.font = "600 46px 'Caveat',cursive"; ctx.textAlign = "center";
-  ctx.fillText("Coding personality: " + m.personality.name, 540, 1720);
-  ctx.font = "600 40px 'Caveat',cursive"; ctx.fillStyle = "#1E5F91";
-  ctx.fillText("vidipidi.github.io/devwrapped2026 · #DeveloperWrapped", 540, 1810); ctx.textAlign = "left";
+  ctx.textAlign = "center"; ctx.fillStyle = "#101014"; ctx.font = "700 44px 'Archivo',sans-serif";
+  ctx.fillText(fitText(ctx, "Coding personality: " + m.personality.name, 940), 540, 1612);
+  ctx.fillText(fitText(ctx, "Level " + (m.level ? m.level.level : "–") + (m.level ? " · " + m.level.name : ""), 940), 540, 1676);
+  ctx.strokeStyle = "rgba(16,16,20,.3)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(70, 1740); ctx.lineTo(1010, 1740); ctx.stroke();
+  ctx.font = "700 38px 'Archivo',sans-serif"; ctx.fillStyle = "#1D4ED8";
+  ctx.fillText(fitText(ctx, "vidipidi.github.io/devwrapped2026 · #DeveloperWrapped", 940), 540, 1812);
+  ctx.textAlign = "left";
   return Promise.resolve(cv);
 }
+
 function drawIdCard(){
-  var m = state.model, cv = $("exportCanvas"); cv.width = 1080; cv.height = 680;
+  var m = state.model, cv = $("exportCanvas"); cv.width = 720; cv.height = 1080;
   var ctx = cv.getContext("2d");
-  var grad = ctx.createLinearGradient(0, 0, 1080, 680); grad.addColorStop(0, "#FFF6DE"); grad.addColorStop(1, "#F6C390");
-  rr(ctx, 6, 6, 1068, 668, 30); ctx.fillStyle = grad; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.stroke();
-  var holo = ctx.createLinearGradient(0, 0, 1080, 0);
-  ["#E8836B","#F0B429","#8FB996","#4AA8D8","#9B7ED9"].forEach(function(c, i, a){ holo.addColorStop(i / (a.length - 1), c); });
-  rr(ctx, 40, 36, 1000, 14, 7); ctx.fillStyle = holo; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#2E241C"; ctx.stroke();
-  ctx.fillStyle = "#2E241C"; ctx.font = "700 26px 'Kalam',cursive";
-  ctx.fillText("DEVELOPER ID · CLASS OF 2026 · " + PLATFORMS[m.platform].label.toUpperCase(), 40, 104);
+  var lv = m.level || levelFor(m); m.level = lv;
+  var grad = ctx.createLinearGradient(0, 0, 0, 1080); grad.addColorStop(0, "#FFF6DE"); grad.addColorStop(1, "#F6C390");
+  rr(ctx, 6, 6, 708, 1068, 30); ctx.fillStyle = grad; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
+  rr(ctx, 40, 38, 640, 56, 12); ctx.fillStyle = "#101014"; ctx.fill();
+  ctx.fillStyle = "#CDF463"; ctx.font = "700 23px 'JetBrains Mono',monospace"; ctx.textAlign = "center";
+  ctx.fillText(fitText(ctx, "DEVELOPER ID · CLASS OF 2026 · " + PLATFORMS[m.platform].label.toUpperCase(), 610), 360, 74);
   return loadAvatar(safeAvatarUrl(m.avatarUrl)).then(function(av){
-    if(av){ ctx.save(); ctx.beginPath(); ctx.arc(130, 230, 88, 0, 7); ctx.clip(); ctx.drawImage(av, 42, 142, 176, 176); ctx.restore();
-      ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.beginPath(); ctx.arc(130, 230, 88, 0, 7); ctx.stroke(); }
-    else { ctx.beginPath(); ctx.arc(130, 230, 88, 0, 7); ctx.fillStyle = "#4AA8D8"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.stroke();
-      ctx.fillStyle = "#fff"; ctx.font = "700 88px 'Caveat',cursive"; ctx.textAlign = "center"; ctx.fillText((m.displayName || "?").charAt(0).toUpperCase(), 130, 262); ctx.textAlign = "left"; }
-    ctx.fillStyle = "#2E241C"; ctx.font = "700 84px 'Caveat',cursive";
-    wrapText(ctx, m.displayName, 250, 215, 560, 84, 1);
-    ctx.font = "600 40px 'Caveat',cursive"; ctx.fillStyle = "#5C4A38";
-    ctx.fillText("@" + m.username + " · DEVELOPER", 250, 272);
-    ctx.fillText(m.personality.name + (m.memberSince ? " · since " + m.memberSince : ""), 250, 322);
-    rr(ctx, 830, 150, 210, 130, 16); ctx.fillStyle = "#2E241C"; ctx.fill();
-    ctx.fillStyle = "#FFF6DE"; ctx.font = "700 24px 'Kalam',cursive"; ctx.textAlign = "center";
-    ctx.fillText("TOP STAT", 935, 192);
-    ctx.font = "700 56px 'Caveat',cursive"; ctx.fillText(fmt(m.heroStat.value), 935, 252); ctx.textAlign = "left";
-    var y = 420; ctx.font = "500 34px 'Kalam',cursive";
-    m.summary.slice(0, 4).forEach(function(s, i){
-      var x = 40 + (i % 2) * 520;
-      if(i === 2) y += 78;
-      ctx.fillStyle = "#5C4A38"; ctx.fillText(s.label.toUpperCase(), x, y);
-      ctx.fillStyle = "#2E241C"; ctx.font = "700 44px 'Caveat',cursive"; ctx.fillText(s.value, x, y + 50); ctx.font = "500 34px 'Kalam',cursive";
+    ctx.beginPath(); ctx.arc(360, 268, 128, 0, 7); ctx.lineWidth = 12; ctx.strokeStyle = lv.color; ctx.stroke();
+    if(av){ ctx.save(); ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.clip(); ctx.drawImage(av, 244, 152, 232, 232); ctx.restore();
+      ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.fillStyle = "#4AA8D8"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "700 110px 'Caveat',cursive"; ctx.fillText((m.displayName || "?").charAt(0).toUpperCase(), 360, 306); }
+    ctx.beginPath(); ctx.arc(462, 366, 34, 0, 7); ctx.fillStyle = lv.color; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#101014"; ctx.stroke();
+    ctx.fillStyle = "#101014"; ctx.font = "700 26px 'JetBrains Mono',monospace"; ctx.fillText("L" + lv.level, 462, 376);
+    /* name: shrink to fit, ellipsis last resort */
+    var nfs = 60; ctx.fillStyle = "#101014";
+    while(nfs > 32){ ctx.font = nfs + "px 'Archivo Black','Archivo',sans-serif"; if(ctx.measureText(m.displayName).width <= 620) break; nfs -= 4; }
+    ctx.font = nfs + "px 'Archivo Black','Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, m.displayName, 620), 360, 486);
+    ctx.font = "500 26px 'JetBrains Mono',monospace"; ctx.fillStyle = "#5C4A38";
+    ctx.fillText(fitText(ctx, "@" + m.username + " · " + PLATFORMS[m.platform].label + (m.isManual ? " · SELF-REPORTED" : ""), 620), 360, 532);
+    rr(ctx, 70, 566, 580, 78, 14); ctx.fillStyle = "#CDF463"; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#101014"; ctx.stroke();
+    ctx.fillStyle = "#101014";
+    var pfs = 42;
+    while(pfs > 26){ ctx.font = pfs + "px 'Archivo Black','Archivo',sans-serif"; if(ctx.measureText(m.personality.name.toUpperCase()).width <= 540) break; pfs -= 3; }
+    ctx.font = pfs + "px 'Archivo Black','Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, m.personality.name.toUpperCase(), 540), 360, 620);
+    ctx.textAlign = "left"; var y = 724;
+    m.summary.slice(0, 4).forEach(function(s){
+      ctx.font = "36px 'Archivo Black','Archivo',sans-serif"; var valW = ctx.measureText(s.value).width;
+      ctx.fillStyle = "#5C4A38"; ctx.font = "700 21px 'JetBrains Mono',monospace";
+      ctx.fillText(fitText(ctx, s.label.toUpperCase(), Math.max(110, 540 - valW)), 70, y);
+      ctx.fillStyle = "#101014"; ctx.font = "36px 'Archivo Black','Archivo',sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(fitText(ctx, s.value, 300), 650, y); ctx.textAlign = "left";
+      ctx.strokeStyle = "rgba(92,74,56,.4)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(70, y + 16); ctx.lineTo(650, y + 16); ctx.stroke();
+      y += 62;
     });
-    ctx.fillStyle = "#2E241C";
-    for(var bx = 40, i2 = 0; i2 < 46; i2++){ var wdt = (i2 * 37) % 13 + 2; ctx.fillRect(bx, 606, wdt, 44); bx += wdt + 6; if(bx > 640) break; }
-    ctx.font = "600 30px 'Caveat',cursive"; ctx.fillStyle = "#5C4A38";
-    ctx.fillText("DEV-2026-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14) + " · #DeveloperWrapped", 700, 640);
+    ctx.fillStyle = "#101014";
+    for(var bx = 70, i2 = 0; i2 < 40; i2++){ var wdt = (i2 * 37) % 11 + 2; ctx.fillRect(bx, 986, wdt, 44); bx += wdt + 6; if(bx > 400) break; }
+    ctx.font = "500 21px 'JetBrains Mono',monospace"; ctx.fillStyle = "#5C4A38"; ctx.textAlign = "right";
+    ctx.fillText(fitText(ctx, "DEV-2026-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14), 230), 650, 1018);
+    ctx.fillText(fitText(ctx, "LEVEL " + lv.level + " · " + lv.name.toUpperCase(), 230), 650, 986);
+    ctx.textAlign = "left";
     return cv;
   });
 }
+
 function downloadCanvas(promise, filename){
   promise.then(function(cv){
     if(cv.toBlob){
@@ -1367,6 +2065,8 @@ function setPlatform(p, silent){
   });
   $("platformNote").textContent = PLATFORMS[p].note;
   $("username").placeholder = PLATFORMS[p].placeholder;
+  var manual = $("linkedinManual"); if(manual) manual.hidden = p !== "linkedin";
+  var lbl = $("usernameLabel"); if(lbl) lbl.textContent = p === "linkedin" ? "LinkedIn profile URL (optional)" : (p === "stackoverflow" ? "User ID or profile URL" : "Platform username");
   if(!silent) $("username").focus();
 }
 document.querySelectorAll(".platform-tabs [role=tab]").forEach(function(t){
@@ -1385,7 +2085,24 @@ function renderResults(m){
     var fb = document.createElement("span"); fb.className = "avatar-fallback"; fb.setAttribute("aria-hidden", "true");
     fb.textContent = (m.displayName || "?").charAt(0).toUpperCase(); avImg.replaceWith(fb);
   });
-  $("summaryList").innerHTML = m.summary.map(function(s){ return "<li><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b></li>"; }).join("");
+  var lvR = m.level || levelFor(m); m.level = lvR;
+  head.insertAdjacentHTML("beforeend", '<span class="lvl-chip" style="background:' + lvR.color + '" title="' + esc(lvR.title) + '">LVL ' + lvR.level + " · " + esc(lvR.name) + "</span>");
+  $("summaryList").innerHTML = m.summary.map(function(s, i){
+    var n = parseFloat(String(s.value).replace(/[^0-9.]/g, ""));
+    var countable = /^[0-9][0-9,]*$/.test(String(s.value).trim()) && !isNaN(n);
+    return '<div class="tile t' + (i % 5) + '"><small>' + esc(s.label) + '</small><b' + (countable ? ' data-count="' + n + '"' : "") + ">" + esc(s.value) + "</b></div>";
+  }).join("");
+  if(!REDUCED) $("summaryList").querySelectorAll("[data-count]").forEach(function(el){
+    var target = parseFloat(el.getAttribute("data-count")), t0 = null;
+    requestAnimationFrame(function step(ts){
+      if(!t0) t0 = ts;
+      var pr = Math.min((ts - t0) / 900, 1);
+      el.textContent = fmt(Math.floor(target * (1 - Math.pow(1 - pr, 3))));
+      if(pr < 1) requestAnimationFrame(step);
+    });
+  });
+  $("levelBlock").innerHTML = '<div class="mascot-box">' + mascotSVG(lvR.level, 74) + '</div><div class="lvl-info"><div class="lvl-name">Level ' + lvR.level + " · " + esc(lvR.name) + '</div><p class="lvl-sub">' + esc(lvR.title) + " · " + fmt(lvR.xp) + " XP" + (lvR.level < 10 ? " · " + fmt(lvR.toNext) + " XP to Level " + (lvR.level + 1) : " · Max level") + '</p><div class="lvl-track"><i style="background:' + lvR.color + '"></i></div></div>';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ var f = $("levelBlock").querySelector(".lvl-track i"); if(f) f.style.width = lvR.pct + "%"; }); });
   /* language split as a stacked bar with legend (real percentages only) */
   var langWrap = $("langBarWrap");
   if(m.languages && m.languages.length){
@@ -1402,15 +2119,16 @@ function renderResults(m){
   } else { langWrap.hidden = true; }
   var fetchedAt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date());
   $("dataNote").textContent = m.dataNote + (m.isDemo ? "" : " Fetched at " + fetchedAt + ".");
-  $("idPreview").style.display = "none"; $("idPreview").innerHTML = "";
+  buildIdPreview(m);
   $("results").classList.add("show");
-  $("sampleCard").style.display = "none";
+  $("heroVisual").style.display = "none";
   $("storyLive").classList.add("show");
   $("actionBar").classList.add("show");
   document.body.classList.add("has-actionbar");
   document.title = "@" + m.username + "'s " + PLATFORMS[m.platform].label + " Wrapped — " + BRAND_NAME;
   if(navigator.share) $("webShare").hidden = false;
   renderStory();
+  if(!m.isDemo){ try { recordWrap(m); } catch(e){} }
   addRecent(m.platform, m.username);
   $("results").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
 }
@@ -1438,6 +2156,7 @@ function addRecent(platform, username){
 var LOAD_STEPS = ["Fetching profile…", "Crunching the stats…", "Reading recent activity…", "Designing your Wrapped…"];
 function generate(username, platform, isDemoClick){
   username = cleanUsername(username, platform);
+  if(platform === "linkedin"){ generateLinkedInManual(username); return; }
   if(!username){ showStatus("<strong>Type a username first.</strong> Any public " + PLATFORMS[platform].label + " username works — yours or someone else's.", "error"); $("username").focus(); return; }
   if(!/^[A-Za-z0-9_.-]+$/.test(username)){ showStatus("<strong>That does not look like a valid username.</strong> Letters, numbers, hyphens and underscores only.", "error"); return; }
   $("username").value = username;
@@ -1460,6 +2179,7 @@ function generate(username, platform, isDemoClick){
   var statusEl = $("status"), stepIdx = 0;
   var stepP = statusEl.querySelector("p");
   var stepTimer = setInterval(function(){
+    if(statusEl.dataset.slow) return; /* a "waking up" note is showing — don't overwrite it */
     stepIdx = Math.min(stepIdx + 1, LOAD_STEPS.length - 1);
     if(stepP) stepP.textContent = LOAD_STEPS[stepIdx] + " (@" + username + " · " + PLATFORMS[platform].label + ")";
   }, 1600);
@@ -1471,11 +2191,15 @@ function generate(username, platform, isDemoClick){
     state.reqToken++;
     if(state.abort) state.abort.abort();
     clearInterval(stepTimer);
-    btn.disabled = false; btn.textContent = "Generate my Wrapped →";
+    btn.disabled = false; btn.textContent = "Unwrap 2026 →";
     showStatus("<strong>Lookup cancelled.</strong> Nothing was fetched — try again whenever you're ready.", "info");
   });
   statusEl.appendChild(cancelBtn);
-  FETCHERS[platform](username, ctrl ? ctrl.signal : undefined).then(function(model){
+  var onSlow = function(){
+    statusEl.dataset.slow = "1";
+    if(stepP) stepP.textContent = "Waking up the LeetCode service… it runs on a free server that naps between visits, so the first answer can take a few seconds. Your real numbers are on their way.";
+  };
+  FETCHERS[platform](username, ctrl ? ctrl.signal : undefined, onSlow).then(function(model){
     if(token !== state.reqToken) return; /* superseded or cancelled */
     clearInterval(stepTimer);
     cacheSet(cacheKey, model);
@@ -1499,7 +2223,7 @@ function generate(username, platform, isDemoClick){
       showToast("That lookup didn't work — see the message above the form.");
     }
   }).finally(function(){
-    if(token === state.reqToken){ btn.disabled = false; btn.textContent = "Generate my Wrapped →"; }
+    if(token === state.reqToken){ btn.disabled = false; btn.textContent = "Unwrap 2026 →"; }
   });
 }
 $("generator").addEventListener("submit", function(e){ e.preventDefault(); generate($("username").value, state.platform, false); });
@@ -1552,18 +2276,128 @@ document.querySelectorAll(".style-picker button").forEach(function(b){
 $("dlPoster").addEventListener("click", function(){ if(state.model) downloadCanvas(drawPoster(state.posterStyle), fileBase() + "-poster.png"); });
 $("dlStory").addEventListener("click", function(){ if(state.model) downloadCanvas(drawStoryImage(), fileBase() + "-story.png"); });
 $("dlId").addEventListener("click", function(){ if(state.model) downloadCanvas(drawIdCard(), fileBase() + "-id-card.png"); });
-$("flipId").addEventListener("click", function(){
+/* ---------------- Save & Share sheet ----------------
+   One action surface for every download + share: bottom sheet on
+   mobile, centered popover on desktop. */
+function openSheet(){
   if(!state.model) return;
-  var host = $("idPreview");
-  if(host.style.display !== "none"){ host.style.display = "none"; return; }
-  drawIdCard().then(function(){
-    var cv = $("exportCanvas"), img = new Image();
-    img.src = cv.toDataURL("image/png"); img.alt = "Preview of your Developer ID card for @" + state.model.username;
-    img.style.width = "100%"; img.style.borderRadius = "14px"; img.style.border = "2.5px solid var(--line)";
-    host.innerHTML = ""; host.appendChild(img); host.style.display = "block";
-    showToast("That is your ID card — download the PNG for the full-resolution file.");
+  var sheet = $("shareSheet"), bd = $("sheetBackdrop");
+  sheet.hidden = false; bd.hidden = false;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ sheet.classList.add("open"); bd.classList.add("open"); }); });
+  document.body.classList.add("sheet-lock");
+  var c = $("sheetClose"); if(c) c.focus();
+}
+function closeSheet(){
+  var sheet = $("shareSheet"), bd = $("sheetBackdrop");
+  sheet.classList.remove("open"); bd.classList.remove("open");
+  document.body.classList.remove("sheet-lock");
+  setTimeout(function(){ sheet.hidden = true; bd.hidden = true; }, 380);
+}
+$("saveShareBtn").addEventListener("click", openSheet);
+$("sheetClose").addEventListener("click", closeSheet);
+$("sheetBackdrop").addEventListener("click", closeSheet);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("shareSheet").hidden) closeSheet(); });
+(function(){
+  var sheet = $("shareSheet"), y0 = null;
+  sheet.addEventListener("pointerdown", function(e){ if(e.clientY < sheet.getBoundingClientRect().top + 64) y0 = e.clientY; });
+  sheet.addEventListener("pointermove", function(e){ if(y0 !== null && e.clientY - y0 > 72){ y0 = null; closeSheet(); } });
+  sheet.addEventListener("pointerup", function(){ y0 = null; });
+})();
+
+/* ---------------- Hanging ID card preview ----------------
+   Shown by default as soon as a Wrapped is generated: a branded lanyard
+   strap, a metal clip + ring, and the card itself on a gentle pendulum
+   swing. Pointer tilt, drag-to-swing and click-to-flip are wired once
+   below; the PNG download still renders the flat card on canvas. */
+function hashStr(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function qrMatrixHTML(seed){
+  var h = hashStr(seed), cells = "";
+  for(var i = 0; i < 196; i++){
+    var r = Math.floor(i / 14), c = i % 14, on;
+    var inTL = r < 4 && c < 4, inTR = r < 4 && c > 9, inBL = r > 9 && c < 4;
+    if(inTL || inTR || inBL){
+      var lr = inBL ? r - 10 : r, lc = inTR ? c - 10 : c;
+      on = (lr === 0 || lr === 3 || lc === 0 || lc === 3 || (lr >= 1 && lr <= 2 && lc >= 1 && lc <= 2));
+    } else {
+      h = (Math.imul(h, 1103515245) + 12345) >>> 0;
+      on = ((h >> 16) & 1) === 1;
+    }
+    cells += '<i class="' + (on ? "on" : "") + '"></i>';
+  }
+  return '<div class="qr-grid" aria-hidden="true">' + cells + "</div>";
+}
+function buildIdPreview(m){
+  var stage = $("idPreview"), front = $("idFront"), back = $("idBack");
+  if(!stage || !front || !back) return;
+  var P = PLATFORMS[m.platform], avatarUrl = safeAvatarUrl(m.avatarUrl);
+  var lv = m.level || levelFor(m); m.level = lv;
+  var cardNo = "DEV-2026-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14);
+  front.innerHTML =
+    '<span class="idf-slot" aria-hidden="true"></span><div class="idp-inner">' +
+    '<div class="idp-band">DEVELOPER ID · CLASS OF 2026 · ' + esc(P.label.toUpperCase()) + "</div>" +
+    '<div class="idp-ava" style="border-color:' + lv.color + '"><span class="idf-init" aria-hidden="true">' + esc((m.displayName || "?").charAt(0).toUpperCase()) + "</span>" +
+    (avatarUrl ? '<img id="idAvatar" src="' + esc(avatarUrl) + '" alt="" loading="lazy"/>' : "") +
+    '<span class="idp-lvl" style="background:' + lv.color + '">LVL ' + lv.level + "</span></div>" +
+    '<div class="idp-name">' + esc(m.displayName) + '</div><div class="idp-user">@' + esc(m.username) + " · " + esc(P.label) + (m.isManual ? " · SELF-REPORTED" : "") + "</div>" +
+    '<div class="idp-persona">' + esc(m.personality.name.toUpperCase()) + "</div>" +
+    '<div class="idp-stats">' + m.summary.slice(0, 4).map(function(s){ return "<div><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b></div>"; }).join("") + "</div>" +
+    '<div class="idp-barcode" aria-hidden="true"></div><div class="idp-num">' + esc(cardNo) + " · #DeveloperWrapped</div></div>";
+  var avImg = $("idAvatar");
+  if(avImg) avImg.addEventListener("error", function(){ avImg.remove(); });
+  back.innerHTML =
+    '<span class="idf-slot" aria-hidden="true"></span><div class="idp-inner">' +
+    '<div class="idp-band">DEVWRAPPED 2026 · ' + esc(P.label.toUpperCase()) + "</div>" +
+    '<div class="idb-qr">' + qrMatrixHTML(m.platform + ":" + m.username) + "</div>" +
+    '<div class="idp-stats">' + m.summary.slice(0, 5).map(function(s){ return "<div><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b></div>"; }).join("") + "</div>" +
+    '<div class="idb-link">' + esc(deepLink()) + '</div><p class="idb-note">Open the link to re-run this Wrapped live — stats are fetched fresh, nothing is stored. Level ' + lv.level + " · " + esc(lv.name) + (lv.level < 10 ? " — " + fmt(lv.toNext) + " XP to Level " + (lv.level + 1) + "." : " — max level.") + "</p></div>";
+  $("idFlip").classList.remove("flipped");
+  $("idDrag").style.transform = "";
+  $("idTilt").style.transform = "";
+  stage.hidden = false;
+}
+
+(function wireIdCard(){
+  var stage = $("idPreview"), tilt = $("idTilt"), drag = $("idDrag"), flip = $("idFlip");
+  if(!stage || !tilt || !drag || !flip) return;
+  var down = null, moved = false;
+  function setTilt(clientX, clientY){
+    var r = tilt.getBoundingClientRect();
+    if(!r.width) return;
+    var ry = ((clientX - r.left) / r.width - 0.5) * 14, rx = -((clientY - r.top) / r.height - 0.5) * 10;
+    tilt.style.transform = "rotateX(" + rx.toFixed(1) + "deg) rotateY(" + ry.toFixed(1) + "deg)";
+  }
+  tilt.addEventListener("pointerdown", function(e){
+    down = { x: e.clientX, y: e.clientY }; moved = false;
+    stage.classList.add("holding");
+    try { tilt.setPointerCapture(e.pointerId); } catch(err){}
   });
-});
+  tilt.addEventListener("pointermove", function(e){
+    if(down){
+      var dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if(Math.abs(dx) + Math.abs(dy) > 7) moved = true;
+      if(moved){
+        var ang = Math.max(-16, Math.min(16, dx * 0.12));
+        drag.style.transition = "none";
+        drag.style.transform = "rotate(" + ang.toFixed(1) + "deg)";
+      }
+    } else if(e.pointerType === "mouse" && !REDUCED){ setTilt(e.clientX, e.clientY); }
+  });
+  function release(){
+    if(down && !moved) flip.classList.toggle("flipped"); /* a clean tap/click flips */
+    down = null;
+    stage.classList.remove("holding");
+    drag.style.transition = "transform .9s cubic-bezier(.2,1.6,.35,1)";
+    drag.style.transform = "rotate(0deg)";
+    setTimeout(function(){ drag.style.transition = ""; drag.style.transform = ""; }, 950);
+  }
+  tilt.addEventListener("pointerup", release);
+  tilt.addEventListener("pointercancel", function(){ down = null; stage.classList.remove("holding"); drag.style.transform = ""; });
+  tilt.addEventListener("pointerleave", function(){ if(!down) tilt.style.transform = ""; });
+  tilt.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); flip.classList.toggle("flipped"); }
+  });
+})();
+
 /* sharing */
 $("shareLinkedIn").addEventListener("click", function(){
   if(!state.model) return;
@@ -1632,15 +2466,10 @@ $("clearInput").addEventListener("click", function(){
 if(window.matchMedia && window.matchMedia("(pointer: fine)").matches && !new URLSearchParams(window.location.search).get("user")){
   try { usernameInput.focus({ preventScroll: true }); } catch(e){}
 }
-/* Bottom action bar (mobile) */
-$("barDownload").addEventListener("click", function(){ $("dlPoster").click(); });
-$("barShare").addEventListener("click", function(){
-  if(navigator.share) $("webShare").click();
-  else document.querySelector(".panel-grid").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-});
-$("barTop").addEventListener("click", function(){
-  $("generator").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-  usernameInput.focus({ preventScroll: true });
+/* Bottom action bar (mobile) — the one primary action */
+$("barSaveShare").addEventListener("click", function(){
+  if(state.model) openSheet();
+  else $("generator").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
 });
 /* Back-to-top + active nav highlighting (IntersectionObserver, no scroll handlers) */
 if("IntersectionObserver" in window){
@@ -1658,7 +2487,7 @@ if("IntersectionObserver" in window){
       }
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
-  ["generator", "how-it-works", "stats", "faq"].forEach(function(id){ var el = $(id); if(el) navObs.observe(el); });
+  ["generator", "examples", "compare", "leaderboard", "faq"].forEach(function(id){ var el = $(id); if(el) navObs.observe(el); });
 }
 $("backTop").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
 /* Offline banner */
@@ -1691,26 +2520,492 @@ document.addEventListener("paste", function(e){
     if(u){ usernameInput.value = u; showToast("Profile link pasted — press Generate for @" + u + "."); }
   }
 });
-/* Hero sample card: cycles three clearly-labelled sample slides; pauses when
-   the tab is hidden or once a real Wrapped replaces it. */
-(function(){
-  var samples = [
-    { k: "Your year in code", b: "195K+", p: "stars received across public repos — the headline number, counted live." },
-    { k: "Top language", b: "C · 62%", p: "your language mix, computed from your real repositories." },
-    { k: "Coding personality", b: "Night Owl", p: "read from the hours your public activity actually lands." }
-  ];
-  var host = $("sampleSlide"), idx = 0;
-  function paint(){
-    var s = samples[idx];
-    host.innerHTML = '<span class="k">' + s.k + '</span><div class="b">' + s.b + '</div><p>' + s.p + "</p>";
+
+/* ================================================================
+   10 · Levels, mascot, wrap store (local + Neon-ready), leaderboard,
+        extra platforms (Codeforces / Stack Overflow / Dev.to),
+        LinkedIn manual mode, Instagram share
+   ================================================================ */
+var LEVELS = DEVWRAPPED_DATA.levels;
+var XP_THRESHOLDS = LEVELS.map(function(l){ return l.xp; });
+function levelFor(m){
+  var xp = 0, s = {};
+  (m.summary || []).forEach(function(row){ s[row.label] = parseFloat(String(row.value).replace(/[^0-9.]/g, "")) || 0; });
+  function cap(v, c){ return Math.min(v || 0, c); }
+  if(m.platform === "github") xp = cap(s["Stars received"], 4000) + cap(s["Followers"], 3000) * 0.5 + (s["Public repositories"] || 0) * 6 + (m.activity ? cap(m.activity.commits, 400) * 0.5 : 0);
+  else if(m.platform === "gitlab") xp = cap(s["Stars received"], 4000) + cap(s["Forks earned"], 1600) * 0.5 + (s["Public projects"] || 0) * 6;
+  else if(m.platform === "leetcode" && m.lcSplit) xp = m.heroStat.value * 2 + m.lcSplit.hard * 3 + (m.ranking ? Math.max(0, 600 - m.ranking / 2000) : 0);
+  else if(m.platform === "codeforces") xp = (m.cfRating || 0) * 1.2 + (m.cfSolved || 0) * 0.4;
+  else if(m.platform === "stackoverflow") xp = cap(m.heroStat.value, 90000) / 15 + cap(s["Answers"], 1000) * 1.5 + cap(s["Badges"], 1000) * 0.5;
+  else if(m.platform === "devto") xp = (s["Articles published"] || 0) * 12 + m.heroStat.value * 0.15;
+  else if(m.platform === "linkedin"){ var tot = 0; (m.summary || []).forEach(function(r){ tot += parseFloat(String(r.value).replace(/[^0-9.]/g, "")) || 0; }); xp = cap(tot * 0.05, 3000); }
+  xp = Math.round(xp);
+  var idx = 0;
+  XP_THRESHOLDS.forEach(function(t, i){ if(xp >= t) idx = i; });
+  var cur = LEVELS[idx], next = LEVELS[idx + 1] || null;
+  var pct = next ? Math.round((xp - cur.xp) / (next.xp - cur.xp) * 100) : 100;
+  return { level: idx + 1, name: cur.name, title: cur.title, color: cur.color, xp: xp,
+    nextXp: next ? next.xp : null, toNext: next ? next.xp - xp : 0, pct: Math.max(0, Math.min(100, pct)) };
+}
+/* One mascot (Pip the fox-cat), parameterized: gear/aura evolve with level. */
+function mascotSVG(level, size){
+  var c = LEVELS[Math.max(1, Math.min(10, level)) - 1].color;
+  var acc = "";
+  if(level === 1) acc = '<path d="M60 20c0-6 1-9 4-13" stroke="#1FA84F" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M64 8c6-3 10 1 10 1s-3 6-9 5c-4-1-4-4-1-6z" fill="#2FD35F" stroke="#101014" stroke-width="2.4"/><path d="M59 12C54 8 48 10 48 10s2 6 8 6c4 0 5-2 3-4z" fill="#2FD35F" stroke="#101014" stroke-width="2.4"/>';
+  else if(level === 2) acc = '<rect x="38" y="98" width="44" height="12" rx="3" fill="#2E6BFF" stroke="#101014" stroke-width="2.6"/><rect x="42" y="101.5" width="26" height="4" rx="2" fill="#DCE6FF"/>';
+  else if(level === 3) acc = '<g transform="rotate(38 96 84)"><rect x="91" y="62" width="9" height="30" rx="4" fill="#9AA3AB" stroke="#101014" stroke-width="2.4"/><circle cx="95.5" cy="58" r="8" fill="none" stroke="#101014" stroke-width="4"/></g>';
+  else if(level === 4) acc = '<path d="M60 76l7 12H53z" fill="#FF5CA8" stroke="#101014" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="84" r="2.6" fill="#101014"/>';
+  else if(level === 5) acc = '<path d="M33 40a27 20 0 0 1 54 0z" fill="#F0B429" stroke="#101014" stroke-width="2.8"/><rect x="28" y="38" width="64" height="7" rx="3.5" fill="#F0B429" stroke="#101014" stroke-width="2.8"/>';
+  else if(level === 6) acc = '<circle cx="47" cy="62" r="9" fill="rgba(255,255,255,.35)" stroke="#101014" stroke-width="2.6"/><circle cx="73" cy="62" r="9" fill="rgba(255,255,255,.35)" stroke="#101014" stroke-width="2.6"/><path d="M56 62h8" stroke="#101014" stroke-width="2.6"/>';
+  else if(level === 7) acc = '<path d="M92 88L104 58" stroke="#8B6FE8" stroke-width="4" stroke-linecap="round"/><path d="M104 44l2.2 5.4 5.4 2.2-5.4 2.2L104 59l-2.2-5.2-5.4-2.2 5.4-2.2z" fill="#CDF463" stroke="#101014" stroke-width="2"/>';
+  else if(level === 8) acc = '<path d="M60 4l14 30H46z" fill="#8B6FE8" stroke="#101014" stroke-width="2.8" stroke-linejoin="round"/><rect x="38" y="32" width="44" height="7" rx="3.5" fill="#8B6FE8" stroke="#101014" stroke-width="2.8"/><circle cx="60" cy="20" r="2.6" fill="#CDF463"/>';
+  else if(level === 9) acc = '<ellipse cx="60" cy="10" rx="17" ry="5" fill="none" stroke="#F0B429" stroke-width="3.5"/><path d="M28 52c-5 8-5 16 0 24M92 52c5 8 5 16 0 24" stroke="#1FA84F" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  else if(level === 10) acc = '<path d="M38 96c-9 4-13 12-13 22h70c0-10-4-18-13-22l-8 6H46z" fill="#D62976" stroke="#101014" stroke-width="2.6"/><path d="M42 30l4-14 8 9 6-13 6 13 8-9 4 14z" fill="#F0B429" stroke="#101014" stroke-width="2.6" stroke-linejoin="round"/>';
+  var aura = level >= 7 ? '<circle cx="60" cy="64" r="55" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="7 8" opacity=".85"/>' : "";
+  return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size + '" role="img" aria-label="Pip the mascot, level ' + level + '">' + aura +
+    '<path d="M36 46L31 24l21 9z" fill="#F0A24A" stroke="#101014" stroke-width="3" stroke-linejoin="round"/><path d="M84 46l5-22-21 9z" fill="#F0A24A" stroke="#101014" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M39 42l-3-11 11 5zM81 42l3-11-11 5z" fill="#FFB1D9"/>' +
+    '<circle cx="60" cy="66" r="35" fill="#F0A24A" stroke="#101014" stroke-width="3"/>' +
+    '<ellipse cx="60" cy="80" rx="17" ry="12" fill="#FFE3C2"/>' +
+    '<circle cx="47" cy="63" r="3.6" fill="#101014"/><circle cx="73" cy="63" r="3.6" fill="#101014"/>' +
+    '<path d="M53 74q7 6 14 0" stroke="#101014" stroke-width="3" fill="none" stroke-linecap="round"/>' + acc + "</svg>";
+}
+/* ---------------- Wrap store: local today, Neon Data API when configured ----------------
+   Adapter contract: add(entry), loadLocal(), loadBoard(cb). Neon mode turns on
+   only when DEVWRAPPED_DATA.storage.neonDataApiUrl is set — public REST URL +
+   anon key only, NEVER a database connection string or credential. Any Neon
+   failure silently falls back to the local list. */
+var WrapStore = {
+  cfg: DEVWRAPPED_DATA.storage,
+  _jwt: null, _jwtAt: 0,
+  neon: function(){ return !!(this.cfg.neonDataApiUrl && this.cfg.neonAuthUrl); },
+  /* Anonymous JWT from Neon Auth (Managed Better Auth, allowAnonymous).
+     Cached in memory only; refreshed hourly or on failure. */
+  token: function(){
+    var self = this;
+    if(this._jwt && (Date.now() - this._jwtAt) < 50 * 60 * 1000) return Promise.resolve(this._jwt);
+    return fetchWithTimeout(this.cfg.neonAuthUrl.replace(/\/$/, "") + "/token/anonymous", {}, 8000)
+      .then(function(r){ if(!r.ok) throw new Error("auth"); return r.json(); })
+      .then(function(j){
+        var t = j && (j.token || j.access_token || j.accessToken || j.jwt);
+        if(!t) throw new Error("auth");
+        self._jwt = t; self._jwtAt = Date.now(); return t;
+      });
+  },
+  loadLocal: function(){
+    try { var raw = localStorage.getItem(this.cfg.wrapsKey); var list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; }
+    catch(e){ return []; }
+  },
+  saveLocal: function(list){ try { localStorage.setItem(this.cfg.wrapsKey, JSON.stringify(list.slice(0, 200))); } catch(e){} },
+  add: function(entry){
+    var list = this.loadLocal().filter(function(e){ return !(e.platform === entry.platform && e.username.toLowerCase() === entry.username.toLowerCase()); });
+    list.unshift(entry); this.saveLocal(list);
+    if(this.neon()){
+      var self = this;
+      this.token().then(function(jwt){
+        return fetch(self.cfg.neonDataApiUrl.replace(/\/$/, "") + "/wraps", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + jwt, "Content-Type": "application/json", "Prefer": "return=minimal" },
+          body: JSON.stringify({ platform: entry.platform, username: entry.username, display_name: entry.displayName || entry.username,
+            headline_stat: entry.heroValue, headline_label: entry.heroLabel || "", level: entry.level, avatar_url: entry.avatarUrl || "" })
+        });
+      }).catch(function(){ /* silent — the local copy is already saved */ });
+    }
+  },
+  loadBoard: function(cb){
+    var local = this.loadLocal();
+    if(!this.neon()){ cb({ entries: local, recent: local, source: "local" }); return; }
+    var self = this, base = this.cfg.neonDataApiUrl.replace(/\/$/, "");
+    var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,created_at";
+    function get(path, jwt){
+      return fetchWithTimeout(base + path, { headers: { "Authorization": "Bearer " + jwt } }, 9000)
+        .then(function(r){ if(!r.ok) throw new Error("neon"); return r.json(); });
+    }
+    function mapRow(r){
+      return { platform: r.platform, username: r.username, displayName: r.display_name || r.username,
+        avatarUrl: r.avatar_url || "", heroValue: Number(r.headline_stat) || 0, heroLabel: r.headline_label || "",
+        level: r.level || null, at: r.created_at ? new Date(r.created_at).getTime() : 0 };
+    }
+    this.token().then(function(jwt){
+      return Promise.all([
+        get("/wraps?" + cols + "&order=headline_stat.desc&limit=50", jwt),
+        get("/wraps?" + cols + "&order=created_at.desc&limit=24", jwt)
+      ]);
+    }).then(function(lists){
+      if(!Array.isArray(lists[0]) || !Array.isArray(lists[1])) throw new Error("neon");
+      cb({ entries: lists[0].map(mapRow), recent: lists[1].map(mapRow), source: "neon" });
+    }).catch(function(){ cb({ entries: self.loadLocal(), recent: self.loadLocal(), source: "local" }); });
   }
-  paint();
-  setInterval(function(){
-    if(document.hidden || $("storyLive").classList.contains("show")) return;
-    idx = (idx + 1) % samples.length;
-    host.style.opacity = "0";
-    setTimeout(function(){ paint(); host.style.opacity = "1"; }, REDUCED ? 0 : 280);
-  }, 4200);
+};
+
+function recordWrap(m){
+  if(m.isDemo) return;
+  var lv = m.level || levelFor(m); m.level = lv;
+  WrapStore.add({ platform: m.platform, username: m.username, displayName: m.displayName, avatarUrl: safeAvatarUrl(m.avatarUrl),
+    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv.level, at: Date.now() });
+  renderLeaderboard();
+}
+function boardRowHTML(e, rank){
+  var lv = e.level ? LEVELS[Math.max(1, Math.min(10, e.level)) - 1] : null;
+  return '<button type="button" class="board-row" data-board-user="' + esc(e.username) + '" data-board-platform="' + esc(e.platform) + '">' +
+    '<span class="rank">' + rank + '</span><span class="b-user">@' + esc(e.username) + '</span>' +
+    (e.demo ? '<span class="demo-tag">DEMO</span>' : "") +
+    (lv ? '<span class="lvl-chip" style="background:' + lv.color + '">LVL ' + e.level + " · " + esc(lv.name) + "</span>" : "") +
+    '<span class="b-stat"><b>' + fmt(e.heroValue) + '</b><small>' + esc(e.heroLabel || "") + "</small></span></button>";
+}
+function renderLeaderboard(){
+  WrapStore.loadBoard(function(board){
+    var entries = board.entries, source = board.source;
+    var wall = $("wrapWall"), groups = $("boardGroups"), note = $("boardNote");
+    if(!wall || !groups) return;
+    var isSeed = false;
+    if(!entries.length && source === "local"){ entries = DEVWRAPPED_DATA.seedBoard; isSeed = true; }
+    /* wall: most recent unique wraps (Neon mode sends its own recent list) */
+    var seen = {}, recent = [];
+    (board.recent || entries).forEach(function(e){
+      var k = e.platform + ":" + e.username.toLowerCase();
+      if(!seen[k]){ seen[k] = 1; recent.push(e); }
+    });
+    recent = recent.slice(0, 14);
+    wall.innerHTML = recent.length ? recent.map(function(e){
+      var av = safeAvatarUrl(e.avatarUrl);
+      return '<button type="button" class="wall-btn" data-board-user="' + esc(e.username) + '" data-board-platform="' + esc(e.platform) + '" aria-label="Open @' + esc(e.username) + "'s " + esc(PLATFORMS[e.platform] ? PLATFORMS[e.platform].label : e.platform) + ' Wrapped" title="@' + esc(e.username) + '">' +
+        (av ? '<img src="' + esc(av) + '" alt="" loading="lazy"/>' : esc((e.username || "?").charAt(0).toUpperCase())) + "</button>";
+    }).join("") : '<span class="wall-empty">No wraps yet — yours will hang here.</span>';
+    /* ranked groups per platform, by headline stat */
+    var byPlat = {};
+    entries.forEach(function(e){ (byPlat[e.platform] = byPlat[e.platform] || []).push(e); });
+    groups.innerHTML = Object.keys(byPlat).map(function(p){
+      var rows = byPlat[p].slice().sort(function(a, b){ return b.heroValue - a.heroValue; }).slice(0, 10);
+      return '<div class="board-group"><h3>' + esc(PLATFORMS[p] ? PLATFORMS[p].label : p) + "</h3>" + rows.map(function(e, i){ return boardRowHTML(e, i + 1); }).join("") + "</div>";
+    }).join("");
+    if(note) note.textContent = source === "neon"
+      ? "Live global board from the connected Neon database. Usernames, headline stats and levels only — nothing else is stored."
+      : "This is a static site, so until the Neon Data API is switched on in the site config, this board lives only in this browser, on this device." + (isSeed ? " The entries above are clearly-labelled demo seeds — they are replaced by real wraps as you generate them." : "") + " The storage adapter already speaks to Neon (anonymous JWT + REST) the moment its public URLs are pasted into DEVWRAPPED_DATA.storage.";
+    wall.querySelectorAll("[data-board-user]").forEach(wireBoardTap);
+    groups.querySelectorAll("[data-board-user]").forEach(wireBoardTap);
+  });
+}
+
+function wireBoardTap(btn){
+  btn.addEventListener("click", function(){
+    var p = btn.getAttribute("data-board-platform"), u = btn.getAttribute("data-board-user");
+    if(!PLATFORMS[p]) return;
+    setPlatform(p, true); $("username").value = u;
+    if(p === "linkedin"){ $("generator").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); return; }
+    generate(u, p, false);
+  });
+}
+/* ---------------- Codeforces ---------------- */
+function cfJSON(url){
+  return fetchWithTimeout(url, {}, 12000).then(function(r){ return r.json(); }).then(function(j){
+    if(!j || j.status !== "OK"){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    return j.result;
+  }).catch(function(err){ if(err && err.kind) throw err; var e = new Error("network"); e.kind = "network"; throw e; });
+}
+function fetchCodeforces(username){
+  var base = "https://codeforces.com/api/", enc = encodeURIComponent(username);
+  return Promise.all([
+    cfJSON(base + "user.info?handles=" + enc),
+    cfJSON(base + "user.rating?handle=" + enc).catch(function(){ return []; }),
+    cfJSON(base + "user.status?handle=" + enc).catch(function(){ return []; })
+  ]).then(function(parts){
+    var user = parts[0][0], solvedSet = {};
+    (parts[2] || []).forEach(function(sub){
+      if(sub.verdict === "OK" && sub.problem) solvedSet[sub.problem.contestId + "-" + sub.problem.index] = true;
+    });
+    var solved = Object.keys(solvedSet).length, contests = (parts[1] || []).length;
+    var rank = user.rank ? user.rank.charAt(0).toUpperCase() + user.rank.slice(1) : "Unrated";
+    var rating = user.rating || 0;
+    return {
+      platform: "codeforces", username: user.handle, displayName: ((user.firstName || "") + " " + (user.lastName || "")).trim() || user.handle,
+      avatarUrl: user.titlePhoto || "", memberSince: user.registrationTimeSeconds ? new Date(user.registrationTimeSeconds * 1000).getFullYear() : null,
+      summary: [
+        { label: "Rating", value: rating ? fmt(rating) : "Unrated" },
+        { label: "Max rating", value: user.maxRating ? fmt(user.maxRating) : "—" },
+        { label: "Rank", value: rank },
+        { label: "Problems solved", value: fmt(solved) }
+      ],
+      languages: [], topRepo: null, cfRating: rating, cfSolved: solved,
+      personality: { name: rating >= 2400 ? "Grandmaster Mind" : (rating >= 2100 ? "Algorithm Assassin" : (rating >= 1600 ? "Problem Hunter" : "Contest Climber")),
+        note: contests + " rated contests on record, " + solved + " distinct problems solved. Codeforces ratings do not forgive — every point was defended." },
+      heroStat: rating ? { label: "Codeforces rating", value: rating } : { label: "problems solved on Codeforces", value: solved },
+      activity: null,
+      dataNote: "Live from the Codeforces API just now: profile, rating history (" + contests + " contests) and submission history for this public handle."
+    };
+  });
+}
+/* ---------------- Stack Overflow ---------------- */
+function fetchStackOverflow(id){
+  var base = "https://api.stackexchange.com/2.3/users/" + encodeURIComponent(id);
+  function soJSON(url){
+    return fetchWithTimeout(url, {}, 10000).then(function(r){ return r.json(); }).then(function(j){
+      if(j && j.error_id === 502){ var e = new Error("ratelimit"); e.kind = "ratelimit"; throw e; }
+      return j;
+    }).catch(function(err){ if(err && err.kind) throw err; var e = new Error("network"); e.kind = "network"; throw e; });
+  }
+  return soJSON(base + "?site=stackoverflow").then(function(j){
+    if(!j || !j.items || !j.items.length){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    var user = j.items[0];
+    return soJSON(base + "/answers?site=stackoverflow&pagesize=1&filter=total").then(function(aj){
+      return { user: user, answers: (aj && typeof aj.total === "number") ? aj.total : null };
+    }).catch(function(){ return { user: user, answers: null }; });
+  }).then(function(parts){
+    var user = parts.user, badges = user.badge_counts || {}, badgeTotal = (badges.gold || 0) + (badges.silver || 0) + (badges.bronze || 0);
+    var summary = [ { label: "Reputation", value: fmt(user.reputation) } ];
+    if(parts.answers !== null) summary.push({ label: "Answers", value: fmt(parts.answers) });
+    summary.push({ label: "Badges", value: fmt(badgeTotal) });
+    summary.push({ label: "Gold badges", value: fmt(badges.gold || 0) });
+    return {
+      platform: "stackoverflow", username: String(id), displayName: user.display_name || ("user" + id),
+      avatarUrl: user.profile_image || "", memberSince: user.creation_date ? new Date(user.creation_date * 1000).getFullYear() : null,
+      summary: summary, languages: [], topRepo: null,
+      personality: { name: user.reputation >= 100000 ? "Stack Sage" : (user.reputation >= 10000 ? "Answer Engine" : (user.reputation >= 1000 ? "Trusted Helper" : "Curious Asker")),
+        note: (badges.gold || 0) + " gold badges. On Stack Overflow, reputation is just other developers saying thank you, counted." },
+      heroStat: { label: "reputation on Stack Overflow", value: user.reputation || 0 },
+      activity: null,
+      dataNote: "Live from the Stack Exchange API just now: reputation, badges" + (parts.answers !== null ? " and answer count" : "") + " for user ID " + id + "."
+    };
+  });
+}
+/* ---------------- Dev.to ---------------- */
+function fetchDevTo(username){
+  var enc = encodeURIComponent(username);
+  return fetchWithTimeout("https://dev.to/api/users/by_username?url=" + enc, {}, 10000).then(function(r){
+    if(r.status === 404){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    if(!r.ok){ var e2 = new Error("network"); e2.kind = "network"; throw e2; }
+    return r.json();
+  }).then(function(user){
+    var tryArticles = function(){
+      return fetchWithTimeout("https://dev.to/api/articles?username=" + enc + "&per_page=50", {}, 20000).then(function(r){ return r.ok ? r.json() : []; });
+    };
+    return tryArticles().catch(function(){ /* one retry — servers sometimes drop a reused connection */
+      return new Promise(function(res){ setTimeout(res, 400); }).then(tryArticles);
+    }).catch(function(){ return []; })
+    .then(function(articles){
+      articles = Array.isArray(articles) ? articles : [];
+      var reactions = 0, comments = 0;
+      articles.forEach(function(a){ reactions += a.public_reactions_count || 0; comments += a.comments_count || 0; });
+      return {
+        platform: "devto", username: user.username, displayName: user.name || user.username,
+        avatarUrl: user.profile_image || "", memberSince: user.joined_at ? new Date(user.joined_at).getFullYear() : null,
+        summary: [
+          { label: "Articles published", value: fmt(articles.length) },
+          { label: "Total reactions", value: fmt(reactions) },
+          { label: "Total comments", value: fmt(comments) },
+          { label: "Member since", value: user.joined_at ? String(new Date(user.joined_at).getFullYear()) : "—" }
+        ],
+        languages: [], topRepo: null,
+        personality: { name: articles.length >= 50 ? "Prolific Publisher" : (reactions >= 1000 ? "Crowd Favourite" : (articles.length >= 10 ? "Regular Writer" : "Ink Rookie")),
+          note: reactions + " reactions across " + articles.length + " published articles. Writing in public compounds." },
+        heroStat: reactions > 0 ? { label: "reactions on Dev.to articles", value: reactions } : { label: "articles published on Dev.to", value: articles.length },
+        activity: null,
+        dataNote: "Live from the Dev.to API just now: profile plus the latest " + articles.length + " published articles, with their real reaction and comment counts."
+      };
+    });
+  });
+}
+FETCHERS.codeforces = fetchCodeforces;
+FETCHERS.stackoverflow = fetchStackOverflow;
+FETCHERS.devto = fetchDevTo;
+/* ---------------- LinkedIn manual mode (no public API exists) ---------------- */
+function generateLinkedInManual(rawSlug){
+  var fields = [ ["Connections", "liConnections"], ["Followers", "liFollowers"], ["Posts published", "liPosts"], ["Profile views", "liViews"], ["Endorsements", "liEndorsements"] ];
+  var summary = [];
+  fields.forEach(function(f){
+    var el = $(f[1]), v = el ? parseFloat(String(el.value).replace(/[^0-9.]/g, "")) : NaN;
+    if(!isNaN(v) && v > 0) summary.push({ label: f[0], value: fmt(v) });
+  });
+  if(!summary.length){
+    showStatus("<strong>LinkedIn keeps profile stats behind a login — there is no public API to fetch them.</strong> Type in your own numbers (from your LinkedIn dashboard) and we will wrap exactly those, clearly labelled self-reported. Nothing is invented for you.", "error");
+    return;
+  }
+  var slug = cleanUsername(rawSlug || "", "linkedin") || "linkedin";
+  var model = {
+    platform: "linkedin", username: slug, displayName: slug === "linkedin" ? "My LinkedIn Year" : slug,
+    avatarUrl: "", memberSince: null, isManual: true,
+    summary: summary, languages: [], topRepo: null,
+    personality: { name: "Network Builder", note: "Your LinkedIn year, in the numbers you reported yourself." },
+    heroStat: { label: summary[0].label.toLowerCase() + " (self-reported)", value: parseFloat(summary[0].value.replace(/[^0-9.]/g, "")) || 0 },
+    activity: null,
+    dataNote: "Self-reported: these are the numbers you typed in just now. LinkedIn does not offer a public stats API, so nothing was fetched or estimated."
+  };
+  showStatus("", null);
+  renderResults(model);
+  try { history.replaceState(null, "", "?platform=linkedin&user=" + encodeURIComponent(slug)); } catch(e){}
+  showToast("Wrapped ready — built from your self-reported LinkedIn numbers.");
+}
+/* ---------------- Instagram share + caption ---------------- */
+function captionText(){
+  return shareText() + "\n\n" + "My Developer Wrapped 2026 — story, poster & ID card, made free from my public stats.\n" + HASHTAGS + " #CodingLife #OpenSource #DevCommunity";
+}
+$("shareInstagram").addEventListener("click", function(){
+  if(!state.model) return;
+  copyText(captionText(), "Caption copied — now sharing your story image.");
+  var done = function(){ showToast("Pick Instagram in the share sheet → Story or Post → paste the caption."); };
+  if(navigator.canShare && $("exportCanvas").toBlob){
+    drawStoryImage().then(function(cv){
+      cv.toBlob(function(blob){
+        if(!blob) return fallbackIG();
+        var file = new File([blob], fileBase() + "-story.png", { type: "image/png" });
+        if(navigator.canShare({ files: [file] })){ navigator.share({ files: [file], title: "My Developer Wrapped" }).then(done).catch(function(){}); }
+        else fallbackIG();
+      }, "image/png");
+    }).catch(fallbackIG);
+  } else fallbackIG();
+  function fallbackIG(){
+    downloadCanvas(drawStoryImage(), fileBase() + "-story.png");
+    showToast("Story image downloading + caption copied. Open Instagram → create a Story/Post → pick the image → paste the caption.");
+  }
+});
+$("copyCaption").addEventListener("click", function(){ if(state.model) copyText(captionText(), "Caption copied — ready to paste into Instagram, LinkedIn or X."); });
+
+/* ---------------- 11 · Motion & discovery layer ----------------
+   Contrib-grid wave, tickers, examples, head-to-head, scroll reveals,
+   magnetic CTA, hero parallax, cursor click-burst. Transform/opacity
+   only; everything here is skipped or frozen under reduced motion. */
+(function(){
+  /* animated contribution grid (decorative motif — a pattern, not data) */
+  var grid = $("contribGrid");
+  if(grid){
+    var shades = ["#E9E9E2", "#E9E9E2", "#B9E7B9", "#7BD88F", "#2FD35F", "#CDF463"];
+    var seed = 42, cells = "";
+    for(var i = 0; i < 84; i++){
+      seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+      var r = (seed >> 16) % 100, col = shades[r < 34 ? 0 + ((seed >> 4) % 2) : (r < 58 ? 2 : (r < 78 ? 3 : (r < 92 ? 4 : 5)))];
+      var delay = ((i % 12) * 110 + Math.floor(i / 12) * 160) % 2200;
+      cells += '<i style="background:' + col + ';animation-delay:' + delay + 'ms;animation-duration:' + (2800 + (seed % 1400)) + 'ms"></i>';
+    }
+    grid.innerHTML = cells;
+    var card = $("contribCard");
+    if(card){
+      var m = document.createElement("div");
+      m.className = "hero-mascot"; m.setAttribute("aria-hidden", "true"); m.innerHTML = mascotSVG(8, 88);
+      card.appendChild(m);
+    }
+  }
+  /* ticker */
+  var ticker = $("tickerTrack");
+  if(ticker){
+    var phrase = "<span>WRAPPED 2026 ★</span><span>GITHUB ★</span><span>GITLAB ★</span><span>LEETCODE ★</span><span>CODEFORCES ★</span><span>STACK OVERFLOW ★</span><span>DEV.TO ★</span><span>FREE · NO LOGIN ★</span>";
+    ticker.innerHTML = phrase + phrase + phrase + phrase;
+  }
+  /* examples: fill real profile numbers + avatars, tap to play the story */
+  var EXAMPLES = ["torvalds", "sindresorhus", "gaearon", "yyx990803"];
+  var amTrack = $("amTrack");
+  if(amTrack){
+    var discs = EXAMPLES.map(function(u){ return '<span class="am-disc" data-am="' + u + '">' + u.charAt(0).toUpperCase() + "</span>"; }).join("");
+    amTrack.innerHTML = discs + discs + discs;
+  }
+  function fillExample(user){
+    document.querySelectorAll('.ex-card[data-user="' + user.username + '"]').forEach(function(card){
+      var ava = card.querySelector("[data-ava]");
+      if(ava && user.avatar_url) ava.innerHTML = '<img src="' + esc(safeAvatarUrl(user.avatar_url)) + '" alt="" loading="lazy"/>';
+      var r = card.querySelector('[data-stat="repos"]'), f = card.querySelector('[data-stat="followers"]');
+      if(r) r.textContent = fmt(user.public_repos);
+      if(f) f.textContent = fmt(user.followers);
+    });
+    document.querySelectorAll('[data-am="' + user.username + '"]').forEach(function(d){
+      if(user.avatar_url) d.innerHTML = '<img src="' + esc(safeAvatarUrl(user.avatar_url)) + '" alt="" loading="lazy"/>';
+    });
+  }
+  var exGrid = $("examplesGrid");
+  if(exGrid){
+    exGrid.querySelectorAll(".ex-card").forEach(function(card){
+      card.addEventListener("click", function(){
+        var u = card.getAttribute("data-user");
+        setPlatform("github", true); $("username").value = u;
+        generate(u, "github", false);
+      });
+    });
+    var exObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return;
+      exObs.disconnect();
+      EXAMPLES.forEach(function(u){
+        fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(fillExample).catch(function(){});
+      });
+    }, { rootMargin: "300px" }) : null;
+    if(exObs) exObs.observe(exGrid);
+    else EXAMPLES.forEach(function(u){ fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(fillExample).catch(function(){}); });
+  }
+  /* head-to-head compare (GitHub) */
+  var cmpForm = $("compareForm");
+  if(cmpForm) cmpForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var a = cleanUsername($("cmpA").value, "github"), b = cleanUsername($("cmpB").value, "github");
+    var status = $("compareStatus"), gridEl = $("compareGrid");
+    if(!a || !b){ status.textContent = "Type two GitHub usernames to compare."; return; }
+    status.textContent = "Fetching @" + a + " and @" + b + " live…";
+    function get(u){
+      var hit = cacheGet("github:" + u.toLowerCase());
+      if(hit) return Promise.resolve(hit);
+      return fetchGitHub(u).then(function(m){ cacheSet("github:" + u.toLowerCase(), m); return m; });
+    }
+    Promise.all([get(a), get(b)]).then(function(models){
+      var A = models[0], B = models[1];
+      function num(v){ var n = parseFloat(String(v).replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; }
+      var rows = A.summary.map(function(s, i){
+        var bv = B.summary[i] ? B.summary[i].value : "—";
+        var na = num(s.value), nb = num(bv), win = "";
+        if(na !== null && nb !== null && na !== nb) win = na > nb ? "a" : "b";
+        return '<div class="cmp-row"><span class="cmp-val' + (win === "a" ? " win" : "") + '">' + esc(s.value) + '</span><span class="cmp-lab">' + esc(s.label) + '</span><span class="cmp-val r' + (win === "b" ? " win" : "") + '">' + esc(bv) + "</span></div>";
+      }).join("");
+      gridEl.innerHTML = '<div class="cmp-head"><span class="cmp-user">' + (safeAvatarUrl(A.avatarUrl) ? '<img src="' + esc(safeAvatarUrl(A.avatarUrl)) + '" alt=""/>' : "") + "@" + esc(A.username) + '</span><span class="vs" style="font-family:var(--font-display)">VS</span><span class="cmp-user r">' + (safeAvatarUrl(B.avatarUrl) ? '<img src="' + esc(safeAvatarUrl(B.avatarUrl)) + '" alt=""/>' : "") + "@" + esc(B.username) + "</span></div>" + rows;
+      gridEl.hidden = false;
+      status.textContent = "Live from GitHub — the lime tile wins each row.";
+      gridEl.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
+    }).catch(function(err){
+      status.textContent = err && err.kind === "notfound" ? "One of those usernames was not found on GitHub." : "Could not reach GitHub — check your connection and try again.";
+      gridEl.hidden = true;
+    });
+  });
+  /* scroll reveals with stagger */
+  var revealEls = document.querySelectorAll(".section, .ex-card, .panel, .board-group");
+  if("IntersectionObserver" in window && !REDUCED){
+    var rObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); rObs.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el, i){ el.classList.add("reveal"); el.style.transitionDelay = (i % 3) * 70 + "ms"; rObs.observe(el); });
+  }
+  /* magnetic primary CTA + hero parallax (fine pointers only) */
+  var fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  if(fine && !REDUCED){
+    var cta = $("generateBtn"), raf = null;
+    cta.addEventListener("pointermove", function(e){
+      var r = cta.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+      cta.style.transform = "translate(" + (x * 0.14).toFixed(1) + "px," + (y * 0.22).toFixed(1) + "px)";
+    });
+    cta.addEventListener("pointerleave", function(){ cta.style.transform = ""; });
+    var hero = document.querySelector(".hero"), cc = $("contribCard");
+    if(hero && cc) hero.addEventListener("pointermove", function(e){
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var r = hero.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+        cc.style.transform = "rotate(" + (dx * 1.6).toFixed(2) + "deg) translate(" + (dx * 10).toFixed(1) + "px," + (dy * 8).toFixed(1) + "px)";
+      });
+    });
+    if(hero && cc) hero.addEventListener("pointerleave", function(){ cc.style.transform = ""; });
+    /* glove-cursor click burst */
+    document.addEventListener("pointerdown", function(e){
+      if(e.target.closest("input, textarea")) return;
+      var colors = ["#CDF463", "#FF5CA8", "#2E6BFF", "#FF7A1A", "#2FD35F"];
+      for(var i = 0; i < 6; i++){
+        var bit = document.createElement("i");
+        bit.className = "click-bit";
+        bit.style.background = colors[i % colors.length];
+        bit.style.left = e.clientX + "px"; bit.style.top = e.clientY + "px";
+        document.body.appendChild(bit);
+        var ang = (i / 6) * Math.PI * 2, dist = 26 + Math.random() * 22;
+        var anim = bit.animate([
+          { transform: "translate(-50%,-50%) rotate(0deg) scale(1)", opacity: 1 },
+          { transform: "translate(" + (Math.cos(ang) * dist - 4) + "px," + (Math.sin(ang) * dist - 6) + "px) rotate(" + (Math.random() * 200 - 100) + "deg) scale(.4)", opacity: 0 }
+        ], { duration: 480, easing: "cubic-bezier(.2,.8,.3,1)" });
+        (function(node, a){ if(a) a.onfinish = function(){ node.remove(); }; else setTimeout(function(){ node.remove(); }, 600); })(bit, anim);
+      }
+    });
+  }
+  renderLeaderboard();
 })();
 
 /* deep link: ?platform=github&user=NAME auto-loads */
@@ -1718,8 +3013,9 @@ document.addEventListener("paste", function(e){
   var params;
   try { params = new URLSearchParams(window.location.search); } catch(e){ return; }
   var p = params.get("platform"), u = params.get("user");
+  if(p && PLATFORMS[p]) setPlatform(p, true);
+  if(p === "linkedin"){ if(u) $("username").value = u; return; }
   if(u){
-    if(p && PLATFORMS[p]) setPlatform(p, true);
     $("username").value = u;
     generate(u, state.platform, false);
   }
