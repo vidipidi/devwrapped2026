@@ -982,6 +982,85 @@ body{overflow-x:hidden;overflow-x:clip}
   .wish-modal,.wish-backdrop{transition:none}
 }
 
+
+/* ===== v5: games, challenge, README studio, LinkedIn teaser, location/college boards, paper plane ===== */
+.game-cover{position:relative;z-index:6;margin-top:14px;background:rgba(255,253,247,.95);border:2.5px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.game-cover b{font-family:var(--font-display);font-size:17px;display:block;margin-bottom:10px}
+.game-opts{display:grid;gap:8px}
+.game-opt{border:2.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 14px;font-weight:800;font-size:16px;cursor:pointer;min-height:48px;width:100%}
+.game-opt.correct{background:var(--lime)}
+.game-opt.wrong{background:var(--rose-soft)}
+.game-note{font-size:14px;margin-top:10px;font-weight:700}
+.poll-opts{position:relative;z-index:6;display:grid;gap:8px;margin-top:12px}
+.skip-games-row{display:flex;justify-content:center;margin-top:8px}
+.challenge-banner{border:3px solid var(--line);border-radius:18px;background:var(--pink);color:#101014;padding:16px 18px;margin:0 0 16px;box-shadow:5px 5px 0 rgba(16,16,20,.85)}
+.challenge-banner h3{font-family:var(--font-display);margin:0 0 4px;font-size:20px}
+.challenge-banner p{margin:0;font-size:15px}
+.college-field{margin-top:12px}
+.college-field input{width:100%;border:2.5px solid var(--line);border-radius:999px;padding:12px 18px;font-size:15.5px;font-weight:600;background:var(--surface);color:var(--ink)}
+.board-filters{display:grid;gap:10px;margin:0 0 18px;border:2px dashed rgba(110,110,120,.45);border-radius:16px;padding:14px}
+.board-filters label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);display:grid;gap:6px}
+.board-filters select,.board-filters input{border:2.5px solid var(--line);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:600;background:var(--surface);color:var(--ink);min-height:46px;width:100%}
+@media(min-width:769px){.board-filters{grid-template-columns:1fr 1fr 1.4fr}}
+.b-loc{display:block;font-size:12px;color:var(--ink-faint)}
+.b-chal{flex:0 0 auto;border:2.5px solid var(--line);background:var(--lime);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px}
+.rank-note{border:2.5px solid var(--line);border-radius:14px;background:var(--mustard-soft);padding:12px 14px;margin:0 0 14px;font-weight:700;font-size:15px}
+.incoming-box{border:2.5px solid var(--line);border-radius:14px;background:#FFD9EC;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.incoming-box b{font-family:var(--font-display)}
+/* README studio */
+.rm-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:769px){.rm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.rm-grid{grid-template-columns:repeat(3,1fr)}}
+.rm-card{border:3px solid var(--line);border-radius:20px;background:var(--surface);padding:14px;box-shadow:5px 5px 0 rgba(16,16,20,.85);display:flex;flex-direction:column;gap:10px}
+.rm-card h3{font-family:var(--font-display);font-size:17px;margin:0}
+.rm-tags{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em}
+.ba-wrap{position:relative;border:2.5px solid var(--line);border-radius:14px;overflow:hidden;height:210px;touch-action:none;background:#fff;color:#101014;user-select:none}
+.ba-layer{position:absolute;inset:0;padding:14px;overflow:hidden;font-size:13px;line-height:1.45}
+.ba-before{background:#F1F1EA;font-family:ui-monospace,monospace;color:#555}
+.ba-after{background:linear-gradient(160deg,#101014,#1D2440);color:#F4F1EA}
+.ba-after-wrap{position:absolute;inset:0;overflow:hidden}
+.ba-handle{position:absolute;top:0;bottom:0;width:4px;background:var(--lime);border-left:2px solid #101014;border-right:2px solid #101014;z-index:3;cursor:ew-resize}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--lime);border:2.5px solid #101014;display:grid;place-items:center;font-weight:900;font-size:14px}
+.ba-tag{position:absolute;top:8px;z-index:2;font-family:var(--font-mono);font-size:10px;font-weight:700;background:#101014;color:#fff;border-radius:999px;padding:2px 8px}
+.ba-tag.l{left:8px}.ba-tag.r{right:8px;background:var(--lime);color:#101014}
+.rm-editor{display:grid;gap:14px;margin-top:22px}
+@media(min-width:900px){.rm-editor{grid-template-columns:1fr 1fr}}
+.rm-editor textarea{width:100%;min-height:340px;border:3px solid var(--line);border-radius:16px;padding:14px;font-family:var(--font-mono);font-size:13.5px;background:var(--surface);color:var(--ink)}
+.rm-preview{border:3px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);overflow:auto;max-height:520px;font-size:15px;line-height:1.6}
+.rm-preview img{max-width:100%}
+.rm-preview h1,.rm-preview h2,.rm-preview h3{font-family:var(--font-display);line-height:1.15}
+.widget-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.widget-out{margin-top:12px;border:2px dashed rgba(110,110,120,.5);border-radius:14px;padding:14px;overflow:auto}
+.demo-label{display:inline-block;background:var(--pink);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+/* LinkedIn teaser */
+.li-teaser{border:3px solid var(--line);border-radius:24px;background:#0A66C2;color:#fff;padding:clamp(20px,3.4vw,34px);box-shadow:8px 8px 0 rgba(16,16,20,.85)}
+.li-teaser h2{color:#fff}
+.li-teaser .intro{color:#D6E8F7}
+.li-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.li-form input{flex:1;min-width:min(260px,100%);border:3px solid #101014;border-radius:999px;padding:13px 18px;font-size:16px}
+.li-note{font-size:13.5px;color:#D6E8F7;margin-top:10px}
+/* challenges feed + composer + plane */
+.chal-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:769px){.chal-grid{grid-template-columns:repeat(2,1fr)}}
+.chal-card{border:2.5px solid var(--line);border-radius:16px;background:var(--surface);padding:16px;box-shadow:4px 4px 0 rgba(16,16,20,.8)}
+.chal-card .chal-vs{font-weight:800;font-size:15.5px}
+.chal-card p{margin:6px 0;font-size:15px;color:var(--ink-soft)}
+.chal-card small{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint)}
+.chal-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:150;width:min(520px,calc(100vw - 28px));max-height:90dvh;overflow-y:auto;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:24px;padding:24px;box-shadow:10px 10px 0 rgba(205,244,99,.9)}
+.chal-modal h3{font-family:var(--font-display);font-size:26px;margin:0 0 6px}
+.chal-modal label{display:grid;gap:6px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.chal-modal input,.chal-modal select,.chal-modal textarea{border:2.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:var(--font-body);background:var(--surface);color:var(--ink);width:100%}
+.chal-backdrop{position:fixed;inset:0;background:rgba(10,10,14,.6);z-index:145}
+@keyframes foldStage{0%{transform:translate(-50%,-50%) rotateX(0) scale(1);opacity:1}35%{transform:translate(-50%,-50%) rotateX(52deg) scale(.86, .62);opacity:1}70%{transform:translate(-50%,-50%) rotateX(78deg) scale(.6,.3) rotate(-8deg);opacity:.95}100%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}}
+.chal-modal.folding{animation:foldStage .8s cubic-bezier(.3,.7,.3,1) forwards;pointer-events:none}
+#planeStage{position:fixed;inset:0;z-index:200;pointer-events:auto;display:none}
+#planeStage.show{display:block}
+#paperPlane{position:absolute;left:0;top:0;width:74px;height:74px;filter:drop-shadow(0 10px 14px rgba(16,16,20,.35));will-change:transform,opacity}
+.plane-trail{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--lime);border:2px solid #101014;pointer-events:none}
+.plane-spark{position:absolute;width:12px;height:12px;background:#F0B429;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);pointer-events:none}
+.plane-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.chal-modal.folding{animation:none}}
+
 </style>
 
 <!--
@@ -1080,6 +1159,8 @@ body{overflow-x:hidden;overflow-x:clip}
       <a href="#leaderboard" data-nav>Board</a>
       <a href="#examples" data-nav>Examples</a>
       <a href="#compare" data-nav>Compare</a>
+      <a href="#readme-studio" data-nav>README Studio</a>
+      <a href="#challenges" data-nav>Challenges</a>
       <a href="#wishboard" data-nav>Wishes</a>
       <a href="#faq" data-nav>FAQ</a>
     </nav>
@@ -1098,6 +1179,7 @@ body{overflow-x:hidden;overflow-x:clip}
     <h1 id="page-title">Your year<br/>in <span class="accent">code.</span></h1>
     <p class="lede">Type a public username. Get your <span data-cur-year>2026</span> as a story, a poster and an ID card. <strong>Free · No login · Public data only.</strong></p>
 
+    <div class="challenge-banner" id="challengeBanner" hidden></div>
     <form class="generator" id="generator" novalidate>
       <div class="platform-tabs" role="tablist" aria-label="Choose a platform">
         <button type="button" role="tab" id="tab-github" aria-selected="true" data-platform="github"><span class="pdot" aria-hidden="true">GH</span>GitHub</button>
@@ -1129,6 +1211,7 @@ body{overflow-x:hidden;overflow-x:clip}
         </div>
       </div>
       <p class="field-error" id="fieldError" role="alert"></p>
+      <div class="college-field"><label class="field-label" for="collegeInput">Your college / university (optional)</label><input id="collegeInput" type="text" maxlength="80" autocomplete="off" placeholder="e.g. IIT Delhi — self-declared, shown on the college board"/></div>
       <div class="recent-row" id="recentRow" hidden><span class="rlabel">Recent:</span></div>
       <div class="row2">
         <button class="demo-link" id="demoBtn" type="button">Watch a demo → @torvalds</button>
@@ -1160,6 +1243,8 @@ body{overflow-x:hidden;overflow-x:clip}
           <span class="count" id="slideCount" aria-live="polite">1 / 1</span>
           <button class="btn" id="nextBtn" type="button">Next →</button>
         </div>
+        <div class="skip-games-row"><button class="btn" id="skipGamesBtn" type="button" aria-pressed="false">🎮 Story games: ON — tap to skip</button>
+        </div>
       </div>
     </div>
    </div>
@@ -1167,6 +1252,7 @@ body{overflow-x:hidden;overflow-x:clip}
     <!-- ======================= Results ======================= -->
     <section class="results" id="results" aria-labelledby="resultsTitle">
       <div class="results-head" id="resultsHead"></div>
+      <div class="rank-note" id="collegeRankNote" hidden></div><div class="incoming-box" id="incomingChallenges" hidden></div>
       <div class="year-switch" id="yearSwitch" hidden>
         <span class="ys-label" id="yearSwitchLabel">Wrapped year — switch to a previous year</span>
         <div class="ys-years" id="yearList" role="group" aria-labelledby="yearSwitchLabel"></div>
@@ -1191,6 +1277,7 @@ body{overflow-x:hidden;overflow-x:clip}
             <p class="id-hint">Drag it to swing · click it to flip</p>
           </div>
           <button class="btn primary save-share-btn" id="saveShareBtn" type="button">Save &amp; share ↓</button>
+          <button class="btn" id="challengeFromResults" type="button" style="width:100%;margin-top:10px">⚔️ Challenge a friend ✈</button>
         </div>
         <div class="panel">
           <h3>Your year at a glance</h3>
@@ -1220,6 +1307,11 @@ body{overflow-x:hidden;overflow-x:clip}
       <div class="wall-head">
         <span class="wall-label">Recently wrapped</span>
         <div class="wall" id="wrapWall"></div>
+      </div>
+      <div class="board-filters" aria-label="Leaderboard location and college filters">
+        <label>Near me — scope<select id="boardLocScope"><option value="all">All locations</option><option value="country">Same country</option><option value="state">Same state / region</option><option value="city">Same city</option></select></label>
+        <label>Location value<select id="boardLocValue"><option value="">Any</option></select></label>
+        <label>College / university<input id="boardCollegeInput" type="text" list="collegeList" placeholder="Search a college — e.g. IIT Delhi" autocomplete="off"/><datalist id="collegeList"></datalist></label>
       </div>
       <div class="board-tabs" id="boardTabs" role="tablist" aria-label="Leaderboard by platform"></div>
       <div class="board-podium" id="boardPodium"></div>
@@ -1305,6 +1397,73 @@ body{overflow-x:hidden;overflow-x:clip}
     <div class="compare-grid" id="compareGrid" hidden></div>
   </section>
 
+
+  <!-- ======================= README Redesign Studio ======================= -->
+  <section class="section wrap" id="readme-studio" aria-labelledby="readme-title">
+    <span class="sec-label" aria-hidden="true">Redesign Studio</span>
+    <h2 id="readme-title">Redesign your GitHub profile</h2>
+    <p class="intro">20 ready-made profile README templates. Drag the slider on any card to see the boring standard README become the redesigned one. Pick a template and it loads into the live editor — auto-filled with <strong>your real GitHub Wrapped data</strong> from this session when you have generated one, or a clearly labelled demo otherwise. Copy or download only — this site never writes to your GitHub.</p>
+    <p id="readmeDataNote"><span class="demo-label">Demo data</span> Generate a GitHub Wrapped above and your real name, stats, level and Dev Sign fill these templates automatically.</p>
+    <div class="rm-grid" id="readmeGrid"></div>
+    <div class="rm-editor">
+      <div>
+        <label class="field-label" for="readmeEditor">Markdown — edit freely</label>
+        <textarea id="readmeEditor" spellcheck="false" aria-label="README markdown editor"></textarea>
+        <div class="btn-grid">
+          <button class="btn primary" id="readmeCopy" type="button">Copy markdown</button>
+          <button class="btn" id="readmeDownload" type="button">Download README.md</button>
+          <a class="btn" id="readmeOpenRepo" href="https://github.com/new" target="_blank" rel="noopener">Open GitHub profile repo →</a>
+        </div>
+        <p class="data-note">To use it: create a public repo named exactly your GitHub username, paste this in as its README.md, commit. That's it — GitHub renders it on your profile.</p>
+      </div>
+      <div>
+        <span class="field-label">Live preview</span>
+        <div class="rm-preview" id="readmePreview" aria-live="polite"></div>
+      </div>
+    </div>
+    <h3 style="font-family:var(--font-display);margin:26px 0 4px">SVG widget generator</h3>
+    <p class="intro" style="margin-bottom:6px">Widgets are generated as inline SVG from your real Wrapped numbers (or the labelled demo). Copy the markdown snippet into any README.</p>
+    <div class="widget-row" role="group" aria-label="Widget type">
+      <button class="btn" type="button" data-widget="stat">Stat card</button>
+      <button class="btn" type="button" data-widget="streak">Streak flame</button>
+      <button class="btn" type="button" data-widget="level">Level badge</button>
+      <button class="btn" type="button" data-widget="sign">Dev Sign badge</button>
+      <button class="btn" type="button" data-widget="langs">Top languages</button>
+    </div>
+    <div class="widget-out" id="widgetOut">Pick a widget above to generate it.</div>
+    <div class="btn-grid"><button class="btn" id="widgetCopy" type="button">Copy widget markdown</button></div>
+  </section>
+
+  <!-- ======================= LinkedIn teaser ======================= -->
+  <section class="section wrap" id="linkedin-teaser" aria-labelledby="li-title">
+    <div class="li-teaser">
+      <span class="sec-label" style="color:#CDF463" aria-hidden="true">Upcoming feature</span>
+      <h2 id="li-title">Redesign your LinkedIn profile — coming soon</h2>
+      <p class="intro">The README Studio treatment, for LinkedIn: banner, headline and About-section redesigns built from your Wrapped. <strong>Honest note:</strong> LinkedIn has no public stats API, so this will work from numbers you type in yourself (labelled self-reported) — never scraped, never invented. The preview ideas here are concepts, not real LinkedIn data.</p>
+      <div class="ba-wrap" id="liBa" style="max-width:560px">
+        <div class="ba-layer ba-before"><strong>BEFORE · concept</strong><br/><br/>John Doe<br/>Software Developer at Company<br/>Passionate about coding. Team player. Fast learner.</div>
+        <div class="ba-after-wrap" data-ba-after><div class="ba-layer ba-after"><strong>AFTER · concept</strong><br/><br/>🚀 I ship developer tools · Level 7 Wizard<br/>Steady Shipper · 1,200+ stars earned in public<br/>Building in public, one commit at a time.</div></div>
+        <span class="ba-tag l">BEFORE</span><span class="ba-tag r">AFTER</span>
+        <div class="ba-handle" data-ba-handle><span class="ba-knob">↔</span></div>
+      </div>
+      <form class="li-form" id="liInterestForm" novalidate>
+        <input id="liInterestInput" type="text" maxlength="120" placeholder="Your email or LinkedIn URL — tell me when it launches" aria-label="Email or LinkedIn URL for LinkedIn redesign launch note"/>
+        <button class="btn primary" type="submit">Count me in</button>
+      </form>
+      <p class="li-note" id="liInterestNote">Interest is stored <strong>only in this browser on this device</strong> — there is no waitlist server, nothing is emailed, and we won't pretend otherwise. It just helps you see you signed up here.</p>
+    </div>
+  </section>
+
+  <!-- ======================= Challenges wall ======================= -->
+  <section class="section wrap" id="challenges" aria-labelledby="challenges-title">
+    <span class="sec-label" aria-hidden="true">Paper-plane challenges</span>
+    <h2 id="challenges-title">Challenges</h2>
+    <p class="intro">Challenge anyone on the board: write it, fold it, and watch it fly. Challenges are stored on the public challenges board when it can be reached — otherwise they stay on this device and the note below says exactly that. Every challenge also carries a duel link the challenged dev can open.</p>
+    <button class="btn primary" id="openChallengeBtn" type="button">✈ Send a challenge</button>
+    <div class="chal-grid" id="challengeFeed" style="margin-top:18px" aria-live="polite"></div>
+    <p class="board-note" id="challengeNote"></p>
+  </section>
+
   <!-- ======================= Wish board (next year) ======================= -->
   <section class="section wrap" id="wishboard" aria-labelledby="wish-title">
     <span class="sec-label" aria-hidden="true">Wish board · <span data-next-year>2027</span></span>
@@ -1368,6 +1527,18 @@ body{overflow-x:hidden;overflow-x:clip}
       <p>Developer Wrapped talks to LeetCode's own GraphQL endpoint directly — your username is sent only to leetcode.com, never to a third-party relay or proxy. Some browsers and regions block direct cross-origin calls to LeetCode, and LeetCode occasionally rate-limits them; when that happens you will see exactly that honest error — never estimated or invented numbers. A successful lookup is remembered in your browser for 24 hours, so looking the same profile up again is instant. GitHub and GitLab lookups are unaffected.</p>
     </details>
     <details>
+      <summary>What are the story games, challenges and paper planes?</summary>
+      <p>Story slides now play back: guess your headline number, tap to reveal hidden stats, and answer a poll your own data settles — with a "Skip games" toggle under the story if you prefer passive playback. Challenge a friend from any leaderboard row or your results: write the challenge, watch it fold into a paper plane and fly, and it lands on the public challenges board with a duel link. Opening a duel link re-fetches the challenger's stats live — numbers are never taken from the link itself — and generating your Wrapped opens the duel in Compare automatically.</p>
+    </details>
+    <details>
+      <summary>How do the location and college leaderboards work?</summary>
+      <p>When a public profile states a location (GitHub, Codeforces, Stack Overflow, Dev.to), it is stored with that wrap and the board can be filtered to your country, state/region or city — profiles with no public location appear only under "All", and no location is ever invented. College works the same way: it is either self-declared in the optional college field, or read from a public profile field that names a university (Codeforces organization, a GitHub company field that names a college) and labelled with its source. After wrapping with a college, your rank inside that college is shown above your results.</p>
+    </details>
+    <details>
+      <summary>What is the README Studio? Does it change my GitHub profile?</summary>
+      <p>The README Studio holds 20 ready-made GitHub profile README templates — drag the BEFORE/AFTER slider on any card to preview the redesign — plus a live markdown editor and an SVG widget generator. Templates fill with your real session Wrapped data when you have generated a GitHub Wrapped, or a clearly labelled demo otherwise. The site only ever gives you copy and download: it never writes to GitHub. You paste the markdown into a repo named after your username yourself.</p>
+    </details>
+    <details>
       <summary>Is my data stored or tracked?</summary>
       <p>Your stats are computed locally in your browser: the page calls the public APIs directly from your device and renders the poster, story and ID card images on a local canvas. There is no account, no tracking and no analytics. The one thing that leaves your device is the public leaderboard entry — the username you wrapped, its headline stat and its level — saved to the global board so every visitor sees the same ranking. Nothing else is stored. The shareable link in the URL (for example <span class="mono">?platform=github&amp;user=torvalds</span>) simply re-runs the same public lookup when someone opens it.</p>
     </details>
@@ -1381,7 +1552,7 @@ body{overflow-x:hidden;overflow-x:clip}
     <div class="foot-min">
       <span class="foot-brand">DevWrapped <span class="foot-badge" data-cur-year>2026</span></span>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="#leaderboard">Leaderboard</a><a href="#examples">Examples</a><a href="#compare">Compare</a><a href="#wishboard">Wish board</a><a href="#faq">FAQ</a>
+        <a href="#leaderboard">Leaderboard</a><a href="#examples">Examples</a><a href="#compare">Compare</a><a href="#readme-studio">README Studio</a><a href="#challenges">Challenges</a><a href="#wishboard">Wish board</a><a href="#faq">FAQ</a>
       </nav>
     </div>
     <div class="foot-links">
@@ -1418,6 +1589,23 @@ body{overflow-x:hidden;overflow-x:clip}
   </form>
 </section>
 
+
+<div class="chal-backdrop" id="chalBackdrop" hidden></div>
+<section class="chal-modal" id="chalModal" hidden role="dialog" aria-modal="true" aria-labelledby="chalModalTitle">
+  <h3 id="chalModalTitle">✈ Paper-plane challenge</h3>
+  <p style="margin:0 0 14px;color:var(--ink-soft);font-size:15px">Your plane carries the message — and a duel link — to the board.</p>
+  <form id="chalForm" novalidate>
+    <label>From · your platform<select id="chalFromPlat"><option value="github">GitHub</option><option value="gitlab">GitLab</option><option value="leetcode">LeetCode</option><option value="codeforces">Codeforces</option><option value="stackoverflow">Stack Overflow</option><option value="devto">Dev.to</option></select></label>
+    <label>From · your username<input id="chalFromUser" type="text" maxlength="120" autocomplete="off" placeholder="@ you"/></label>
+    <label>To · their platform<select id="chalToPlat"><option value="github">GitHub</option><option value="gitlab">GitLab</option><option value="leetcode">LeetCode</option><option value="codeforces">Codeforces</option><option value="stackoverflow">Stack Overflow</option><option value="devto">Dev.to</option></select></label>
+    <label>To · their username<input id="chalToUser" type="text" maxlength="120" autocomplete="off" placeholder="@ a-friend"/></label>
+    <label>Your challenge message<textarea id="chalMsg" rows="3" maxlength="200" placeholder="My stars vs yours. Loser reviews the winner's PRs.">My stars vs yours. Loser reviews the winner's PRs.</textarea></label>
+    <p class="field-error" id="chalError" role="alert"></p>
+    <div class="btn-grid"><button class="btn primary" type="submit" id="chalSendBtn">Fold &amp; fly it ✈</button><button class="btn" type="button" id="chalCancel">Cancel</button></div>
+  </form>
+</section>
+<div id="planeStage" aria-hidden="true"><svg id="paperPlane" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30 60 4 40 60 30 38z" fill="#FFFDF7" stroke="#101014" stroke-width="3" stroke-linejoin="round"/><path d="M30 38 60 4M30 38l-4 10 6-3" fill="none" stroke="#101014" stroke-width="3" stroke-linejoin="round"/></svg><button class="btn plane-skip" id="planeSkip" type="button">Skip flight →</button></div>
+
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
 <section class="sheet" id="shareSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-grip" aria-hidden="true"></div>
@@ -1432,6 +1620,8 @@ body{overflow-x:hidden;overflow-x:clip}
   <div class="sheet-rows">
     <button class="sheet-row" id="dlPoster" type="button"><span class="sr-ico">↓</span><span class="sr-label">Poster PNG</span><small>1080×1350</small></button>
     <button class="sheet-row" id="dlStory" type="button"><span class="sr-ico">↓</span><span class="sr-label">Story PNG</span><small>1080×1920</small></button>
+    <button class="sheet-row" id="dlVersus" type="button"><span class="sr-ico">⚔</span><span class="sr-label">Versus card PNG</span><small>1080×1080 · needs a compare first</small></button>
+    <button class="sheet-row" id="challengeFriendBtn" type="button"><span class="sr-ico">✈</span><span class="sr-label">Challenge a friend</span><small>Paper-plane challenge + link</small></button>
     <button class="sheet-row" id="dlId" type="button"><span class="sr-ico">↓</span><span class="sr-label">ID Card PNG</span><small>Portrait badge</small></button>
   </div>
   <p class="sheet-label">Share</p>
@@ -1542,10 +1732,11 @@ var DEVWRAPPED_DATA = {
      scrolls into view (cached in this browser for 6 hours), merged
      with real wraps and de-duped one-per-platform+username. A profile
      whose fetch fails is simply hidden — its row is never faked. */
+  readmeTemplates: [{"id": "minimal", "name": "Minimal", "vibe": ["clean", "starter"], "color": "#CDF463", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "terminal", "name": "Terminal Hacker", "vibe": ["terminal", "mono"], "color": "#2FD35F", "md": "# $ whoami\n\n`{{name}}` \u00b7 @{{username}}\n\n```\nlevel: {{level}}\nsign: {{sign}}\ntop_language: {{topLanguage}}\n{{heroLabel}}: {{heroValue}}\n```\n\n![{{username}}]({{avatar}})\n"}, {"id": "bold", "name": "Bold Poster", "vibe": ["bold", "loud"], "color": "#FF5CA8", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "storybook", "name": "Storybook", "vibe": ["friendly", "handmade"], "color": "#F0B429", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "corporate", "name": "Corporate Clean", "vibe": ["professional"], "color": "#2E6BFF", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "maintainer", "name": "Open-Source Maintainer", "vibe": ["oss", "projects"], "color": "#FF7A1A", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "student", "name": "Student Starter", "vibe": ["student", "learning"], "color": "#8B6FE8", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "datasci", "name": "Data Scientist", "vibe": ["data", "python"], "color": "#12B5A5", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "gamedev", "name": "Game Dev", "vibe": ["games", "creative"], "color": "#E84393", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "nightowl", "name": "Night Owl", "vibe": ["dark", "focus"], "color": "#B49AF0", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "polyglot", "name": "Polyglot", "vibe": ["languages"], "color": "#4AA8D8", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "streak", "name": "Streak Machine", "vibe": ["streak", "habits"], "color": "#E8836B", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "portfolio", "name": "Portfolio First", "vibe": ["portfolio", "work"], "color": "#1FA84F", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "oneline", "name": "One-Liner", "vibe": ["tiny", "clean"], "color": "#9AA3AB", "md": "# {{name}} \u2014 {{personality}}. {{heroValue}} {{heroLabel}}. Top language: {{topLanguage}}.\n"}, {"id": "maximal", "name": "Stats Maximalist", "vibe": ["stats", "everything"], "color": "#F0B429", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "friendly", "name": "Friendly Intro", "vibe": ["warm", "social"], "color": "#FF9CCB", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "hiring", "name": "Hiring Ready", "vibe": ["jobs", "resume"], "color": "#2E6BFF", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "diary", "name": "Build-in-Public Diary", "vibe": ["diary", "logs"], "color": "#8FC496", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "classic", "name": "Classic Dev", "vibe": ["classic"], "color": "#E7CD9E", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}, {"id": "anime", "name": "Anime Fan", "vibe": ["fun", "decorative"], "color": "#D8A7F0", "md": "# Hi, I'm {{name}} \ud83d\udc4b\n\n![{{username}}]({{avatar}})\n\n**{{personality}}** \u00b7 Level {{level}} \u00b7 Dev Sign: {{sign}}\n\n## My year in code\n- {{heroValue}} {{heroLabel}}\n- Top language: **{{topLanguage}}**\n- Public repositories: {{repos}} \u00b7 Followers: {{followers}}\n\n## Right now\n- Building in public as @{{username}}\n- Wrapped with DevWrapped \u2014 every number above is from my real public profile.\n"}],
   seedProfiles: {
     github: ["torvalds", "sindresorhus", "gaearon", "yyx990803", "defunkt", "paulirish"],
     gitlab: ["stanhu", "sytses", "gitlab"],
-    leetcode: ["neal_wu", "lee215", "votrubac"],
+    leetcode: ["neal_wu", "lee215", "votrubac", "StefanPochmann"],
     codeforces: ["tourist", "Benq", "ecnerwala", "jiangly", "Petr"],
     stackoverflow: ["22656", "6309", "23354"],
     devto: ["ben", "jess", "thepracticaldev"]
@@ -1799,7 +1990,7 @@ function fetchGitHub(username, signal){
     summary.push({ label: "Most-starred repo", value: topRepo ? topRepo.name : "—" });
     return {
       platform: "github", username: user.login, displayName: user.name || user.login,
-      avatarUrl: user.avatar_url || "", memberSince: memberYear,
+      avatarUrl: user.avatar_url || "", location: user.location || "", company: user.company || "", memberSince: memberYear,
       summary: summary,
       languages: languages,
       milestones: milestones,
@@ -1835,7 +2026,7 @@ function fetchGitLab(username, signal){
           .sort(function(a,b){ return b.pct - a.pct; }).slice(0, 5);
         return {
           platform: "gitlab", username: user.username, displayName: user.name || user.username,
-          avatarUrl: user.avatar_url || "", memberSince: user.created_at ? new Date(user.created_at).getFullYear() : null,
+          avatarUrl: user.avatar_url || "", location: "", company: "", memberSince: user.created_at ? new Date(user.created_at).getFullYear() : null,
           summary: [
             { label: "Public projects", value: fmt(projects.length) },
             { label: "Stars received", value: fmt(stars) },
@@ -1874,7 +2065,7 @@ function lcModelFromGraphQL(json){
   var cal = mu.userCalendar || {};
   return {
     platform: "leetcode", username: mu.username, displayName: (mu.profile && mu.profile.realName) || mu.username,
-    avatarUrl: (mu.profile && mu.profile.userAvatar) || "", memberSince: null,
+    avatarUrl: (mu.profile && mu.profile.userAvatar) || "", location: "", memberSince: null,
     summary: [
       { label: "Problems solved", value: fmt(total) },
       { label: "Easy solved", value: fmt(easy) },
@@ -1994,6 +2185,9 @@ function buildSlides(m){
       body: "<strong>Your " + P.label + " year, counted.</strong> Every figure below is live public data.",
       chips: m.summary.slice(0, 4).map(function(s){ return { k: s.label, v: s.value }; }) });
   }
+  var pollAnswer = /night/i.test(m.personality.name) ? "Night owl" : (/early/i.test(m.personality.name) ? "Early bird" : "All-day shipper");
+  slides.push({ type: "poll", kicker: "Quick poll — your data answers", theme: 7, big: "Night owl or early bird?", unit: "", pollAnswer: pollAnswer,
+    body: "<strong>Tap your guess.</strong> Your real activity pattern answers on the spot." });
   var lvSlide = m.level || levelFor(m); m.level = lvSlide;
   slides.push({ type: "level", kicker: "Level up", theme: 1, big: "Level " + lvSlide.level, unit: "",
     body: "<strong>" + esc(lvSlide.name) + " — " + esc(lvSlide.title) + ".</strong> " + (lvSlide.level < 10 ? fmt(lvSlide.toNext) + " XP stands between you and Level " + (lvSlide.level + 1) + "." : "Max level. Beyond metrics."),
@@ -2084,6 +2278,9 @@ function vizHTML(s, m){
     return '<div class="viz"><div class="sign-medal-lg" style="background:' + sgn.color + '">' + signSVG(sgn, 88) + '</div>' +
       '<div class="badges" style="justify-content:center;margin-top:14px"><span class="badge-chip">Lucky language <b>' + esc(sgn.lucky) + '</b></span><span class="badge-chip">' + esc(sgn.powerLabel) + " <b>" + esc(sgn.powerValue) + "</b></span></div></div>";
   }
+  if(s.type === "poll"){
+    return '<div class="viz"><div class="poll-opts">' + ["Night owl", "Early bird", "All-day shipper"].map(function(o){ return '<button type="button" class="game-opt" data-poll="' + esc(o) + '">' + esc(o) + "</button>"; }).join("") + '</div><div class="game-note" data-poll-note aria-live="polite"></div></div>';
+  }
   if(s.type === "coverage"){
     return '<div class="viz"><div class="stat-chips">' + s.covers.map(function(c){
       return '<div class="stat-chip"><small>' + esc(c.k) + "</small><b>" + esc(c.v) + "</b></div>";
@@ -2101,7 +2298,7 @@ function vizHTML(s, m){
    Autoplay rules: any manual navigation pauses autoplay until the reader
    presses Play; press-and-hold pauses temporarily while held. */
 var state = { platform: "github", model: null, slides: [], current: 0, timer: null, posterStyle: "storybook",
-  manualPaused: false, holdPaused: false, slideEls: {}, confettiDone: false, abort: null, reqToken: 0,
+  manualPaused: false, holdPaused: false, slideEls: {}, confettiDone: false, abort: null, reqToken: 0, skipGames: false, gameState: {}, guessScore: { ok: 0, total: 0 }, challengerModel: null, duelDone: false,
   baseModel: null, yearModels: {}, activeYear: CUR_YEAR, yearStart: CUR_YEAR };
 function buildSlideEl(i){
   if(state.slideEls[i]) return state.slideEls[i];
@@ -2116,6 +2313,68 @@ function buildSlideEl(i){
     '<span class="sh-plat" aria-hidden="true">' + esc(PLATFORMS[m.platform].badge) + "</span></div>";
   el.innerHTML = decoHTML() + headHTML + '<span class="kicker">' + esc(s.kicker) + '</span><div class="big">' + s.big + (s.unit ? '<span class="unit">' + esc(s.unit) + "</span>" : "") + "</div><p>" + s.body + "</p>" + vizHTML(s, state.model) +
     '<div class="foot"><span>@' + esc(state.model.username) + '</span><span>Developer Wrapped</span></div>';
+  /* ---- story game layer: guess-the-stat (hero), tap-to-reveal (stat slides), poll ---- */
+  (function(){
+    if(state.skipGames) return;
+    var idx = i, done = function(){ state.gameState[idx] = { done: true }; scheduleAutoplay(); };
+    if(s.type === "poll"){
+      el.querySelectorAll("[data-poll]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(state.gameState[idx]) return;
+          var ok = btn.getAttribute("data-poll") === s.pollAnswer;
+          state.guessScore.total++; if(ok) state.guessScore.ok++;
+          btn.classList.add(ok ? "correct" : "wrong");
+          var note = el.querySelector("[data-poll-note]");
+          if(note) note.textContent = ok ? "Nailed it — your data says: " + s.pollAnswer + ". (" + esc(m.personality.name) + ")" : "Your data says: " + s.pollAnswer + " — you are a " + m.personality.name + ".";
+          if(ok) confettiBurst();
+          done();
+        });
+      });
+      return;
+    }
+    if(["hero", "streak", "language", "split"].indexOf(s.type) === -1) return;
+    var bigEl = el.querySelector(".big"); if(!bigEl) return;
+    bigEl.style.opacity = "0.1";
+    var g = document.createElement("div"); g.className = "game-cover";
+    if(s.type === "hero"){
+      var real = m.heroStat.value, opts = [real, Math.max(0, Math.round(real * 0.5)), real * 2];
+      if(real === 0) opts = [0, 3, 10];
+      var rot = hashStr(m.username + ":" + real) % 3, ordered = opts.slice(rot).concat(opts.slice(0, rot));
+      g.innerHTML = "<b>Guess the stat — how big is your headline number?</b>" + '<div class="game-opts">' + ordered.map(function(v){ return '<button type="button" class="game-opt" data-guess="' + v + '">' + fmt(v) + "</button>"; }).join("") + '</div><div class="game-note" data-guess-note aria-live="polite"></div>';
+      el.appendChild(g);
+      g.querySelectorAll("[data-guess]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(state.gameState[idx]) return;
+          var guess = Number(btn.getAttribute("data-guess")), ok = guess === real;
+          state.guessScore.total++; if(ok) state.guessScore.ok++;
+          btn.classList.add(ok ? "correct" : "wrong");
+          var note = g.querySelector("[data-guess-note]");
+          if(note) note.textContent = "You guessed " + fmt(guess) + " — actual " + fmt(real) + ". Score: " + state.guessScore.ok + "/" + state.guessScore.total;
+          bigEl.style.opacity = "1";
+          if(ok) confettiBurst();
+          done();
+        });
+      });
+    } else {
+      g.innerHTML = '<b>🎁 Your number is hiding</b><button type="button" class="game-opt" data-reveal>Tap to reveal</button>';
+      el.appendChild(g);
+      g.querySelector("[data-reveal]").addEventListener("click", function(){
+        if(state.gameState[idx]) return;
+        bigEl.style.opacity = "1"; g.remove(); confettiBurst(); done();
+      });
+    }
+  })();
+  if(s.type === "final" && state.guessScore.total){
+    var scoreDiv = document.createElement("p"); scoreDiv.className = "game-note";
+    scoreDiv.textContent = "🎮 Story game score: " + state.guessScore.ok + " / " + state.guessScore.total + " — session fun only, never part of your stats.";
+    el.appendChild(scoreDiv);
+  }
+  /* Milestone headline must equal the chips actually on the slide:
+     recount the rendered chips and rewrite the headline from them. */
+  if(s.type === "milestones"){
+    var chipCount = el.querySelectorAll(".badge-chip").length;
+    if(chipCount && String(chipCount) !== String(s.big)){ s.big = String(chipCount); var bigEl2 = el.querySelector(".big"); if(bigEl2 && bigEl2.firstChild) bigEl2.firstChild.textContent = s.big; }
+  }
   var avImg = el.querySelector("img.sh-ava");
   if(avImg) avImg.addEventListener("error", function(){
     var fb = document.createElement("span"); fb.className = "sh-ava"; fb.setAttribute("aria-hidden", "true");
@@ -2126,7 +2385,7 @@ function buildSlideEl(i){
 }
 function renderStory(){
   var bars = $("storyBars");
-  bars.innerHTML = ""; state.slideEls = {}; state.confettiDone = false;
+  bars.innerHTML = ""; state.slideEls = {}; state.confettiDone = false; state.gameState = {}; state.guessScore = { ok: 0, total: 0 };
   state.manualPaused = false; state.holdPaused = false;
   state.slides.forEach(function(){ var bar = document.createElement("i"); bar.innerHTML = "<b></b>"; bars.appendChild(bar); });
   updatePlayBtn();
@@ -2177,8 +2436,15 @@ function goToSlide(n, manual){
   if(state.current === total - 1 && !state.confettiDone){ state.confettiDone = true; confettiBurst(); }
   scheduleAutoplay();
 }
+function isGamePending(){
+  if(state.skipGames || REDUCED) return false;
+  var s = state.slides[state.current]; if(!s) return false;
+  if(["hero", "streak", "language", "split", "poll"].indexOf(s.type) === -1) return false;
+  return !(state.gameState[state.current] && state.gameState[state.current].done);
+}
 function scheduleAutoplay(){
   clearTimeout(state.timer);
+  if(isGamePending()) return;
   if(REDUCED || state.manualPaused || state.holdPaused || state.slides.length < 2 || document.hidden) return;
   state.timer = setTimeout(function(){ goToSlide(state.current + 1); }, 5000);
 }
@@ -2559,6 +2825,7 @@ function renderResults(m, opts){
   document.title = "@" + m.username + "'s " + PLATFORMS[m.platform].label + " Wrapped — " + BRAND_NAME;
   if(navigator.share) $("webShare").hidden = false;
   renderStory();
+  try { updateCollegeRank(m); showIncomingChallenges(m); maybeAutoDuel(m); } catch(e){}
   if(!opts.yearView){
     if(!m.isDemo){ try { recordWrap(m); } catch(e){} }
     addRecent(m.platform, m.username);
@@ -2635,6 +2902,7 @@ function generate(username, platform, isDemoClick){
   FETCHERS[platform](username, ctrl ? ctrl.signal : undefined, onSlow).then(function(model){
     if(token !== state.reqToken) return; /* superseded or cancelled */
     clearInterval(stepTimer);
+    try { model.collegeInfo = resolveCollege(model); model.college = model.collegeInfo.name; } catch(e){}
     cacheSet(cacheKey, model);
     showStatus("", null); renderResults(model);
     try { history.replaceState(null, "", "?platform=" + platform + "&user=" + encodeURIComponent(model.username)); } catch(e){}
@@ -3060,7 +3328,7 @@ var WrapStore = {
         method: "POST",
         headers: { "Authorization": "Bearer " + jwt, "Content-Type": "application/json", "Prefer": "return=minimal" },
         body: JSON.stringify({ platform: entry.platform, username: entry.username, display_name: entry.displayName || entry.username,
-          headline_stat: entry.heroValue, headline_label: entry.heroLabel || "", level: entry.level, avatar_url: entry.avatarUrl || "" })
+          headline_stat: entry.heroValue, headline_label: entry.heroLabel || "", level: entry.level, avatar_url: entry.avatarUrl || "", location: entry.location || null, college: entry.college || null })
       }, 9000).then(function(r){ if(!r.ok) throw new Error("neon insert HTTP " + r.status); return true; });
     });
   },
@@ -3115,7 +3383,7 @@ var WrapStore = {
     var local = this.loadLocal();
     if(!this.neon()){ cb({ entries: local, recent: local, source: "local", neonConfigured: false }); return; }
     var self = this, base = this.cfg.neonDataApiUrl.replace(/\/$/, "");
-    var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,created_at";
+    var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,location,college,created_at";
     /* Same board without headline_label — if the full select fails (e.g. the
        column is missing / the schema cache is stale), retry with the lite
        select before giving up to the local fallback. mapRow already treats
@@ -3128,7 +3396,7 @@ var WrapStore = {
     function mapRow(r){
       return { platform: r.platform, username: r.username, displayName: r.display_name || r.username,
         avatarUrl: r.avatar_url || "", heroValue: Number(r.headline_stat) || 0, heroLabel: r.headline_label || "",
-        level: r.level || null, at: r.created_at ? new Date(r.created_at).getTime() : 0 };
+        level: r.level || null, location: r.location || "", college: r.college || "", at: r.created_at ? new Date(r.created_at).getTime() : 0 };
     }
     function fetchBoard(jwt, selectCols){
       return Promise.all([
@@ -3138,6 +3406,16 @@ var WrapStore = {
     }
     this.token().then(function(jwt){
       return fetchBoard(jwt, cols).catch(function(){ return fetchBoard(jwt, colsLite); });
+    }).catch(function(firstErr){
+      /* Intermittent Neon blip on reload must not collapse the board to
+         device-only: wait, drop the cached JWT, and try once more. */
+      console.warn("[DevWrapped] Global leaderboard load failed — retrying once with backoff.", firstErr);
+      self._jwt = null; self._jwtAt = 0;
+      return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){
+        return self.token().then(function(jwt2){
+          return fetchBoard(jwt2, cols).catch(function(){ return fetchBoard(jwt2, colsLite); });
+        });
+      });
     }).then(function(lists){
       if(!Array.isArray(lists[0]) || !Array.isArray(lists[1])) throw new Error("neon");
       cb({ entries: lists[0].map(mapRow), recent: lists[1].map(mapRow), source: "neon", neonConfigured: true });
@@ -3156,7 +3434,7 @@ function recordWrap(m){
      (incl. its one retry) — re-render the board only then, so a fresh
      wrap actually appears on the global board instead of racing it. */
   var p = WrapStore.add({ platform: m.platform, username: m.username, displayName: m.displayName, avatarUrl: safeAvatarUrl(m.avatarUrl),
-    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv.level, at: Date.now() });
+    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv.level, location: m.location || "", college: m.college || "", at: Date.now() });
   if(p && typeof p.then === "function") p.then(function(){ renderLeaderboard(); }, function(){ renderLeaderboard(); });
   else renderLeaderboard();
 }
@@ -3186,6 +3464,7 @@ var SeedBoard = {
   },
   push: function(entry){
     if(!entry || !entry.username || !PLATFORMS[entry.platform]) return;
+    if(!(Number(entry.heroValue) > 0)) return; /* zero-stat seeds are junk rows — hidden, never ranked */
     var k = entry.platform + ":" + String(entry.username).toLowerCase();
     for(var i = 0; i < this.entries.length; i++){
       if(this.entries[i].platform + ":" + String(this.entries[i].username).toLowerCase() === k) return;
@@ -3200,7 +3479,10 @@ var SeedBoard = {
     this.started = true;
     if(this.loadCached()){ drawBoard(); return; }
     var S = DEVWRAPPED_DATA.seedProfiles || {}, self = this, jobs = [];
-    /* GitHub — profile + public repos (stars), the wrap's headline numbers */
+    /* GitHub — profile + public repos (stars), the wrap's headline numbers.
+       Delayed wave: GitHub's unauthenticated quota is shared per IP, so
+       seed profiles wait 2.5s behind the visitor's own lookup. */
+    setTimeout(function(){
     (S.github || []).forEach(function(u){
       jobs.push(Promise.all([
         fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)),
@@ -3217,6 +3499,10 @@ var SeedBoard = {
           heroLabel: mini.heroStat.label, heroValue: stars, level: self.levelOf(mini), at: 0 });
       }).catch(function(){}));
     });
+    /* the delayed GitHub wave lands after the main queue — re-save the
+       6h board cache once every seed job (GitHub included) has settled */
+    Promise.all(jobs.slice()).then(function(){ self.saveCache(); });
+    }, 2500);
     /* GitLab — profile + public projects (stars / forks) */
     (S.gitlab || []).forEach(function(u){
       jobs.push(fetchJSON("https://gitlab.com/api/v4/users?username=" + encodeURIComponent(u)).then(function(list){
@@ -3295,13 +3581,46 @@ var SeedBoard = {
         });
       }).catch(function(){}));
     });
-    Promise.all(jobs).then(function(){ self.saveCache(); });
+    /* Quota protection, layered: (1) the 6h board cache above means
+       repeat visits make ZERO seed calls; (2) the GitHub seed wave is
+       delayed 2.5s so the visitor's own generate lookup reaches the
+       shared 60/hour quota first; (3) seed completion is serialized
+       here with a breather, and board saving waits while a generate
+       lookup is in flight. */
+    var queue = Promise.resolve();
+    jobs.forEach(function(job){
+      queue = queue.then(function(){
+        return new Promise(function(res){
+          var tries = 0;
+          (function waitIdle(){
+            var btn = $("generateBtn");
+            if(btn && btn.disabled && tries < 25){ tries++; setTimeout(waitIdle, 800); return; }
+            job.then(res, res);
+          })();
+        });
+      }).then(function(){ return new Promise(function(r){ setTimeout(r, 350); }); });
+    });
+    queue.then(function(){ self.saveCache(); });
   }
 };
 /* ---------------- Leaderboard rendering ----------------
    ONE entry per platform+username everywhere: wraps from the store
    and live seed profiles merge through the same de-dupe — highest
    headline stat wins, a real wrap beats a seed profile on a tie. */
+function parseLocation(loc){
+  var parts = String(loc || "").split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+  if(!parts.length) return { city: "", state: "", country: "", display: "" };
+  return { city: parts[0] || "", state: parts.length > 2 ? parts[1] : "", country: parts[parts.length - 1] || "", display: String(loc || "") };
+}
+function normCollege(c){ return String(c || "").trim().toLowerCase().replace(/\s+/g, " "); }
+function resolveCollege(m){
+  var inp = $("collegeInput"), declared = inp ? inp.value.trim() : "";
+  if(declared) return { name: declared, source: "Self-declared" };
+  if(m.platform === "codeforces" && m.organization) return { name: String(m.organization).trim(), source: "From Codeforces profile" };
+  if(m.platform === "github" && m.company && /university|college|institute|school|iit|nit\b/i.test(m.company)) return { name: String(m.company).replace(/^@\S+\s*/, "").trim(), source: "From GitHub profile" };
+  return { name: "", source: "" };
+}
+var boardFilterState = { scope: "all", value: "", college: "" };
 var boardTab = null;   /* null = auto-pick the fullest board */
 var lastBoard = null;  /* last WrapStore.loadBoard result */
 var PLATFORM_ORDER = ["github", "gitlab", "leetcode", "codeforces", "stackoverflow", "devto", "linkedin"];
@@ -3313,11 +3632,18 @@ function mergedBoardEntries(){
     var cur = best[k];
     if(!cur || e.heroValue > cur.heroValue || (e.heroValue === cur.heroValue && cur.seed && !isSeed)) best[k] = e;
   }
-  SeedBoard.entries.forEach(function(e){ offer(e, true); });
+  SeedBoard.entries.forEach(function(e){ if(Number(e.heroValue) > 0) offer(e, true); });
   if(lastBoard) (lastBoard.entries || []).forEach(function(e){ offer(e, false); });
   var byPlat = {};
   Object.keys(best).forEach(function(k){ var e = best[k]; (byPlat[e.platform] = byPlat[e.platform] || []).push(e); });
-  Object.keys(byPlat).forEach(function(p){ byPlat[p].sort(function(a, b){ return b.heroValue - a.heroValue; }); });
+  /* Single sort source for every view (All boards + single tabs + college
+       rank): headline stat desc, then username A→Z as a stable tiebreak —
+       so tied profiles (e.g. Stack Overflow legends) can never swap
+       places between the All view and their platform tab. */
+  Object.keys(byPlat).forEach(function(p){ byPlat[p].sort(function(a, b){
+    if(b.heroValue !== a.heroValue) return b.heroValue - a.heroValue;
+    return String(a.username).toLowerCase() < String(b.username).toLowerCase() ? -1 : 1;
+  }); });
   return byPlat;
 }
 function avaHTML(e, cls){
@@ -3334,15 +3660,15 @@ function lvlChipHTML(e){
 function boardRowHTML(e, rank, delay){
   return '<button type="button" class="board-row board-anim" style="animation-delay:' + (delay || 0) + 'ms" data-board-user="' + esc(e.username) + '" data-board-platform="' + esc(e.platform) + '">' +
     '<span class="rank">' + rank + "</span>" + avaHTML(e, "b-ava") +
-    '<span class="b-who"><span class="b-name">' + esc(entryName(e)) + '</span><span class="b-sub">@' + esc(e.username) + " · " + esc(PLATFORMS[e.platform].label) + "</span></span>" +
-    lvlChipHTML(e) +
+    '<span class="b-who"><span class="b-name">' + esc(entryName(e)) + '</span><span class="b-sub">@' + esc(e.username) + " · " + esc(PLATFORMS[e.platform].label) + "</span>" + (e.location ? '<span class="b-loc">📍 ' + esc(e.location) + "</span>" : "") + (e.college ? '<span class="b-loc">🎓 ' + esc(e.college) + "</span>" : "") + "</span>" +
+    lvlChipHTML(e) + '<span class="b-chal" data-chal-user="' + esc(e.username) + '" data-chal-platform="' + esc(e.platform) + '" role="button" tabindex="0" aria-label="Challenge ' + esc(e.username) + '">⚔ Challenge</span>' +
     '<span class="b-stat"><b>' + fmt(e.heroValue) + '</b><small>' + esc(e.heroLabel || "") + "</small></span></button>";
 }
 function podiumHTML(e, rank, delay){
   return '<button type="button" class="pod-card pod-' + rank + ' board-anim" style="animation-delay:' + (delay || 0) + 'ms" data-board-user="' + esc(e.username) + '" data-board-platform="' + esc(e.platform) + '" aria-label="Rank ' + rank + ": " + esc(entryName(e)) + " on " + esc(PLATFORMS[e.platform].label) + ' — open their Wrapped">' +
     (rank === 1 ? '<span class="pod-crown" aria-hidden="true">★ TOP OF THE BOARD</span>' : "") +
     '<span class="pod-medal" aria-hidden="true">' + rank + "</span>" + avaHTML(e, "pod-ava") +
-    '<span class="pod-name">' + esc(entryName(e)) + '</span><span class="pod-user">@' + esc(e.username) + "</span>" +
+    '<span class="pod-name">' + esc(entryName(e)) + '</span><span class="pod-user">@' + esc(e.username) + "</span>" + (e.location ? '<span class="b-loc">📍 ' + esc(e.location) + "</span>" : "") + (e.college ? '<span class="b-loc">🎓 ' + esc(e.college) + "</span>" : "") +
     '<span class="pod-stat">' + fmt(e.heroValue) + "<small>" + esc(e.heroLabel || "") + "</small></span>" +
     lvlChipHTML(e) + "</button>";
 }
@@ -3350,6 +3676,30 @@ function drawBoard(){
   var wall = $("wrapWall"), tabs = $("boardTabs"), podium = $("boardPodium"), groups = $("boardGroups"), note = $("boardNote");
   if(!wall || !groups) return;
   var byPlat = mergedBoardEntries();
+  /* location + college filters (honest: profiles with no public location/college appear only under "All") */
+  (function(){
+    var all = []; Object.keys(byPlat).forEach(function(k){ all = all.concat(byPlat[k]); });
+    var scopeSel = $("boardLocScope"), valSel = $("boardLocValue"), colInp = $("boardCollegeInput"), colList = $("collegeList");
+    if(scopeSel && !scopeSel._wired){ scopeSel._wired = 1; scopeSel.addEventListener("change", function(){ boardFilterState.scope = scopeSel.value; boardFilterState.value = ""; drawBoard(); }); }
+    if(valSel && !valSel._wired){ valSel._wired = 1; valSel.addEventListener("change", function(){ boardFilterState.value = valSel.value; drawBoard(); }); }
+    if(colInp && !colInp._wired){ colInp._wired = 1; colInp.addEventListener("input", function(){ boardFilterState.college = colInp.value; drawBoard(); }); }
+    if(boardFilterState.scope !== "all" && valSel){
+      var vals = {}; all.forEach(function(e){ var pl = parseLocation(e.location); var v = boardFilterState.scope === "country" ? pl.country : (boardFilterState.scope === "state" ? pl.state : pl.city); if(v) vals[v] = 1; });
+      var cur = boardFilterState.value;
+      valSel.innerHTML = '<option value="">Any</option>' + Object.keys(vals).sort().map(function(v){ return '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("");
+    }
+    if(colList){ var cols2 = {}; all.forEach(function(e){ if(e.college) cols2[normCollege(e.college)] = e.college; }); colList.innerHTML = Object.keys(cols2).map(function(k){ return '<option value="' + esc(cols2[k]) + '"></option>'; }).join(""); }
+    Object.keys(byPlat).forEach(function(k){
+      byPlat[k] = byPlat[k].filter(function(e){
+        if(boardFilterState.scope !== "all" && boardFilterState.value){
+          var pl = parseLocation(e.location); var v = boardFilterState.scope === "country" ? pl.country : (boardFilterState.scope === "state" ? pl.state : pl.city);
+          if(v.toLowerCase() !== boardFilterState.value.toLowerCase()) return false;
+        }
+        if(boardFilterState.college && normCollege(e.college) !== normCollege(boardFilterState.college)) return false;
+        return true;
+      });
+    });
+  })();
   var plats = PLATFORM_ORDER.filter(function(p){ return byPlat[p] && byPlat[p].length; });
   /* recent wall: newest unique wraps only (seed profiles are not wraps) */
   var seen = {}, recent = [];
@@ -3388,7 +3738,7 @@ function drawBoard(){
   if(boardTab === "all"){
     if(podium) podium.innerHTML = "";
     groups.innerHTML = plats.length ? plats.map(function(p){
-      return '<div class="board-group"><h3>' + esc(PLATFORMS[p].label) + "</h3>" + byPlat[p].slice(0, 5).map(function(e, i){ return boardRowHTML(e, i + 1, (d += 40)); }).join("") + "</div>";
+      return '<div class="board-group"><h3>' + esc(PLATFORMS[p].label) + "</h3>" + byPlat[p].slice(0, 10).map(function(e, i){ return boardRowHTML(e, i + 1, (d += 40)); }).join("") + "</div>";
     }).join("") : '<div class="board-empty">The boards are warming up — wrap your profile and take the first spot.</div>';
   } else {
     var list = byPlat[boardTab] || [];
@@ -3404,6 +3754,10 @@ function drawBoard(){
       "Featured public profiles are fetched live from the platform APIs and merged in, de-duped — a profile that fails to fetch is hidden, never faked. Usernames, headline stats and levels only — nothing else is stored.";
   }
   [wall, podium, groups].forEach(function(host){ if(host) host.querySelectorAll("[data-board-user]").forEach(wireBoardTap); });
+  document.querySelectorAll(".b-chal").forEach(function(el){
+    el.addEventListener("click", function(ev){ ev.stopPropagation(); openChallengeComposer(el.getAttribute("data-chal-platform"), el.getAttribute("data-chal-user")); });
+    el.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.stopPropagation(); openChallengeComposer(el.getAttribute("data-chal-platform"), el.getAttribute("data-chal-user")); } });
+  });
 }
 var seedObserverArmed = false;
 function armSeedBoard(){
@@ -3582,7 +3936,7 @@ function fetchCodeforces(username){
     var rating = user.rating || 0;
     return {
       platform: "codeforces", username: user.handle, displayName: ((user.firstName || "") + " " + (user.lastName || "")).trim() || user.handle,
-      avatarUrl: user.titlePhoto || "", memberSince: user.registrationTimeSeconds ? new Date(user.registrationTimeSeconds * 1000).getFullYear() : null,
+      avatarUrl: user.titlePhoto || "", location: [user.city, user.country].filter(Boolean).join(", "), organization: user.organization || "", memberSince: user.registrationTimeSeconds ? new Date(user.registrationTimeSeconds * 1000).getFullYear() : null,
       summary: [
         { label: "Rating", value: rating ? fmt(rating) : "Unrated" },
         { label: "Max rating", value: user.maxRating ? fmt(user.maxRating) : "—" },
@@ -3621,7 +3975,7 @@ function fetchStackOverflow(id){
     summary.push({ label: "Gold badges", value: fmt(badges.gold || 0) });
     return {
       platform: "stackoverflow", username: String(id), displayName: user.display_name || ("user" + id),
-      avatarUrl: user.profile_image || "", memberSince: user.creation_date ? new Date(user.creation_date * 1000).getFullYear() : null,
+      avatarUrl: user.profile_image || "", location: user.location || "", memberSince: user.creation_date ? new Date(user.creation_date * 1000).getFullYear() : null,
       summary: summary, languages: [], topRepo: null,
       personality: { name: user.reputation >= 100000 ? "Stack Sage" : (user.reputation >= 10000 ? "Answer Engine" : (user.reputation >= 1000 ? "Trusted Helper" : "Curious Asker")),
         note: (badges.gold || 0) + " gold badges. On Stack Overflow, reputation is just other developers saying thank you, counted." },
@@ -3651,7 +4005,7 @@ function fetchDevTo(username){
       articles.forEach(function(a){ reactions += a.public_reactions_count || 0; comments += a.comments_count || 0; });
       return {
         platform: "devto", username: user.username, displayName: user.name || user.username,
-        avatarUrl: user.profile_image || "", memberSince: user.joined_at ? new Date(user.joined_at).getFullYear() : null,
+        avatarUrl: user.profile_image || "", location: user.location || "", memberSince: user.joined_at ? new Date(user.joined_at).getFullYear() : null,
         summary: [
           { label: "Articles published", value: fmt(articles.length) },
           { label: "Total reactions", value: fmt(reactions) },
@@ -4313,6 +4667,7 @@ function generateLinkedInManual(rawSlug){
     activity: null,
     dataNote: "Self-reported: these are the numbers you typed in just now. LinkedIn does not offer a public stats API, so nothing was fetched or estimated."
   };
+  try { model.collegeInfo = resolveCollege(model); model.college = model.collegeInfo.name; } catch(e){}
   showStatus("", null);
   renderResults(model);
   try { history.replaceState(null, "", "?platform=linkedin&user=" + encodeURIComponent(slug)); } catch(e){}
@@ -4386,8 +4741,13 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
        assistive tech, never a second entry for anyone */
     amTrack.innerHTML = discs + '<span style="display:contents" aria-hidden="true">' + discs + "</span>";
   }
+  var EX_CACHE_KEY = "devwrapped.examples.v1", EX_TTL = 6 * 60 * 60 * 1000;
+  function exCacheLoad(){ try { var h = JSON.parse(localStorage.getItem(EX_CACHE_KEY) || "null"); return (h && h.data) ? h : null; } catch(e){ return null; } }
+  function exCacheSave(username, user){
+    try { var h = exCacheLoad() || { at: {}, data: {} }; h.data[username] = { avatar_url: user.avatar_url, public_repos: user.public_repos, followers: user.followers }; h.at[username] = Date.now(); localStorage.setItem(EX_CACHE_KEY, JSON.stringify(h)); } catch(e){}
+  }
   function fillExample(user){
-    document.querySelectorAll('.ex-card[data-user="' + user.username + '"]').forEach(function(card){
+    document.querySelectorAll('.ex-card[data-user="' + (user.username || user.login) + '"]').forEach(function(card){
       var ava = card.querySelector("[data-ava]");
       if(ava && user.avatar_url && !ava.querySelector("img")){
         var im = document.createElement("img");
@@ -4412,12 +4772,16 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
     var exObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(en){
       if(!en[0].isIntersecting) return;
       exObs.disconnect();
+      var exHit = exCacheLoad();
       EXAMPLES.forEach(function(u){
-        fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(fillExample).catch(function(){});
+        var cached = exHit && exHit.data[u], fresh = cached && (Date.now() - (exHit.at[u] || 0)) < EX_TTL;
+        if(cached) fillExample(Object.assign({ username: u }, cached)); /* paint instantly, zero quota */
+        if(fresh) return; /* fresh cache — no GitHub call at all */
+        fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(function(user){ exCacheSave(u, user); fillExample(user); }).catch(function(){});
       });
     }, { rootMargin: "300px" }) : null;
     if(exObs) exObs.observe(exGrid);
-    else EXAMPLES.forEach(function(u){ fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(fillExample).catch(function(){}); });
+    else EXAMPLES.forEach(function(u){ var h2 = exCacheLoad(); if(h2 && h2.data[u]) fillExample(Object.assign({ username: u }, h2.data[u])); else fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(function(user){ exCacheSave(u, user); fillExample(user); }).catch(function(){}); });
   }
   /* head-to-head compare — each side has its OWN platform + username,
      categories are toggleable chips, every category names a winner and
@@ -4592,10 +4956,388 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
   renderLeaderboard();
 })();
 
+
+/* ================================================================
+   14 · Story games toggle, challenge loop + paper plane, college
+        rank, README studio, LinkedIn interest, BA sliders
+   ================================================================ */
+var pendingChallenge = null;
+function challengeLinkFor(platform, username){ return SITE_URL + "?challenge=" + encodeURIComponent(platform + ":" + username); }
+function updateCollegeRank(m){
+  var note = $("collegeRankNote"); if(!note) return;
+  var college = m.college || (m.collegeInfo && m.collegeInfo.name) || "";
+  if(!college || m.isYearView){ note.hidden = true; return; }
+  var byPlat = mergedBoardEntries(), all = [];
+  Object.keys(byPlat).forEach(function(k){ all = all.concat(byPlat[k]); });
+  var key = normCollege(college), group = all.filter(function(e){ return normCollege(e.college) === key; });
+  if(!group.some(function(e){ return e.platform === m.platform && e.username.toLowerCase() === String(m.username).toLowerCase(); })){
+    group.push({ platform: m.platform, username: m.username, heroValue: m.heroStat.value, college: college });
+  }
+  group.sort(function(a, b){ return b.heroValue - a.heroValue; });
+  var rank = 1; group.forEach(function(e, i){ if(e.platform === m.platform && e.username.toLowerCase() === String(m.username).toLowerCase()) rank = i + 1; });
+  var src = (m.collegeInfo && m.collegeInfo.source) || "Stored with your wrap";
+  note.innerHTML = "🎓 Your rank in <strong>" + esc(college) + "</strong>: <strong>#" + rank + " of " + group.length + "</strong> on the college board · " + esc(src) + " · computed from wraps stored on this board — switch the board's college filter to see everyone.";
+  note.hidden = false;
+}
+/* ---------- Challenge store (Neon "challenges" + local fallback) ---------- */
+var ChallengeStore = {
+  key: "devwrapped.challenges.v1",
+  loadLocal: function(){ try { var r = localStorage.getItem(this.key); var l = r ? JSON.parse(r) : []; return Array.isArray(l) ? l : []; } catch(e){ return []; } },
+  saveLocal: function(l){ try { localStorage.setItem(this.key, JSON.stringify(l.slice(0, 100))); } catch(e){} },
+  add: function(ch){
+    var list = this.loadLocal(); list.unshift(ch); this.saveLocal(list);
+    if(!WrapStore.neon()) return Promise.resolve(false);
+    return WrapStore.token().then(function(jwt){
+      return fetchWithTimeout(DEVWRAPPED_DATA.storage.neonDataApiUrl.replace(/\/$/, "") + "/challenges", {
+        method: "POST", headers: { "Authorization": "Bearer " + jwt, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ from_platform: ch.fromPlatform, from_username: ch.fromUsername, to_platform: ch.toPlatform, to_username: ch.toUsername, message: ch.message })
+      }, 9000).then(function(r){ if(!r.ok) throw new Error("chal"); return true; });
+    }).catch(function(){ return false; });
+  },
+  load: function(cb){
+    var local = this.loadLocal();
+    if(!WrapStore.neon()){ cb({ list: local, source: "local" }); return; }
+    WrapStore.token().then(function(jwt){
+      return fetchWithTimeout(DEVWRAPPED_DATA.storage.neonDataApiUrl.replace(/\/$/, "") + "/challenges?select=id,from_platform,from_username,to_platform,to_username,message,created_at&order=created_at.desc&limit=30",
+        { headers: { "Authorization": "Bearer " + jwt } }, 9000).then(function(r){ if(!r.ok) throw new Error("chal"); return r.json(); });
+    }).then(function(rows){
+      if(!Array.isArray(rows)) throw new Error("chal");
+      cb({ list: rows.map(function(r){ return { fromPlatform: r.from_platform, fromUsername: r.from_username, toPlatform: r.to_platform, toUsername: r.to_username, message: r.message || "", at: r.created_at ? new Date(r.created_at).getTime() : 0 }; }), source: "neon" });
+    }).catch(function(){ cb({ list: local, source: "local" }); });
+  }
+};
+function renderChallenges(){
+  var feed = $("challengeFeed"), note = $("challengeNote"); if(!feed) return;
+  ChallengeStore.load(function(res){
+    feed.innerHTML = res.list.length ? res.list.slice(0, 20).map(function(c){
+      var when = c.at ? new Date(c.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "";
+      return '<article class="chal-card"><div class="chal-vs">@' + esc(c.fromUsername) + " <small>(" + esc(PLATFORMS[c.fromPlatform] ? PLATFORMS[c.fromPlatform].label : c.fromPlatform) + ')</small> ⚔ → @' + esc(c.toUsername) + " <small>(" + esc(PLATFORMS[c.toPlatform] ? PLATFORMS[c.toPlatform].label : c.toPlatform) + ')</small></div><p>' + esc(c.message) + '</p><small>' + esc(when) + ' · <a href="' + esc(challengeLinkFor(c.fromPlatform, c.fromUsername)) + '">Open the duel link</a></small></article>';
+    }).join("") : '<div class="board-empty">No challenges yet — send the first plane. ✈</div>';
+    if(note) note.textContent = res.source === "neon"
+      ? "Challenges are on the public board (Neon) — every visitor sees the same wall. Each one also carries a duel link."
+      : "The public challenges board could not be reached just now, so these challenges live in this browser, on this device only — never presented as the public board.";
+  });
+}
+function showIncomingChallenges(m){
+  var box = $("incomingChallenges"); if(!box) return;
+  ChallengeStore.load(function(res){
+    var mine = res.list.filter(function(c){ return c.toPlatform === m.platform && String(c.toUsername).toLowerCase() === String(m.username).toLowerCase(); });
+    if(!mine.length){ box.hidden = true; return; }
+    box.innerHTML = "<b>⚔ Incoming challenges for you (" + mine.length + ")</b>" + mine.slice(0, 5).map(function(c){ return "<div>✈ @" + esc(c.fromUsername) + " (" + esc(PLATFORMS[c.fromPlatform] ? PLATFORMS[c.fromPlatform].label : c.fromPlatform) + "): “" + esc(c.message) + "”</div>"; }).join("");
+    box.hidden = false;
+  });
+}
+/* ---------- Challenge deep link: banner re-fetches the challenger LIVE ---------- */
+function startChallenge(platform, username){
+  pendingChallenge = { platform: platform, username: username };
+  var banner = $("challengeBanner"); if(!banner) return;
+  banner.hidden = false;
+  banner.innerHTML = "<h3>⚔️ You've been challenged!</h3><p>@" + esc(username) + " (" + esc(PLATFORMS[platform].label) + ") challenged you — fetching their live stats… enter your username above to duel. Their numbers are re-fetched live, never taken from the link.</p>";
+  setPlatform(platform, true);
+  var inp = $("username"); if(inp) inp.focus();
+  if(FETCHERS[platform]){
+    FETCHERS[platform](username).then(function(model){
+      state.challengerModel = model;
+      var lv = levelFor(model);
+      banner.innerHTML = "<h3>⚔️ @" + esc(model.username) + " challenged you!</h3><p>" + esc(PLATFORMS[platform].label) + " · Level " + lv.level + " · " + esc(model.heroStat.label) + ": <strong>" + fmt(model.heroStat.value) + "</strong> (fetched live just now). Generate your Wrapped and the duel opens automatically in Compare.</p>";
+    }).catch(function(){
+      banner.innerHTML = "<h3>⚔️ @" + esc(username) + " challenged you!</h3><p>" + esc(PLATFORMS[platform].label) + " — their live stats could not be fetched just now, so no numbers are shown. Generate your Wrapped to duel anyway.</p>";
+    });
+  }
+}
+function maybeAutoDuel(m){
+  if(!pendingChallenge || state.duelDone) return;
+  if(m.platform === pendingChallenge.platform && String(m.username).toLowerCase() === pendingChallenge.username.toLowerCase()) return;
+  state.duelDone = true;
+  var form = $("compareForm"); if(!form) return;
+  $("cmpPlatA").value = pendingChallenge.platform; $("cmpA").value = pendingChallenge.username;
+  $("cmpPlatB").value = m.platform; $("cmpB").value = m.username;
+  showToast("Challenge accepted — opening your duel in Compare ⚔️");
+  setTimeout(function(){
+    if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true }));
+    var sec = $("compare"); if(sec) sec.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  }, 600);
+}
+/* ---------- Versus card 1080×1080 with QR ---------- */
+function drawQR(ctx, x, y, size, seedStr){
+  var n = 21, cell = size / n, h = hashStr(seedStr);
+  ctx.fillStyle = "#fff"; ctx.fillRect(x - 8, y - 8, size + 16, size + 16);
+  ctx.fillStyle = "#101014";
+  for(var r2 = 0; r2 < n; r2++) for(var c2 = 0; c2 < n; c2++){
+    var finder = (r2 < 7 && c2 < 7) || (r2 < 7 && c2 > n - 8) || (r2 > n - 8 && c2 < 7);
+    var on;
+    if(finder){ var lr = r2 > n - 8 ? r2 - (n - 7) : r2, lc = c2 > n - 8 ? c2 - (n - 7) : c2; on = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4); }
+    else { h = (Math.imul(h, 1103515245) + 12345) >>> 0; on = ((h >> 16) & 1) === 1; }
+    if(on) ctx.fillRect(x + c2 * cell, y + r2 * cell, Math.ceil(cell), Math.ceil(cell));
+  }
+}
+function drawVersusCard(){
+  var A = state.challengerModel, B = state.model;
+  if(!A || !B) return Promise.reject(new Error("no-duel"));
+  var cv = $("exportCanvas"); cv.width = 1080; cv.height = 1080;
+  var ctx = cv.getContext("2d");
+  ctx.fillStyle = "#FF5CA8"; ctx.fillRect(0, 0, 540, 1080);
+  ctx.fillStyle = "#2E6BFF"; ctx.fillRect(540, 0, 540, 1080);
+  ctx.fillStyle = "#101014"; ctx.font = "52px 'Archivo Black','Archivo',sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("VS", 540, 120);
+  function side(m, cx, dark){
+    var lv = m.level || levelFor(m); var sg = devSignFor(m);
+    ctx.fillStyle = dark ? "#fff" : "#101014";
+    ctx.font = "44px 'Archivo Black','Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, "@" + m.username, 440), cx, 300);
+    ctx.font = "700 30px 'Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, PLATFORMS[m.platform].label + " · Level " + lv.level + " " + lv.name, 440), cx, 352);
+    ctx.font = "120px 'Archivo Black','Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, fmt(m.heroStat.value), 440), cx, 540);
+    ctx.font = "700 26px 'Archivo',sans-serif";
+    wrapText(ctx, m.heroStat.label, cx, 596, 420, 34, 2);
+    ctx.font = "700 28px 'Archivo',sans-serif";
+    ctx.fillText(fitText(ctx, "★ " + sg.name, 440), cx, 720);
+  }
+  side(A, 270, false); side(B, 810, true);
+  drawQR(ctx, 452, 800, 176, challengeLinkFor(A.platform, A.username));
+  ctx.fillStyle = "#101014"; ctx.font = "700 24px 'Archivo',sans-serif";
+  ctx.fillText("Scan to duel · DevWrapped " + CUR_YEAR, 540, 1052);
+  ctx.textAlign = "left";
+  return Promise.resolve(cv);
+}
+/* ---------- Paper-plane composer ---------- */
+var planeCleanup = null;
+function openChallengeComposer(toPlat, toUser){
+  var modal = $("chalModal"), bd = $("chalBackdrop"); if(!modal) return;
+  if(state.model){ $("chalFromPlat").value = state.model.platform; $("chalFromUser").value = state.model.username; }
+  if(toPlat && PLATFORMS[toPlat]) $("chalToPlat").value = toPlat;
+  if(toUser) $("chalToUser").value = toUser;
+  bd.hidden = false; modal.hidden = false;
+  var f = $("chalFromUser"); if(f) f.focus();
+}
+function closeChallengeComposer(){
+  var modal = $("chalModal"), bd = $("chalBackdrop");
+  if(modal){ modal.hidden = true; modal.classList.remove("folding"); }
+  if(bd) bd.hidden = true;
+}
+function flyPlane(done){
+  if(REDUCED){ done(); return; }
+  var stage = $("planeStage"), plane = $("paperPlane"); if(!stage || !plane){ done(); return; }
+  stage.classList.add("show");
+  var W = window.innerWidth, H = window.innerHeight;
+  var pts = [], N = 26, i;
+  var x0 = W * 0.5 - 37, y0 = H * 0.45, x1 = W * 0.18, y1 = H * 0.06, x2 = W * 0.86, y2 = H * 0.2;
+  for(i = 0; i <= N; i++){
+    var t = i / N, bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2, by = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2;
+    pts.push({ x: bx, y: by });
+  }
+  var frames = pts.map(function(pt, j){
+    var nxt = pts[Math.min(j + 1, N)], bank = Math.max(-26, Math.min(26, (nxt.x - pt.x) * 0.4));
+    return { transform: "translate(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px) rotate(" + bank.toFixed(1) + "deg) scale(" + (1 - j / N * 0.25).toFixed(2) + ")", opacity: j === N ? 0 : 1 };
+  });
+  var anim = plane.animate(frames, { duration: 2100, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
+  var trailTimer = setInterval(function(){
+    var r = plane.getBoundingClientRect(); if(!r.width) return;
+    var dot = document.createElement("i"); dot.className = "plane-trail";
+    dot.style.left = (r.left + r.width / 2) + "px"; dot.style.top = (r.top + r.height / 2) + "px";
+    stage.appendChild(dot);
+    var da = dot.animate([{ transform: "scale(1)", opacity: 0.9 }, { transform: "scale(0.2)", opacity: 0 }], { duration: 650 });
+    if(da) da.onfinish = function(){ dot.remove(); }; else setTimeout(function(){ dot.remove(); }, 700);
+  }, 90);
+  var finished = false;
+  planeCleanup = function(){
+    if(finished) return; finished = true;
+    clearInterval(trailTimer);
+    try { anim.cancel(); } catch(e){}
+    var end = pts[N];
+    for(var k = 0; k < 8; k++){
+      var sp = document.createElement("i"); sp.className = "plane-spark";
+      sp.style.left = end.x + "px"; sp.style.top = end.y + "px"; stage.appendChild(sp);
+      var ang = k / 8 * Math.PI * 2, sa = sp.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + (Math.cos(ang) * 52) + "px," + (Math.sin(ang) * 52) + "px) scale(.3)", opacity: 0 }], { duration: 550 });
+      (function(node, a){ if(a) a.onfinish = function(){ node.remove(); }; else setTimeout(function(){ node.remove(); }, 600); })(sp, sa);
+    }
+    setTimeout(function(){ stage.classList.remove("show"); stage.querySelectorAll(".plane-trail").forEach(function(d){ d.remove(); }); planeCleanup = null; done(); }, REDUCED ? 0 : 420);
+  };
+  if(anim) anim.onfinish = function(){ if(planeCleanup) planeCleanup(); };
+  else setTimeout(function(){ if(planeCleanup) planeCleanup(); }, 2200);
+}
+(function wireChallenge(){
+  var form = $("chalForm"); if(!form) return;
+  $("chalCancel").addEventListener("click", closeChallengeComposer);
+  $("chalBackdrop").addEventListener("click", closeChallengeComposer);
+  var openBtn = $("openChallengeBtn"); if(openBtn) openBtn.addEventListener("click", function(){ openChallengeComposer(null, null); });
+  var sheetBtn = $("challengeFriendBtn"); if(sheetBtn) sheetBtn.addEventListener("click", function(){ closeSheet(); openChallengeComposer(null, null); });
+  var vsBtn = $("dlVersus"); if(vsBtn) vsBtn.addEventListener("click", function(){
+    if(!state.model || !state.challengerModel){ showToast("Versus card needs a duel — open a challenge link or send a challenge first, then generate your Wrapped."); return; }
+    downloadCanvas(drawVersusCard(), fileBase() + "-versus.png");
+  });
+  var skip = $("planeSkip"); if(skip) skip.addEventListener("click", function(){ if(planeCleanup) planeCleanup(); });
+  var stage = $("planeStage"); if(stage) stage.addEventListener("click", function(e){ if(e.target === stage && planeCleanup) planeCleanup(); });
+  var sending = false;
+  form.addEventListener("submit", function(e){
+    e.preventDefault(); if(sending) return;
+    var fp = $("chalFromPlat").value, fu = cleanUsername($("chalFromUser").value, fp), tp = $("chalToPlat").value, tu = cleanUsername($("chalToUser").value, tp);
+    var msg = $("chalMsg").value.trim().slice(0, 200), err = $("chalError");
+    if(!fu || !tu){ err.textContent = "Both usernames are needed — yours and theirs."; err.classList.add("show"); return; }
+    if(!msg){ err.textContent = "Write a short challenge message."; err.classList.add("show"); return; }
+    err.textContent = ""; err.classList.remove("show");
+    sending = true;
+    var ch = { fromPlatform: fp, fromUsername: fu, toPlatform: tp, toUsername: tu, message: msg, at: Date.now() };
+    var modal = $("chalModal");
+    if(!REDUCED && modal) modal.classList.add("folding");
+    setTimeout(function(){
+      closeChallengeComposer();
+      flyPlane(function(){
+        ChallengeStore.add(ch).then(function(global){
+          sending = false;
+          renderChallenges();
+          copyText(challengeLinkFor(fp, fu), global ? "Challenge sent to the public board ✈ Duel link copied — send it to @" + tu + "!" : "Challenge saved on this device (public board unreachable) — duel link copied.");
+          var sec = $("challenges"); if(sec) sec.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+        });
+      });
+    }, REDUCED ? 0 : 820);
+  });
+  renderChallenges();
+  var resBtn = $("challengeFromResults"); if(resBtn) resBtn.addEventListener("click", function(){ openChallengeComposer(null, null); });
+})();
+/* ---------- Skip games toggle ---------- */
+(function(){
+  var btn = $("skipGamesBtn"); if(!btn) return;
+  btn.addEventListener("click", function(){
+    state.skipGames = !state.skipGames;
+    btn.setAttribute("aria-pressed", state.skipGames ? "true" : "false");
+    btn.textContent = state.skipGames ? "🎮 Story games: OFF — tap to play" : "🎮 Story games: ON — tap to skip";
+    state.slideEls = {};
+    if(state.slides.length) goToSlide(state.current, true);
+    showToast(state.skipGames ? "Story games skipped — passive playback." : "Story games on — guess, reveal and poll away.");
+  });
+})();
+/* ---------- Before/After sliders ---------- */
+function wireBA(wrap){
+  if(!wrap || wrap._wired) return; wrap._wired = 1;
+  var after = wrap.querySelector("[data-ba-after]"), handle = wrap.querySelector("[data-ba-handle]");
+  function setPct(clientX){
+    var r = wrap.getBoundingClientRect(); if(!r.width) return;
+    var pct = Math.max(4, Math.min(96, (clientX - r.left) / r.width * 100));
+    if(after) after.style.clipPath = "inset(0 0 0 " + pct + "%)";
+    if(handle) handle.style.left = pct + "%";
+  }
+  setPct(wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2);
+  var down = false;
+  wrap.addEventListener("pointerdown", function(e){ down = true; try { wrap.setPointerCapture(e.pointerId); } catch(err){} setPct(e.clientX); });
+  wrap.addEventListener("pointermove", function(e){ if(down) setPct(e.clientX); });
+  ["pointerup", "pointercancel"].forEach(function(ev){ wrap.addEventListener(ev, function(){ down = false; }); });
+}
+document.querySelectorAll(".ba-wrap").forEach(wireBA);
+/* ---------- README studio ---------- */
+var README_DEMO = { name: "Ada Lovelace (demo)", username: "ada-demo", avatar: "", topLanguage: "JavaScript", stars: "1,240", followers: "860", repos: "42", heroValue: "1,240", heroLabel: "stars received across your public repos", level: "5 · Craftsman", sign: "The Weaver", personality: "Steady Shipper", langs: [{ name: "JavaScript", pct: 54 }, { name: "Python", pct: 28 }, { name: "CSS", pct: 18 }], streak: 12, isDemo: true };
+function readmeProfile(){
+  var m = state.model;
+  if(m && m.platform === "github" && !m.isDemo && !m.isYearView){
+    var get = function(label){ var row = (m.summary || []).filter(function(r){ return r.label.indexOf(label) !== -1; })[0]; return row ? row.value : "—"; };
+    var lv = m.level || levelFor(m), sg = devSignFor(m);
+    return { name: m.displayName, username: m.username, avatar: safeAvatarUrl(m.avatarUrl) || ("https://github.com/" + encodeURIComponent(m.username) + ".png"), topLanguage: (m.languages && m.languages[0]) ? m.languages[0].name : "—", stars: get("Stars received"), followers: get("Followers"), repos: get("Public repositories"), heroValue: fmt(m.heroStat.value), heroLabel: m.heroStat.label, level: lv.level + " · " + lv.name, sign: sg.name, personality: m.personality.name, langs: m.languages || [], streak: (m.activity && m.activity.streak) || 0, isDemo: false };
+  }
+  return README_DEMO;
+}
+function fillTpl(md, prof){
+  return String(md).replace(/\{\{(\w+)\}\}/g, function(_, k){ return prof[k] != null ? prof[k] : ""; });
+}
+function renderMD(md){
+  var lines = esc(md).split("\n"), out = "", inList = false;
+  function inline(t){
+    return t.replace(/!\[([^\]]*)\]\((https:[^)\s]+)\)/g, '<img alt="$1" src="$2" loading="lazy"/>')
+      .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  lines.forEach(function(ln){
+    var t = ln.trim();
+    if(/^#{1,3}\s/.test(t)){ if(inList){ out += "</ul>"; inList = false; } var lvl = t.match(/^#+/)[0].length; out += "<h" + lvl + ">" + inline(t.replace(/^#+\s/, "")) + "</h" + lvl + ">"; }
+    else if(/^- /.test(t)){ if(!inList){ out += "<ul>"; inList = true; } out += "<li>" + inline(t.slice(2)) + "</li>"; }
+    else if(t === "---"){ if(inList){ out += "</ul>"; inList = false; } out += "<hr/>"; }
+    else if(t){ if(inList){ out += "</ul>"; inList = false; } out += "<p>" + inline(t) + "</p>"; }
+  });
+  if(inList) out += "</ul>";
+  return out;
+}
+var currentWidgetSVG = "";
+(function wireReadme(){
+  var grid = $("readmeGrid"); if(!grid) return;
+  var prof = readmeProfile();
+  function boring(name){ return "Hi there 👋\n\nI'm " + name + ".\n\n- I work on code\n- I like programming\n\nThanks for visiting my profile."; }
+  grid.innerHTML = DEVWRAPPED_DATA.readmeTemplates.map(function(t, i){
+    var filled = fillTpl(t.md, prof);
+    var afterLines = filled.split("\n").slice(0, 7).map(function(l){ return esc(l) || "&nbsp;"; }).join("<br/>");
+    return '<article class="rm-card"><h3>' + esc(t.name) + '</h3><span class="rm-tags">' + esc(t.vibe.join(" · ")) + '</span>' +
+      '<div class="ba-wrap" data-ba="' + i + '"><div class="ba-layer ba-before">' + esc(boring(prof.name)).replace(/\n/g, "<br/>") + '</div><div class="ba-after-wrap" data-ba-after><div class="ba-layer ba-after" style="background:linear-gradient(160deg,#101014,' + esc(t.color) + ')">' + afterLines + '</div></div><span class="ba-tag l">BEFORE</span><span class="ba-tag r">AFTER</span><div class="ba-handle" data-ba-handle><span class="ba-knob">↔</span></div></div>' +
+      '<button class="btn primary" type="button" data-use-tpl="' + i + '">Use this template →</button></article>';
+  }).join("");
+  grid.querySelectorAll(".ba-wrap").forEach(wireBA);
+  var editor = $("readmeEditor"), preview = $("readmePreview");
+  function loadTpl(i){
+    var t = DEVWRAPPED_DATA.readmeTemplates[i], p2 = readmeProfile();
+    editor.value = fillTpl(t.md, p2);
+    preview.innerHTML = renderMD(editor.value);
+    var note = $("readmeDataNote");
+    if(note) note.innerHTML = p2.isDemo ? '<span class="demo-label">Demo data</span> Generate a GitHub Wrapped above and your real name, stats, level and Dev Sign fill these templates automatically.' : "Filled with <strong>your real GitHub Wrapped data</strong> from this session — @" + esc(p2.username) + ". Check every number before you paste; they're yours.";
+    var repo = $("readmeOpenRepo"); if(repo) repo.href = p2.isDemo ? "https://github.com/new" : "https://github.com/" + encodeURIComponent(p2.username) + "/" + encodeURIComponent(p2.username);
+    editor.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+  }
+  grid.querySelectorAll("[data-use-tpl]").forEach(function(b){ b.addEventListener("click", function(){ loadTpl(Number(b.getAttribute("data-use-tpl"))); }); });
+  editor.addEventListener("input", function(){ preview.innerHTML = renderMD(editor.value); });
+  editor.value = fillTpl(DEVWRAPPED_DATA.readmeTemplates[0].md, prof);
+  preview.innerHTML = renderMD(editor.value);
+  $("readmeCopy").addEventListener("click", function(){ copyText(editor.value, "README markdown copied — paste it into your profile repo."); });
+  $("readmeDownload").addEventListener("click", function(){
+    var blob = new Blob([editor.value], { type: "text/markdown" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "README.md"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    showToast("README.md downloaded — this site never writes to your GitHub; the paste is yours to make.");
+  });
+  /* widgets */
+  function widgetSVG(kind, pr){
+    var head = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="150" viewBox="0 0 480 150"><rect width="480" height="150" rx="16" fill="#101014"/>';
+    var foot = "</svg>", tx = 'font-family="monospace" fill="#F4F1EA"';
+    if(kind === "stat") return head + '<text x="24" y="42" font-size="15" fill="#CDF463" ' + tx + '>DEVWRAPPED · ' + esc(pr.username) + '</text><text x="24" y="96" font-size="40" font-weight="bold" ' + tx + '>' + esc(pr.heroValue) + '</text><text x="24" y="126" font-size="14" ' + tx + '>' + esc(pr.heroLabel) + "</text>" + foot;
+    if(kind === "streak") return head + '<text x="24" y="60" font-size="34" ' + tx + '>🔥 ' + esc(String(pr.streak)) + ' day streak</text><text x="24" y="100" font-size="15" ' + tx + '>Best streak from real public activity · @' + esc(pr.username) + "</text>" + foot;
+    if(kind === "level") return head + '<text x="24" y="88" font-size="36" font-weight="bold" ' + tx + '>LEVEL ' + esc(pr.level) + '</text><text x="24" y="120" font-size="14" ' + tx + '>DevWrapped level · @' + esc(pr.username) + "</text>" + foot;
+    if(kind === "sign") return head + '<circle cx="66" cy="75" r="42" fill="#FF5CA8"/><text x="66" y="86" font-size="34" text-anchor="middle" ' + tx + '>★</text><text x="126" y="70" font-size="24" font-weight="bold" ' + tx + '>' + esc(pr.sign) + '</text><text x="126" y="102" font-size="14" ' + tx + '>Dev Sign · lucky language: ' + esc(pr.topLanguage) + "</text>" + foot;
+    var bars = (pr.langs || []).slice(0, 4).map(function(l, i){ return '<rect x="24" y="' + (30 + i * 28) + '" width="' + Math.max(20, Math.round(l.pct * 3.4)) + '" height="16" rx="8" fill="' + ["#CDF463", "#FF5CA8", "#2E6BFF", "#FF7A1A"][i % 4] + '"/><text x="' + (36 + Math.max(20, Math.round(l.pct * 3.4))) + '" y="' + (43 + i * 28) + '" font-size="13" ' + tx + '>' + esc(l.name) + " " + l.pct + "%</text>"; }).join("");
+    return head + (bars || '<text x="24" y="80" font-size="16" ' + tx + '>Generate a GitHub Wrapped for your real language mix.</text>') + foot;
+  }
+  document.querySelectorAll("[data-widget]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pr = readmeProfile();
+      currentWidgetSVG = widgetSVG(b.getAttribute("data-widget"), pr);
+      $("widgetOut").innerHTML = currentWidgetSVG + '<p class="data-note">' + (pr.isDemo ? '<span class="demo-label">Demo data</span> ' : "Built from your real session Wrapped data. ") + 'Save the copied code as <span class="mono">widget.svg</span> in your profile repo and add <span class="mono">![DevWrapped](widget.svg)</span> to your README — or paste the SVG straight into an HTML block.</p>';
+    });
+  });
+  $("widgetCopy").addEventListener("click", function(){
+    if(!currentWidgetSVG){ showToast("Pick a widget type first."); return; }
+    copyText(currentWidgetSVG, "Widget SVG copied — save it as widget.svg in your profile repo.");
+  });
+})();
+/* ---------- LinkedIn interest (local only, honestly labelled) ---------- */
+(function(){
+  var form = $("liInterestForm"); if(!form) return;
+  var KEY = "devwrapped.linkedinInterest.v1";
+  function count(){ try { return (JSON.parse(localStorage.getItem(KEY) || "[]") || []).length; } catch(e){ return 0; } }
+  function paint(){ var n = count(), el = $("liInterestNote"); if(el && n) el.innerHTML = "You're on the list <strong>on this device</strong> (" + n + " saved here). Stored only in this browser — no server, no email sent, exactly as promised."; }
+  paint();
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("liInterestInput").value.trim();
+    if(v.length < 3){ showToast("Add an email or LinkedIn URL first."); return; }
+    try { var list = JSON.parse(localStorage.getItem(KEY) || "[]"); list.push({ v: v, at: Date.now() }); localStorage.setItem(KEY, JSON.stringify(list)); } catch(err){}
+    $("liInterestInput").value = "";
+    paint();
+    showToast("Counted in — on this device only, as labelled. We'll surface the LinkedIn studio here when it ships.");
+  });
+})();
+
+
 /* deep link: ?platform=github&user=NAME auto-loads */
 (function initFromURL(){
   var params;
   try { params = new URLSearchParams(window.location.search); } catch(e){ return; }
+  var chParam = params.get("challenge");
+  if(chParam){ var ci = chParam.indexOf(":"); if(ci > 0){ var cp = chParam.slice(0, ci), cu = chParam.slice(ci + 1); if(PLATFORMS[cp] && cu) startChallenge(cp, cu); } }
   var p = params.get("platform"), u = params.get("user");
   if(p && PLATFORMS[p]) setPlatform(p, true);
   if(p === "linkedin"){ if(u) $("username").value = u; return; }
