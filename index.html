@@ -56,7 +56,7 @@
 {"@type":"Question","name":"Is Developer Wrapped free? Do I need to log in?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free and there is no login. Developer Wrapped only reads public profile data from the GitHub, GitLab and LeetCode public APIs, so a username is all it needs. Never enter your password anywhere."}},
 {"@type":"Question","name":"What stats does my Wrapped include?","acceptedAnswer":{"@type":"Answer","text":"For GitHub and GitLab: public repositories, stars received, top languages, followers, most-starred project and recent public activity, including active days and a coding personality. For LeetCode: problems solved (Easy, Medium, Hard), ranking, submission streak and total active days."}},
 {"@type":"Question","name":"How do I share my Wrapped on LinkedIn?","acceptedAnswer":{"@type":"Answer","text":"After generating your Wrapped, download the poster or ID card PNG, then use the Share on LinkedIn button. It copies a ready-made post with your headline stats, the DevWrapped 2026 brand credit and hashtags, and opens LinkedIn's share dialog so you can paste, attach the image and post."}},
-{"@type":"Question","name":"Is my data stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Developer Wrapped calls the public APIs directly from your device, builds the images locally on a canvas, and stores nothing on any server. Refresh the page and it is gone."}}
+{"@type":"Question","name":"Is my data stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"Stats are computed in your browser and images are built locally on a canvas — no account, no tracking. The only thing stored is your public leaderboard entry (the username wrapped, its headline stat and level) in the global board database, so every visitor sees the same ranking."}}
 ]}
 ]}
 </script>
@@ -303,7 +303,7 @@ button{touch-action:manipulation}
 .head-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-grid;place-items:center;font-size:19px;flex:0 0 auto}
 .head-cta{display:inline-flex}
-.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:relative;display:block;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .skip-link:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;padding:12px 18px;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--mustard);color:#2E241C;font-weight:700;border-radius:12px;z-index:300;text-decoration:none}
 .main-nav a[aria-current="true"]{background:var(--mustard-soft)}
 #offlineBanner{display:none;background:var(--rose);color:#fff;text-align:center;font-weight:600;font-size:15px;padding:10px 16px}
@@ -744,6 +744,92 @@ body.sheet-lock{overflow:hidden}
   .sheet,.sheet-backdrop{transition:none}
 }
 
+/* ============================================================
+   v3.1 — smartphone overhaul (390px / 360px first), story
+   identity header strip, milestone chips. Late overrides:
+   desktop rules above stay untouched.
+   ============================================================ */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:hidden;overflow-x:clip}
+/* identity header strip — avatar + display name + @username + platform, on EVERY slide */
+.slide-head{display:flex;align-items:center;gap:10px;background:rgba(255,253,247,.94);border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;margin-bottom:12px;box-shadow:0 3px 0 rgba(16,16,20,.25);max-width:100%}
+.slide-head .sh-ava{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);object-fit:cover;flex:0 0 auto;background:var(--mustard)}
+.slide-head span.sh-ava{display:grid;place-items:center;font-family:var(--font-display);font-size:16px;color:#101014}
+.slide-head .sh-who{min-width:0;flex:1;line-height:1.15;text-align:left}
+.slide-head .sh-name{display:block;font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-head .sh-sub{display:block;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-head .sh-plat{flex:0 0 auto;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.05em;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 9px;text-transform:uppercase}
+.slide{padding:42px 22px 24px}
+.slide .big{margin:12px 0 8px}
+/* DevWrapped milestones — results panel strip + story chips */
+.milestone-strip{margin-top:14px}
+.milestone-strip .ms-label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 8px;line-height:1.5}
+.ms-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ms-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:2px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;min-height:40px}
+.ms-chip i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);flex:0 0 auto}
+.ms-chip small{font-weight:600;color:var(--ink-soft);font-size:12.5px}
+/* grid blowout fix: 1fr = minmax(auto,1fr), and the platform-tab row's
+   min-content (~1290px of tabs) inflates the track — and with it the whole
+   hero — on narrow screens. minmax(0,1fr) + min-width:0 lets the track
+   shrink to the viewport and the tab row scroll internally, as designed. */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .panel-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-main,.story-cell,.panel-grid>.panel{min-width:0}
+}
+.generator{min-width:0;max-width:100%}
+.platform-tabs{max-width:100%}
+@media(max-width:768px){
+  .wrap{padding:0 16px}
+  .examples-grid{grid-template-columns:minmax(0,1fr)}
+  .cards3{grid-template-columns:minmax(0,1fr)}
+  .story{width:min(100%,calc(82dvh * 9 / 16));max-height:82dvh}
+  .slide p{font-size:16.5px;line-height:1.5}
+  .viz .legend{font-size:14px}
+  .slide .flame-wrap{width:118px;height:118px}
+  .slide .flame-wrap svg{width:92px;height:92px}
+  .recent-chip{min-height:44px}
+  .story-controls .btn{min-height:48px}
+}
+@media(max-width:560px){
+  .hero{padding-top:22px}
+  .hero h1{font-size:clamp(42px,14.5vw,58px)}
+  .generator{padding:16px}
+  .platform-tabs{scroll-snap-type:x proximity;padding-right:4px;max-width:100%}
+  .platform-tabs [role="tab"]{scroll-snap-align:start;min-height:48px}
+  .input-row{gap:8px}
+  #generateBtn{width:100%;min-height:54px}
+  .manual-grid{grid-template-columns:1fr}
+  .slide{padding:38px 18px 20px}
+  .slide .big{font-size:clamp(44px,13vw,60px)}
+  .slide-head .sh-name{font-size:15px}
+  .id-tilt{width:min(84vw,288px)}
+  .id-stage{padding:0 8px 12px}
+  .lanyard{height:72px}
+  .board-row{flex-wrap:wrap;row-gap:4px;padding:12px 14px;min-height:56px}
+  .board-row .b-user{flex:1 1 45%}
+  .board-row .b-stat{margin-left:0;width:100%;display:flex;align-items:baseline;gap:8px;text-align:left;padding-left:42px}
+  .board-row .b-stat b{display:inline;font-size:18px}
+  .board-row .b-stat small{font-size:12px}
+  .compare-form{flex-direction:column;align-items:stretch}
+  .compare-form .vs{align-self:center}
+  .compare-form input{width:100%;min-height:52px}
+  .cmp-head .cmp-user{font-size:14.5px}
+  .cmp-val{font-size:16px;padding:3px 7px}
+  .level-block{gap:10px;padding:12px}
+  .level-block .mascot-box{width:60px;height:60px}
+  .level-block .mascot-box svg{width:60px;height:60px}
+  .sheet{max-height:92dvh}
+  .results-head img.avatar,.results-head .avatar-fallback{width:56px;height:56px}
+  .ex-stats{gap:16px}
+}
+@media(max-width:380px){
+  .bento{gap:8px}
+  .bento .tile{padding:12px;min-height:84px}
+  .slide-head .sh-plat{display:none}
+  .board-row .b-stat{padding-left:0}
+}
+
 </style>
 
 <!--
@@ -835,7 +921,7 @@ body.sheet-lock{overflow:hidden}
     <div class="hero-main">
     <span class="edition-badge">★ 2026 Edition</span>
     <h1 id="page-title">Your year<br/>in <span class="accent">code.</span></h1>
-    <p class="lede">Type a public username. Get your 2026 as a story, a poster and an ID card. <strong>Free · No login · Nothing stored.</strong></p>
+    <p class="lede">Type a public username. Get your 2026 as a story, a poster and an ID card. <strong>Free · No login · Public data only.</strong></p>
 
     <form class="generator" id="generator" novalidate>
       <div class="platform-tabs" role="tablist" aria-label="Choose a platform">
@@ -929,6 +1015,7 @@ body.sheet-lock{overflow:hidden}
         <div class="panel">
           <h3>Your year at a glance</h3>
           <div class="bento" id="summaryList"></div>
+          <div class="milestone-strip" id="milestoneStrip" hidden></div>
           <div class="level-block" id="levelBlock"></div>
           <div class="lang-bar-wrap" id="langBarWrap" hidden>
             <div class="lang-bar" id="langBar" role="img" aria-label="Top languages by share"></div>
@@ -1035,7 +1122,7 @@ body.sheet-lock{overflow:hidden}
     </details>
     <details>
       <summary>Is my data stored or tracked?</summary>
-      <p>No. Everything runs locally in your browser: the page calls the public APIs directly from your device, computes your stats in memory, and renders the poster, story and ID card images on a local canvas. Nothing is uploaded, stored or analysed. The shareable link in the URL (for example <span class="mono">?platform=github&amp;user=torvalds</span>) simply re-runs the same public lookup when someone opens it.</p>
+      <p>Your stats are computed locally in your browser: the page calls the public APIs directly from your device and renders the poster, story and ID card images on a local canvas. There is no account, no tracking and no analytics. The one thing that leaves your device is the public leaderboard entry — the username you wrapped, its headline stat and its level — saved to the global board so every visitor sees the same ranking. Nothing else is stored. The shareable link in the URL (for example <span class="mono">?platform=github&amp;user=torvalds</span>) simply re-runs the same public lookup when someone opens it.</p>
     </details>
   </section>
 
@@ -1057,7 +1144,7 @@ body.sheet-lock{overflow:hidden}
       <span><a href="https://github.com/vidipidi/devwrapped2026" target="_blank" rel="noopener">Star us on GitHub</a></span>
     </div>
     <div class="foot-base">
-      <span>© 2026 DevWrapped · Runs entirely in your browser · Not affiliated with GitHub, GitLab or LeetCode</span>
+      <span>© 2026 DevWrapped · Stats computed in your browser · Leaderboard entries stored globally · Not affiliated with GitHub, GitLab or LeetCode</span>
       <span>Made for developers • Share your #DeveloperWrapped</span>
     </div>
   </div>
@@ -1323,12 +1410,16 @@ function personalityFromHours(hours){
 function fetchGitHub(username, signal){
   var base = "https://api.github.com/users/" + encodeURIComponent(username);
   var opts = signal ? { signal: signal } : undefined;
+  /* Public events feed: up to 3 pages / 300 events. GitHub only retains
+     roughly the last 90 days of public events, so every number derived
+     from it is labelled "recent (~90 days)" — never a full-year total. */
+  function evPage(n){ return fetchJSON(base + "/events/public?per_page=100&page=" + n, opts).catch(function(){ return []; }); }
   return Promise.all([
     fetchJSON(base, opts),
     fetchJSON(base + "/repos?per_page=100&sort=updated", opts).catch(function(){ return []; }),
-    fetchJSON(base + "/events/public?per_page=100", opts).catch(function(){ return []; })
+    evPage(1), evPage(2), evPage(3)
   ]).then(function(parts){
-    var user = parts[0], repos = parts[1] || [], events = parts[2] || [];
+    var user = parts[0], repos = parts[1] || [], events = [].concat(parts[2] || [], parts[3] || [], parts[4] || []);
     var stars = 0, langCount = {}, topRepo = null;
     repos.forEach(function(r){
       stars += r.stargazers_count || 0;
@@ -1340,10 +1431,12 @@ function fetchGitHub(username, signal){
       return { name: name, pct: langTotal ? (langCount[name] / langTotal) * 100 : 0 };
     }).sort(function(a,b){ return b.pct - a.pct; }).slice(0, 5);
     languages.forEach(function(l){ l.pct = clampPct(l.pct); });
-    /* recent public activity: commits, active days, streak, hours */
+    /* recent public activity (~90 days of events): commits, active days, streak, hours */
     var commits = 0, daySet = {}, hours = new Array(24).fill(0), weekdayCount = new Array(7).fill(0);
     events.forEach(function(ev){
-      if(ev.type === "PushEvent" && ev.payload && ev.payload.size) commits += ev.payload.size;
+      if(ev.type === "PushEvent" && ev.payload){
+        commits += (ev.payload.commits && ev.payload.commits.length) || ev.payload.distinct_size || ev.payload.size || 0;
+      }
       var d = new Date(ev.created_at);
       if(!isNaN(d)){
         var key = d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
@@ -1355,22 +1448,44 @@ function fetchGitHub(username, signal){
       commits: commits, activeDays: activeDays, streak: longestStreak(Object.keys(daySet)),
       busiestDay: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][weekdayCount.indexOf(Math.max.apply(null, weekdayCount))]
     } : null;
+    /* DevWrapped milestones — achievement-style markers computed ONLY from
+       the real public numbers above. GitHub does not expose its achievement
+       badges through the public API, so no badge count is shown or implied;
+       these are DevWrapped's own milestones, earned from real data. */
+    var memberYear = user.created_at ? new Date(user.created_at).getFullYear() : null;
+    var yearsOn = memberYear ? Math.max(0, new Date().getFullYear() - memberYear) : 0;
+    function tier(val, steps){ var hit = null; steps.forEach(function(s){ if(val >= s[0]) hit = s[1]; }); return hit; }
+    var milestones = [], mt;
+    if((mt = tier(user.public_repos || 0, [[10, "10+ repos"], [50, "50+ repos"], [100, "100+ repos"], [500, "500+ repos"]]))) milestones.push({ name: mt, detail: fmt(user.public_repos) + " public repositories" });
+    if((mt = tier(stars, [[100, "100+ stars earned"], [1000, "1k+ stars earned"], [10000, "10k+ stars earned"], [100000, "100k+ stars earned"]]))) milestones.push({ name: mt, detail: fmt(stars) + " stars across public repos" });
+    if((mt = tier(user.followers || 0, [[100, "100+ followers"], [1000, "1k+ followers"], [10000, "10k+ followers"], [100000, "100k+ followers"]]))) milestones.push({ name: mt, detail: fmt(user.followers) + " followers" });
+    if(yearsOn >= 1) milestones.push({ name: yearsOn >= 10 ? "Decade on GitHub" : yearsOn + "+ years on GitHub", detail: "Member since " + memberYear });
+    if(languages.length >= 3) milestones.push({ name: "Polyglot · " + languages.length + " languages", detail: "Across public repositories" });
+    if(activity && commits >= 50) milestones.push({ name: fmt(commits) + " recent commits", detail: "Last ~90 days of public events" });
+    if(activity && activeDays >= 20) milestones.push({ name: activeDays + " active days", detail: "In the recent public feed" });
+    milestones = milestones.slice(0, 6);
+    var summary = [
+      { label: "Public repositories", value: fmt(user.public_repos) },
+      { label: "Stars received", value: fmt(stars) },
+      { label: "Followers", value: fmt(user.followers) }
+    ];
+    if(activity){
+      summary.push({ label: "Recent commits (~90 days)", value: fmt(commits) });
+      summary.push({ label: "Active days (recent)", value: fmt(activeDays) });
+    }
+    summary.push({ label: "Top language", value: languages.length ? languages[0].name : "—" });
+    summary.push({ label: "Most-starred repo", value: topRepo ? topRepo.name : "—" });
     return {
       platform: "github", username: user.login, displayName: user.name || user.login,
-      avatarUrl: user.avatar_url || "", memberSince: user.created_at ? new Date(user.created_at).getFullYear() : null,
-      summary: [
-        { label: "Public repositories", value: fmt(user.public_repos) },
-        { label: "Stars received", value: fmt(stars) },
-        { label: "Followers", value: fmt(user.followers) },
-        { label: "Top language", value: languages.length ? languages[0].name : "—" },
-        { label: "Most-starred repo", value: topRepo ? topRepo.name : "—" }
-      ],
+      avatarUrl: user.avatar_url || "", memberSince: memberYear,
+      summary: summary,
       languages: languages,
+      milestones: milestones,
       topRepo: topRepo ? { name: topRepo.name, stars: topRepo.stargazers_count || 0 } : null,
       personality: personalityFromHours(hours) || { name: "Steady Shipper", note: "Not enough recent public activity to read your hours — your repos still tell a story." },
       heroStat: { label: "stars received across your public repos", value: stars },
       activity: activity,
-      dataNote: "Live from the GitHub API just now: profile, up to 100 public repositories, and your recent public activity feed (" + events.length + " events). Activity-based numbers describe that recent feed, not private or lifetime data."
+      dataNote: "Live from the GitHub API just now: profile, up to 100 public repositories, and up to 300 recent public events (" + events.length + " fetched). GitHub's public events feed only covers roughly the last 90 days, so commit and active-day numbers are labelled recent (~90 days) — they are not full-year or lifetime totals. GitHub achievement badges are not exposed by the public API, so the milestones shown are DevWrapped's own, computed from the real numbers above."
     };
   });
 }
@@ -1629,15 +1744,17 @@ function buildSlides(m){
   slides.push({ type: "hero", kicker: "Your year in code", theme: 0,
     big: fmt(m.heroStat.value), unit: "", body: "<strong>" + esc(m.heroStat.label) + ".</strong> This is @" + esc(m.username) + " on " + P.label + (m.memberSince ? " — building in public since " + m.memberSince : "") + "." });
   if(m.activity && m.activity.commits){
-    var chips = [ { k: "Active days", v: fmt(m.activity.activeDays || 0) }, { k: "Busiest day", v: m.activity.busiestDay || "—" } ];
+    var chips = [ { k: "Active days (recent)", v: fmt(m.activity.activeDays || 0) }, { k: "Busiest day", v: m.activity.busiestDay || "—" } ];
     if(m.activity.streak) chips.push({ k: "Best streak", v: fmt(m.activity.streak) + " days" });
-    slides.push({ type: "commits", kicker: "Recent public activity", theme: 1, big: fmt(m.activity.commits), unit: "",
-      body: "<strong>commits in your recent public activity.</strong> The feed your platform shows the world — and you kept it moving.", chips: chips });
+    slides.push({ type: "commits", kicker: "Recent activity · last ~90 days", theme: 1, big: fmt(m.activity.commits), unit: "",
+      body: "<strong>commits in the last ~90 days of public events</strong> (up to 300 events — that is as far back as GitHub's public feed goes, so this is your recent pace, not a full-year total). And you kept it moving.", chips: chips });
   }
   if(m.activity && m.activity.streak){
-    slides.push({ type: "streak", kicker: m.platform === "leetcode" ? "Submission streak" : "Active days", theme: 2,
+    slides.push({ type: "streak", kicker: m.platform === "leetcode" ? "Submission streak" : (m.platform === "github" ? "Recent active days" : "Active days"), theme: 2,
       big: fmt(m.activity.streak), unit: " day streak", streak: m.activity.streak, activeDays: m.activity.activeDays || 0,
-      body: "<strong>" + fmt(m.activity.activeDays || 0) + " total active days.</strong> Showing up is the whole game — and you showed up." });
+      body: m.platform === "github"
+        ? "<strong>" + fmt(m.activity.activeDays || 0) + " active days in the last ~90 days of public events.</strong> Showing up is the whole game — and you showed up."
+        : "<strong>" + fmt(m.activity.activeDays || 0) + " total active days.</strong> Showing up is the whole game — and you showed up." });
   }
   if(m.languages && m.languages.length){
     slides.push({ type: "language", kicker: "Top language", theme: 3, big: esc(m.languages[0].name), unit: "",
@@ -1652,6 +1769,11 @@ function buildSlides(m){
   if(m.topRepo){
     slides.push({ type: "repo", kicker: "Headline project", theme: 5, big: esc(m.topRepo.name), unit: "",
       body: "<strong>" + fmt(m.topRepo.stars) + " stars.</strong> Your most-starred " + (m.platform === "gitlab" ? "project" : "repository") + " — the one strangers found and kept." });
+  }
+  if(m.milestones && m.milestones.length){
+    slides.push({ type: "milestones", kicker: "Milestones earned", theme: 6, big: String(m.milestones.length), unit: " milestones",
+      body: "<strong>DevWrapped milestones, computed from your real public numbers.</strong> GitHub does not share its achievement-badge counts through the public API — so instead of inventing a badge number, we mint these from your actual stats.",
+      milestones: m.milestones });
   }
   var mix = [];
   if(m.languages && m.languages.length) mix = m.languages.slice(0, 3).map(function(l){ return { name: l.name, pct: l.pct }; });
@@ -1725,6 +1847,11 @@ function vizHTML(s, m){
     if(s.acceptance !== null && s.acceptance !== undefined) chips2 += '<span class="badge-chip">Acceptance <b>' + s.acceptance + "%</b></span>";
     return '<div class="viz"><div class="stackbar" role="img" aria-label="Difficulty split: Easy ' + fmt(sp.easy) + ", Medium " + fmt(sp.medium) + ", Hard " + fmt(sp.hard) + '">' + bar2 + '</div><div class="diff-rows">' + rows + "</div>" + (chips2 ? '<div class="badges">' + chips2 + "</div>" : "") + "</div>";
   }
+  if(s.type === "milestones"){
+    return '<div class="viz"><div class="badges">' + s.milestones.map(function(ms, i){
+      return '<span class="badge-chip"><i style="background:' + VIZ_COLORS[i % VIZ_COLORS.length] + '"></i><span><b>' + esc(ms.name) + "</b>" + (ms.detail ? " · " + esc(ms.detail) : "") + "</span></span>";
+    }).join("") + '</div><p class="legend">Minted by DevWrapped from live public data — these are not GitHub badge counts.</p></div>';
+  }
   if(s.type === "level"){
     var L = s.level;
     return '<div class="viz lvl-hero">' + mascotSVG(L.level, 118) + '<span class="sticker" style="background:' + L.color + '">LVL ' + L.level + " · " + esc(L.name) + '</span><div class="lvl-progress"><div class="trait-track"><i style="width:' + L.pct + "%;background:" + L.color + '"></i></div><p class="legend">' + (L.level < 10 ? fmt(L.toNext) + " XP to Level " + (L.level + 1) : "Max level — beyond metrics") + "</p></div></div>";
@@ -1757,8 +1884,20 @@ function buildSlideEl(i){
   if(state.slideEls[i]) return state.slideEls[i];
   var s = state.slides[i], el = document.createElement("article");
   el.className = "slide th-" + s.theme + " sl-" + s.type;
-  el.innerHTML = decoHTML() + '<span class="kicker">' + esc(s.kicker) + '</span><div class="big">' + s.big + (s.unit ? '<span class="unit">' + esc(s.unit) + "</span>" : "") + "</div><p>" + s.body + "</p>" + vizHTML(s, state.model) +
+  /* Identity header strip on EVERY slide: avatar (or initial fallback),
+     display name, @username and platform — no anonymous slides. */
+  var m = state.model, avUrl = safeAvatarUrl(m.avatarUrl);
+  var headHTML = '<div class="slide-head">' +
+    (avUrl ? '<img class="sh-ava" src="' + esc(avUrl) + '" alt=""/>' : '<span class="sh-ava" aria-hidden="true">' + esc((m.displayName || "?").charAt(0).toUpperCase()) + "</span>") +
+    '<span class="sh-who"><span class="sh-name">' + esc(m.displayName) + '</span><span class="sh-sub">@' + esc(m.username) + " · " + esc(PLATFORMS[m.platform].label) + "</span></span>" +
+    '<span class="sh-plat" aria-hidden="true">' + esc(PLATFORMS[m.platform].badge) + "</span></div>";
+  el.innerHTML = decoHTML() + headHTML + '<span class="kicker">' + esc(s.kicker) + '</span><div class="big">' + s.big + (s.unit ? '<span class="unit">' + esc(s.unit) + "</span>" : "") + "</div><p>" + s.body + "</p>" + vizHTML(s, state.model) +
     '<div class="foot"><span>@' + esc(state.model.username) + '</span><span>Developer Wrapped</span></div>';
+  var avImg = el.querySelector("img.sh-ava");
+  if(avImg) avImg.addEventListener("error", function(){
+    var fb = document.createElement("span"); fb.className = "sh-ava"; fb.setAttribute("aria-hidden", "true");
+    fb.textContent = (m.displayName || "?").charAt(0).toUpperCase(); avImg.replaceWith(fb);
+  });
   state.slideEls[i] = el;
   return el;
 }
@@ -2134,6 +2273,15 @@ function renderResults(m){
       if(pr < 1) requestAnimationFrame(step);
     });
   });
+  var msStrip = $("milestoneStrip");
+  if(msStrip){
+    if(m.milestones && m.milestones.length){
+      msStrip.innerHTML = '<p class="ms-label">DevWrapped milestones · computed from your real public stats — GitHub does not publish badge counts through its public API, so no badge number is shown or invented</p><div class="ms-chips">' + m.milestones.map(function(ms, i){
+        return '<span class="ms-chip"><i style="background:' + ["#2FD35F", "#CDF463", "#FF5CA8", "#2E6BFF", "#FF7A1A", "#8B6FE8"][i % 6] + '"></i>' + esc(ms.name) + (ms.detail ? " <small>" + esc(ms.detail) + "</small>" : "") + "</span>";
+      }).join("") + "</div>";
+      msStrip.hidden = false;
+    } else { msStrip.innerHTML = ""; msStrip.hidden = true; }
+  }
   $("levelBlock").innerHTML = '<div class="mascot-box">' + mascotSVG(lvR.level, 74) + '</div><div class="lvl-info"><div class="lvl-name">Level ' + lvR.level + " · " + esc(lvR.name) + '</div><p class="lvl-sub">' + esc(lvR.title) + " · " + fmt(lvR.xp) + " XP" + (lvR.level < 10 ? " · " + fmt(lvR.toNext) + " XP to Level " + (lvR.level + 1) : " · Max level") + '</p><div class="lvl-track"><i style="background:' + lvR.color + '"></i></div></div>';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ var f = $("levelBlock").querySelector(".lvl-track i"); if(f) f.style.width = lvR.pct + "%"; }); });
   /* language split as a stacked bar with legend (real percentages only) */
@@ -2611,6 +2759,8 @@ function mascotSVG(level, size){
 var WrapStore = {
   cfg: DEVWRAPPED_DATA.storage,
   _jwt: null, _jwtAt: 0,
+  _sessionInserted: {},
+  _pendingKey: "devwrapped.pendingWraps.v1",
   neon: function(){ return !!(this.cfg.neonDataApiUrl && this.cfg.neonAuthUrl); },
   /* Anonymous JWT from Neon Auth (Managed Better Auth, allowAnonymous).
      Cached in memory only; refreshed hourly or on failure. */
@@ -2630,24 +2780,81 @@ var WrapStore = {
     catch(e){ return []; }
   },
   saveLocal: function(list){ try { localStorage.setItem(this.cfg.wrapsKey, JSON.stringify(list.slice(0, 200))); } catch(e){} },
+  /* ---- pending-sync queue: wraps whose Neon insert failed are kept here
+     and retried on the next wrap / board load. Never silently dropped,
+     never claimed as global until Neon actually accepts the row. ---- */
+  loadPending: function(){
+    try { var raw = localStorage.getItem(this._pendingKey); var list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; }
+    catch(e){ return []; }
+  },
+  savePending: function(list){ try { localStorage.setItem(this._pendingKey, JSON.stringify(list.slice(0, 50))); } catch(e){} },
+  queuePending: function(entry){
+    var list = this.loadPending().filter(function(e){ return !(e.platform === entry.platform && e.username.toLowerCase() === entry.username.toLowerCase()); });
+    list.unshift(entry); this.savePending(list);
+  },
+  /* One Neon insert attempt. Resolves true ONLY when Neon accepted the
+     row (2xx) — anything else rejects so callers stay honest. */
+  insertNeon: function(entry){
+    var self = this;
+    return this.token().then(function(jwt){
+      return fetchWithTimeout(self.cfg.neonDataApiUrl.replace(/\/$/, "") + "/wraps", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + jwt, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ platform: entry.platform, username: entry.username, display_name: entry.displayName || entry.username,
+          headline_stat: entry.heroValue, headline_label: entry.heroLabel || "", level: entry.level, avatar_url: entry.avatarUrl || "" })
+      }, 9000).then(function(r){ if(!r.ok) throw new Error("neon insert HTTP " + r.status); return true; });
+    });
+  },
+  flushPending: function(){
+    var self = this;
+    if(!this.neon()) return Promise.resolve();
+    var pending = this.loadPending();
+    if(!pending.length) return Promise.resolve();
+    var chain = Promise.resolve();
+    pending.forEach(function(entry){
+      chain = chain.then(function(){
+        return self.insertNeon(entry).then(function(){
+          self._sessionInserted[entry.platform + ":" + entry.username.toLowerCase()] = 1;
+          self.savePending(self.loadPending().filter(function(e){ return !(e.platform === entry.platform && e.username.toLowerCase() === entry.username.toLowerCase()); }));
+          console.info("[DevWrapped] Queued wrap synced to the global leaderboard: @" + entry.username + " (" + entry.platform + ").");
+        }).catch(function(){ /* still queued — retried on the next wrap or board load */ });
+      });
+    });
+    return chain;
+  },
+  /* Returns a promise resolving true when the wrap is on the global board
+     (or was already synced this session), false when it is local-only for
+     now. Every successful lookup on every platform flows through here via
+     recordWrap → renderResults. */
   add: function(entry){
     var list = this.loadLocal().filter(function(e){ return !(e.platform === entry.platform && e.username.toLowerCase() === entry.username.toLowerCase()); });
     list.unshift(entry); this.saveLocal(list);
-    if(this.neon()){
-      var self = this;
-      this.token().then(function(jwt){
-        return fetch(self.cfg.neonDataApiUrl.replace(/\/$/, "") + "/wraps", {
-          method: "POST",
-          headers: { "Authorization": "Bearer " + jwt, "Content-Type": "application/json", "Prefer": "return=minimal" },
-          body: JSON.stringify({ platform: entry.platform, username: entry.username, display_name: entry.displayName || entry.username,
-            headline_stat: entry.heroValue, headline_label: entry.heroLabel || "", level: entry.level, avatar_url: entry.avatarUrl || "" })
+    if(!this.neon()) return Promise.resolve(false);
+    var self = this, key = entry.platform + ":" + entry.username.toLowerCase();
+    /* Same platform+username already synced in this session → skip a
+       duplicate Neon row. The board also de-dupes on read (second defence),
+       so each username shows exactly once per platform. */
+    if(this._sessionInserted[key]) return Promise.resolve(true);
+    return this.flushPending().then(function(){
+      return self.insertNeon(entry).then(function(){
+        self._sessionInserted[key] = 1; return true;
+      }).catch(function(firstErr){
+        console.warn("[DevWrapped] Leaderboard sync failed for @" + entry.username + " (" + entry.platform + ") — retrying once.", firstErr);
+        return new Promise(function(res){ setTimeout(res, 1200); }).then(function(){
+          return self.insertNeon(entry).then(function(){
+            self._sessionInserted[key] = 1; return true;
+          }).catch(function(secondErr){
+            console.warn("[DevWrapped] Leaderboard sync failed again for @" + entry.username + " (" + entry.platform + "). The wrap is saved on this device and queued — it retries on the next wrap or board load. It is NOT on the global board yet.", secondErr);
+            self.queuePending(entry);
+            return false;
+          });
         });
-      }).catch(function(){ /* silent — the local copy is already saved */ });
-    }
+      });
+    });
   },
   loadBoard: function(cb){
     var local = this.loadLocal();
-    if(!this.neon()){ cb({ entries: local, recent: local, source: "local" }); return; }
+    if(!this.neon()){ cb({ entries: local, recent: local, source: "local", neonConfigured: false }); return; }
     var self = this, base = this.cfg.neonDataApiUrl.replace(/\/$/, "");
     var cols = "select=platform,username,display_name,headline_stat,headline_label,level,avatar_url,created_at";
     /* Same board without headline_label — if the full select fails (e.g. the
@@ -2674,17 +2881,25 @@ var WrapStore = {
       return fetchBoard(jwt, cols).catch(function(){ return fetchBoard(jwt, colsLite); });
     }).then(function(lists){
       if(!Array.isArray(lists[0]) || !Array.isArray(lists[1])) throw new Error("neon");
-      cb({ entries: lists[0].map(mapRow), recent: lists[1].map(mapRow), source: "neon" });
-    }).catch(function(){ cb({ entries: self.loadLocal(), recent: self.loadLocal(), source: "local" }); });
+      cb({ entries: lists[0].map(mapRow), recent: lists[1].map(mapRow), source: "neon", neonConfigured: true });
+      self.flushPending();
+    }).catch(function(err){
+      console.warn("[DevWrapped] Global leaderboard (Neon) unreachable — showing this device's wraps only.", err);
+      cb({ entries: self.loadLocal(), recent: self.loadLocal(), source: "local", neonConfigured: true });
+    });
   }
 };
 
 function recordWrap(m){
   if(m.isDemo) return;
   var lv = m.level || levelFor(m); m.level = lv;
-  WrapStore.add({ platform: m.platform, username: m.username, displayName: m.displayName, avatarUrl: safeAvatarUrl(m.avatarUrl),
+  /* WrapStore.add returns a promise that settles after the Neon insert
+     (incl. its one retry) — re-render the board only then, so a fresh
+     wrap actually appears on the global board instead of racing it. */
+  var p = WrapStore.add({ platform: m.platform, username: m.username, displayName: m.displayName, avatarUrl: safeAvatarUrl(m.avatarUrl),
     heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv.level, at: Date.now() });
-  renderLeaderboard();
+  if(p && typeof p.then === "function") p.then(function(){ renderLeaderboard(); }, function(){ renderLeaderboard(); });
+  else renderLeaderboard();
 }
 function boardRowHTML(e, rank){
   var lv = e.level ? LEVELS[Math.max(1, Math.min(10, e.level)) - 1] : null;
@@ -2713,16 +2928,27 @@ function renderLeaderboard(){
       return '<button type="button" class="wall-btn" data-board-user="' + esc(e.username) + '" data-board-platform="' + esc(e.platform) + '" aria-label="Open @' + esc(e.username) + "'s " + esc(PLATFORMS[e.platform] ? PLATFORMS[e.platform].label : e.platform) + ' Wrapped" title="@' + esc(e.username) + '">' +
         (av ? '<img src="' + esc(av) + '" alt="" loading="lazy"/>' : esc((e.username || "?").charAt(0).toUpperCase())) + "</button>";
     }).join("") : '<span class="wall-empty">No wraps yet — yours will hang here.</span>';
-    /* ranked groups per platform, by headline stat */
+    /* ranked groups per platform, by headline stat — DE-DUPED on read:
+       one row per platform+username, keeping the best row (highest
+       headline stat; latest wrap wins ties). The recent wall above is
+       de-duped the same way (latest first), so nobody appears twice. */
+    var bestByKey = {};
+    entries.forEach(function(e){
+      var k = e.platform + ":" + String(e.username).toLowerCase();
+      var cur = bestByKey[k];
+      if(!cur || e.heroValue > cur.heroValue || (e.heroValue === cur.heroValue && (e.at || 0) > (cur.at || 0))) bestByKey[k] = e;
+    });
     var byPlat = {};
-    entries.forEach(function(e){ (byPlat[e.platform] = byPlat[e.platform] || []).push(e); });
+    Object.keys(bestByKey).forEach(function(k){ var e = bestByKey[k]; (byPlat[e.platform] = byPlat[e.platform] || []).push(e); });
     groups.innerHTML = Object.keys(byPlat).map(function(p){
       var rows = byPlat[p].slice().sort(function(a, b){ return b.heroValue - a.heroValue; }).slice(0, 10);
       return '<div class="board-group"><h3>' + esc(PLATFORMS[p] ? PLATFORMS[p].label : p) + "</h3>" + rows.map(function(e, i){ return boardRowHTML(e, i + 1); }).join("") + "</div>";
     }).join("");
     if(note) note.textContent = source === "neon"
-      ? "Live global board from the connected Neon database. Usernames, headline stats and levels only — nothing else is stored."
-      : "This is a static site, so until the Neon Data API is switched on in the site config, this board lives only in this browser, on this device." + (isSeed ? " The entries above are clearly-labelled demo seeds — they are replaced by real wraps as you generate them." : "") + " The storage adapter already speaks to Neon (anonymous JWT + REST) the moment its public URLs are pasted into DEVWRAPPED_DATA.storage.";
+      ? "Global leaderboard — live from the Neon database, the same board for every visitor, for all time. Every successful wrap is saved there, one row per person per platform. Usernames, headline stats and levels only — nothing else is stored."
+      : board.neonConfigured
+        ? "The global board (Neon) could not be reached just now, so this is showing wraps saved on this device only." + (isSeed ? " The entries above are clearly-labelled demo seeds." : "") + " New wraps are queued locally and retried automatically — they join the global board as soon as it responds. This device-only view is never presented as the global board."
+        : "This board currently lives only in this browser, on this device." + (isSeed ? " The entries above are clearly-labelled demo seeds — they are replaced by real wraps as you generate them." : "");
     wall.querySelectorAll("[data-board-user]").forEach(wireBoardTap);
     groups.querySelectorAll("[data-board-user]").forEach(wireBoardTap);
   });
