@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Developer Wrapped — Your GitHub, GitLab &amp; LeetCode Year in Code | Free Wrapped Generator</title>
+<meta name="description" content="Turn your GitHub, GitLab or LeetCode year into a shareable Wrapped story, poster & ID card. Free, no login — public profiles only."/>
+<meta name="keywords" content="github wrapped, developer wrapped, github year in review, leetcode wrapped, gitlab wrapped, developer profile card, github stats, coding year in review"/>
+<meta name="author" content="Developer Wrapped"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/>
+<!-- BASE URL: GitHub Pages target https://vidipidi.github.io/devwrapped2026/ (repo vidipidi/devwrapped2026). If a custom domain is confirmed later, update the URLs in this head block, SITE_URL in the script, assets/sitemap.xml and assets/robots.txt — those are the only places the base URL lives. -->
+<link rel="canonical" href="https://vidipidi.github.io/devwrapped2026/"/>
+<meta name="theme-color" content="#FAF6EE"/>
+<meta name="color-scheme" content="light"/>
+<!-- Open Graph -->
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Developer Wrapped"/>
+<meta property="og:title" content="Developer Wrapped — Your GitHub, GitLab &amp; LeetCode Year in Code"/>
+<meta property="og:description" content="Type a public username and get your coding year as a story, a poster and a Developer ID card. Free, no login, nothing stored."/>
+<meta property="og:url" content="https://vidipidi.github.io/devwrapped2026/"/>
+<meta property="og:image" content="https://vidipidi.github.io/devwrapped2026/assets/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Developer Wrapped — your year in code, wrapped like a storybook"/>
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Developer Wrapped — Your Year in Code"/>
+<meta name="twitter:description" content="Commits, streaks, top languages and your coding personality — wrapped as a story, poster and ID card. Free, no login."/>
+<meta name="twitter:image" content="https://vidipidi.github.io/devwrapped2026/assets/og-image.png"/>
+<meta name="twitter:image:alt" content="Developer Wrapped — your year in code, wrapped like a storybook"/>
+<!-- Icons / PWA -->
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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"/>
+<link rel="apple-touch-icon" href="data:image/png;base64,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"/>
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI0ZBRjZFRSIsImRlc2NyaXB0aW9uIjoiWW91ciBHaXRIdWIsIEdpdExhYiBhbmQgTGVldENvZGUgeWVhciBpbiBjb2RlIOKAlCB3cmFwcGVkIGFzIGEgc3RvcnksIHBvc3RlciBhbmQgRGV2ZWxvcGVyIElEIGNhcmQuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJuYW1lIjoiRGV2ZWxvcGVyIFdyYXBwZWQiLCJzY29wZSI6Ii4vIiwic2hvcnRfbmFtZSI6IkRldldyYXBwZWQiLCJzdGFydF91cmwiOiIuLyIsInRoZW1lX2NvbG9yIjoiI0ZBRjZFRSJ9"/>
+<link rel="sitemap" type="application/xml" href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHVybHNldCB4bWxucz0iaHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly92aWRpcGlkaS5naXRodWIuaW8vZGV2d3JhcHBlZDIwMjYvPC9sb2M+CiAgICA8Y2hhbmdlZnJlcT53ZWVrbHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MS4wPC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL3ZpZGlwaWRpLmdpdGh1Yi5pby9kZXZ3cmFwcGVkMjAyNi8jaG93LWl0LXdvcmtzPC9sb2M+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuNzwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly92aWRpcGlkaS5naXRodWIuaW8vZGV2d3JhcHBlZDIwMjYvI3N0YXRzPC9sb2M+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuNzwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly92aWRpcGlkaS5naXRodWIuaW8vZGV2d3JhcHBlZDIwMjYvI2ZhcTwvbG9jPgogICAgPGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjY8L3ByaW9yaXR5PgogIDwvdXJsPgo8L3VybHNldD4K"/>
+<!-- Performance -->
+<link rel="preconnect" href="https://api.github.com"/>
+<link rel="preconnect" href="https://gitlab.com"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Developer Wrapped","url":"https://vidipidi.github.io/devwrapped2026/","logo":"https://vidipidi.github.io/devwrapped2026/assets/icon-512.png"},
+{"@type":"WebApplication","name":"Developer Wrapped","url":"https://vidipidi.github.io/devwrapped2026/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":"GitHub Wrapped generator, GitLab Wrapped generator, LeetCode Wrapped generator, developer year in review, coding streaks and top languages, downloadable poster PNG, story PNG and Developer ID card, LinkedIn / X / WhatsApp sharing"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Developer Wrapped?","acceptedAnswer":{"@type":"Answer","text":"Developer Wrapped is a free year-in-review generator for developers. Enter a public GitHub, GitLab or LeetCode username and it builds a shareable story, poster and Developer ID card from your public stats — commits, streaks, top languages, solved problems and your coding personality."}},
+{"@type":"Question","name":"Is Developer Wrapped free? Do I need to log in?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free and there is no login. Developer Wrapped only reads public profile data from the GitHub, GitLab and LeetCode public APIs, so a username is all it needs. Never enter your password anywhere."}},
+{"@type":"Question","name":"What stats does my Wrapped include?","acceptedAnswer":{"@type":"Answer","text":"For GitHub and GitLab: public repositories, stars received, top languages, followers, most-starred project and recent public activity, including active days and a coding personality. For LeetCode: problems solved (Easy, Medium, Hard), ranking, submission streak and total active days."}},
+{"@type":"Question","name":"How do I share my Wrapped on LinkedIn?","acceptedAnswer":{"@type":"Answer","text":"After generating your Wrapped, download the poster or ID card PNG, then use the Share on LinkedIn button. It copies a ready-made post with your headline stats, the DevWrapped 2026 brand credit and hashtags, and opens LinkedIn's share dialog so you can paste, attach the image and post."}},
+{"@type":"Question","name":"Is my data stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Developer Wrapped calls the public APIs directly from your device, builds the images locally on a canvas, and stores nothing on any server. Refresh the page and it is gone."}}
+]}
+]}
+</script>
+<style>
+/* ============================================================
+   Developer Wrapped — design system
+   Storybook brand flavour (cream / sky / kraft, hand lettering)
+   on a clean, production-grade layout system.
+   ============================================================ */
+:root{
+  --paper:#FAF6EE; --surface:#FFFDF7; --surface-2:#F3EAD8;
+  --ink:#2E241C; --ink-soft:#5C4A38; --ink-faint:#7A6650;
+  --sky:#4AA8D8; --sky-deep:#1E5F91; --sky-soft:#DDF0FB;
+  --kraft:#E7CD9E; --kraft-deep:#8A6420; --mustard:#F0B429; --mustard-soft:#FCE9B8;
+  --sage:#5E8F66; --sage-soft:#DDEDDC; --rose:#C4502F; --rose-soft:#FBE3D9;
+  --line:#2E241C; --focus:#1E5F91;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 2px 6px rgba(46,36,28,.10),0 10px 28px rgba(46,36,28,.10);
+  --shadow-pop:0 3px 0 rgba(46,36,28,.9);
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-hand:"Caveat",cursive; --font-marker:"Kalam",cursive; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--sky-deep)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+::selection{background:var(--mustard);color:var(--ink)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.mono{font-family:var(--font-mono)}
+.hand{font-family:var(--font-hand)}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand img{width:42px;height:42px;border-radius:12px;border:2px solid var(--line)}
+.brand .brand-name{font-family:var(--font-marker);font-weight:700;font-size:22px;line-height:1.05}
+.brand .brand-name small{display:block;font-family:var(--font-hand);font-weight:600;font-size:15px;color:var(--ink-soft)}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap}
+.main-nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15.5px;padding:9px 13px;border-radius:999px}
+.main-nav a:hover{background:var(--mustard-soft)}
+
+/* ---------- hero + generator ---------- */
+.hero{padding:52px 0 8px;text-align:center}
+.hero h1{font-family:var(--font-hand);font-weight:700;font-size:clamp(46px,7.4vw,76px);line-height:1.02;margin:0 0 10px}
+.hero h1 .accent{color:var(--sky-deep)}
+.hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-soft);max-width:680px;margin:0 auto;line-height:1.55}
+.hero .lede strong{color:var(--ink)}
+.generator{max-width:720px;margin:30px auto 0;background:var(--surface);border:2.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;text-align:left}
+.platform-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.platform-tabs [role="tab"]{display:inline-flex;align-items:center;gap:9px;border:2.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:10px 18px;font-family:var(--font-marker);font-weight:700;font-size:16px;cursor:pointer;min-height:48px}
+.platform-tabs [role="tab"] .pdot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);flex:0 0 auto}
+.platform-tabs [role="tab"][aria-selected="true"]{background:var(--mustard);box-shadow:var(--shadow-pop)}
+.platform-note{margin:12px 0 0;font-size:15px;color:var(--ink-soft);min-height:24px}
+.field-label{display:block;font-weight:600;font-size:15px;margin-top:12px}
+.input-row{display:flex;gap:10px;margin-top:8px}
+.input-row .at{font-family:var(--font-hand);font-weight:700;font-size:26px;color:var(--sky-deep);align-self:center;padding-left:4px}
+.input-row input{flex:1;min-width:0;border:2.5px solid var(--line);border-radius:12px;padding:13px 15px;font-size:18px;font-family:var(--font-body);background:#fff;color:var(--ink)}
+.input-row input::placeholder{color:#A08B6F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2.5px solid var(--line);border-radius:12px;padding:12px 20px;font-family:var(--font-marker);font-weight:700;font-size:16px;background:var(--surface);color:var(--ink);cursor:pointer;min-height:48px;text-decoration:none;box-shadow:var(--shadow-pop);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(46,36,28,.9)}
+.btn.primary{background:var(--mustard)}
+.btn.sky{background:var(--sky-deep);color:#fff}
+.btn.linkedin{background:#0A66C2;color:#fff;border-color:#083D73}
+.btn.ghost{box-shadow:none;background:transparent}
+.btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.generator .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.generator .hint{font-size:14.5px;color:var(--ink-faint)}
+.status{margin-top:16px;display:none}
+.status.show{display:block}
+.status .alert{border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.55;border:2px solid var(--line)}
+.alert.error{background:var(--rose-soft);color:#6E2413}
+.alert.info{background:var(--sky-soft);color:#173F5F}
+.alert strong{font-weight:700}
+.skeleton{display:grid;gap:10px}
+.skeleton i{display:block;height:20px;border-radius:8px;background:linear-gradient(90deg,var(--surface-2) 25%,#EFE3CB 50%,var(--surface-2) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.progress-line{height:10px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.progress-line b{display:block;height:100%;width:35%;background:var(--sky);border-radius:99px;animation:loadslide 1.1s ease-in-out infinite alternate}
+@keyframes loadslide{from{transform:translateX(-60%)}to{transform:translateX(300%)}}
+
+/* ---------- results ---------- */
+.results{display:none;margin-top:44px}
+.results.show{display:block}
+.results-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.results-head img.avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--line);background:var(--mustard);object-fit:cover}
+.results-head .avatar-fallback{width:64px;height:64px;border-radius:50%;border:3px solid var(--line);background:var(--mustard);display:grid;place-items:center;font-family:var(--font-hand);font-weight:700;font-size:32px}
+.results-head h2{font-family:var(--font-hand);font-size:38px;margin:0;line-height:1.05}
+.results-head p{margin:2px 0 0;color:var(--ink-soft);font-size:15.5px}
+.results-grid{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:28px;align-items:start}
+/* story player */
+.story{position:relative;width:100%;max-width:400px;aspect-ratio:9/16;border:3px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--sky-soft);margin:0 auto}
+.story .bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:5px;z-index:5}
+.story .bars i{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden;display:block}
+.story .bars i b{display:block;height:100%;width:0;background:#fff}
+.story .bars i.done b{width:100%}
+.story .bars i.now b{animation:barfill 5s linear forwards}
+@keyframes barfill{from{width:0}to{width:100%}}
+.slide{position:absolute;inset:0;padding:52px 26px 30px;display:none;flex-direction:column;color:var(--ink)}
+.slide.active{display:flex;animation:slideIn .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.slide .kicker{align-self:flex-start;font-family:var(--font-marker);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,253,247,.9);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.slide .big{font-family:var(--font-hand);font-weight:700;font-size:clamp(52px,14vw,74px);line-height:.98;margin:20px 0 10px;word-break:break-word}
+.slide .big .unit{font-size:.45em}
+.slide p{font-size:18px;line-height:1.55;margin:0;max-width:300px}
+.slide .foot{margin-top:auto;display:flex;justify-content:space-between;font-family:var(--font-hand);font-weight:700;font-size:17px;color:rgba(46,36,28,.75)}
+.slide .langrow{display:flex;justify-content:space-between;background:rgba(255,253,247,.88);border:2px solid var(--line);border-radius:10px;padding:9px 13px;font-size:16px;margin-top:9px}
+.th-0{background:linear-gradient(165deg,#BFE3F2,#4AA8D8)}.th-1{background:linear-gradient(165deg,#FCE9B8,#F0B429)}
+.th-2{background:linear-gradient(165deg,#FBD9C8,#E8836B)}.th-3{background:linear-gradient(165deg,#DCD2F5,#9B7ED9)}
+.th-4{background:linear-gradient(165deg,#D8EBCB,#8FB996)}.th-5{background:linear-gradient(165deg,#FDEBC8,#F2C14E)}
+.th-6{background:linear-gradient(165deg,#CDEBF9,#5B9BD5)}.th-7{background:linear-gradient(165deg,#F6D5E0,#E883A6)}
+.story .tap{position:absolute;top:0;bottom:0;width:38%;background:transparent;border:0;cursor:pointer;z-index:4}
+.story .tap.prev{left:0}.story .tap.next{right:0}
+.story-controls{display:flex;gap:10px;justify-content:center;margin-top:14px;align-items:center;flex-wrap:wrap}
+.story-controls .count{font-family:var(--font-hand);font-weight:700;font-size:18px;color:var(--ink-soft);min-width:86px;text-align:center}
+/* side panel */
+.panel{background:var(--surface);border:2.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.panel h3{font-family:var(--font-hand);font-size:29px;margin:0 0 4px}
+.panel p.sub{color:var(--ink-soft);font-size:15.5px;margin:0 0 14px}
+.style-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.style-picker button{border:2.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px 15px;font-family:var(--font-marker);font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
+.style-picker button[aria-pressed="true"]{background:var(--mustard)}
+.btn-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.share-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.divider{border:0;border-top:2px dashed rgba(92,74,56,.4);margin:20px 0}
+.summary-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.summary-list li{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:2px dashed rgba(92,74,56,.3);font-size:16px}
+.summary-list li:last-child{border-bottom:0}
+.summary-list b{font-family:var(--font-hand);font-size:22px}
+.data-note{font-size:14px;color:var(--ink-faint);margin-top:12px;line-height:1.55}
+
+/* ---------- content sections ---------- */
+.section{padding:56px 0 6px;scroll-margin-top:84px}
+.section h2{font-family:var(--font-hand);font-weight:700;font-size:clamp(34px,4.6vw,44px);line-height:1.05;margin:0 0 8px}
+.section .intro{color:var(--ink-soft);max-width:720px;margin:0 0 22px;font-size:17px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:2.5px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card .step{font-family:var(--font-marker);font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--sky-soft);color:#173F5F;border:2px solid var(--line);border-radius:999px;padding:3px 11px;display:inline-block}
+.card h3{font-family:var(--font-hand);font-size:27px;margin:10px 0 6px}
+.card p{margin:0;color:var(--ink-soft);font-size:15.5px;line-height:1.6}
+.card ul{margin:8px 0 0;padding-left:19px;color:var(--ink-soft);font-size:15.5px;line-height:1.65}
+.card ul strong{color:var(--ink)}
+.faq details{background:var(--surface);border:2.5px solid var(--line);border-radius:var(--radius);margin-bottom:12px;padding:4px 20px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-family:var(--font-marker);font-weight:700;font-size:17.5px;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--font-hand);font-size:28px;line-height:1;color:var(--sky-deep)}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--ink-soft);font-size:16px;line-height:1.65;max-width:760px}
+.prose{max-width:780px;color:var(--ink-soft);font-size:16.5px;line-height:1.7}
+.prose strong{color:var(--ink)}
+.prose p{margin:0 0 14px}
+
+/* ---------- footer / toast ---------- */
+.site-foot{margin-top:64px;border-top:2px solid var(--line);padding:30px 0 44px;color:var(--ink-soft);font-size:15px}
+.site-foot .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+.site-foot h3{font-family:var(--font-hand);font-size:24px;color:var(--ink);margin:0 0 6px}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.site-foot a{color:var(--ink-soft)}
+.foot-base{margin-top:24px;padding-top:16px;border-top:2px dashed rgba(92,74,56,.35);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:var(--ink-faint)}
+#toast{position:fixed;left:50%;bottom:22px;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,140px);background:var(--surface);color:var(--ink);border:2.5px solid var(--line);padding:13px 20px;border-radius:14px;font-weight:600;font-size:15.5px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:99;max-width:92vw;text-align:center}
+#toast.show{visibility:visible;opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .results-grid{grid-template-columns:1fr}
+  .cards3{grid-template-columns:1fr}
+  .site-foot .cols{grid-template-columns:1fr}
+  .main-nav a{padding:9px 9px;font-size:14.5px}
+}
+@media(max-width:700px){
+  .site-head .wrap{flex-wrap:wrap;gap:6px}
+  .main-nav{order:2;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .main-nav a{white-space:nowrap}
+}
+@media(max-width:560px){
+  .hero{padding-top:36px}
+  .input-row{flex-direction:column;align-items:stretch}
+  .input-row .at{display:none}
+  .input-row .btn{width:100%}
+  .brand .brand-name small{display:none}
+  .generator{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<!-- ======================= Header ======================= -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Developer Wrapped — home">
+      <img src="data:image/png;base64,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" alt="Developer Wrapped logo" width="42" height="42"/>
+      <span class="brand-name">Developer Wrapped<small>your year in code, as a storybook</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#stats">Your stats</a>
+      <a href="#why-share">Why share</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ======================= Hero + generator ======================= -->
+  <section class="hero wrap" aria-labelledby="page-title">
+    <h1 id="page-title">Your year in code,<br/><span class="accent">wrapped</span> like a storybook.</h1>
+    <p class="lede">Developer Wrapped is the free <strong>GitHub Wrapped</strong>, <strong>GitLab Wrapped</strong> and <strong>LeetCode Wrapped</strong> generator. Type a public username — no login, no password — and get your coding year as a tap-through story, a downloadable poster and a Developer ID card, ready to share on LinkedIn.</p>
+
+    <form class="generator" id="generator" novalidate>
+      <div class="platform-tabs" role="tablist" aria-label="Choose a platform">
+        <button type="button" role="tab" id="tab-github" aria-selected="true" data-platform="github"><span class="pdot" aria-hidden="true">GH</span>GitHub</button>
+        <button type="button" role="tab" id="tab-gitlab" aria-selected="false" data-platform="gitlab"><span class="pdot" style="background:#FBD9C4" aria-hidden="true">GL</span>GitLab</button>
+        <button type="button" role="tab" id="tab-leetcode" aria-selected="false" data-platform="leetcode"><span class="pdot" style="background:#FFE1A8" aria-hidden="true">LC</span>LeetCode</button>
+      </div>
+      <p class="platform-note" id="platformNote">GitHub · public profile — fetched live from the GitHub API. No login needed.</p>
+      <label class="field-label" for="username">Platform username</label>
+      <div class="input-row">
+        <span class="at" aria-hidden="true">@</span>
+        <input id="username" name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="your GitHub username" aria-describedby="platformNote"/>
+        <button class="btn primary" id="generateBtn" type="submit">Generate my Wrapped →</button>
+      </div>
+      <div class="row2">
+        <button class="btn ghost" id="demoBtn" type="button">Try demo — @torvalds on GitHub</button>
+        <span class="hint">Public profiles only · Nothing is stored · Works for any public account</span>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- ======================= Results ======================= -->
+    <section class="results" id="results" aria-labelledby="resultsTitle">
+      <div class="results-head" id="resultsHead"></div>
+      <div class="results-grid">
+        <div>
+          <div class="story" id="story" tabindex="0" role="group" aria-label="Your Wrapped story. Use left and right arrow keys to move between slides.">
+            <div class="bars" id="storyBars" aria-hidden="true"></div>
+            <div id="slideHost"></div>
+            <button class="tap prev" id="tapPrev" type="button" aria-label="Previous slide"></button>
+            <button class="tap next" id="tapNext" type="button" aria-label="Next slide"></button>
+          </div>
+          <div class="story-controls">
+            <button class="btn" id="prevBtn" type="button">← Prev</button>
+            <span class="count" id="slideCount">1 / 1</span>
+            <button class="btn" id="nextBtn" type="button">Next →</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Your Wrapped, ready to keep</h3>
+          <p class="sub">Pick a poster style, download your images, then share them. Every number below is your real, live public data.</p>
+          <div class="style-picker" role="group" aria-label="Poster style">
+            <button type="button" data-style="storybook" aria-pressed="true">Storybook</button>
+            <button type="button" data-style="bold" aria-pressed="false">Bold Gradient</button>
+            <button type="button" data-style="terminal" aria-pressed="false">Terminal</button>
+          </div>
+          <div class="btn-grid">
+            <button class="btn primary" id="dlPoster" type="button">↓ Poster PNG · 1080×1350</button>
+            <button class="btn" id="dlStory" type="button">↓ Story PNG · 1080×1920</button>
+            <button class="btn" id="dlId" type="button">↓ ID Card PNG</button>
+            <button class="btn" id="flipId" type="button">Flip ID card preview</button>
+          </div>
+          <div id="idPreview" style="display:none;margin-top:14px"></div>
+          <hr class="divider"/>
+          <h3>Share your Wrapped</h3>
+          <p class="sub">The post text is written from your real stats and credits <strong>DevWrapped 2026</strong>. Once the official LinkedIn page exists, its handle drops into the brand config and every share text picks it up.</p>
+          <div class="share-grid">
+            <button class="btn linkedin" id="shareLinkedIn" type="button">in&nbsp; Share on LinkedIn</button>
+            <button class="btn" id="shareX" type="button">Post on X</button>
+            <button class="btn" id="shareWhatsApp" type="button">WhatsApp</button>
+            <button class="btn" id="copyPost" type="button">Copy post text</button>
+            <button class="btn" id="webShare" type="button" hidden>Share…</button>
+          </div>
+          <hr class="divider"/>
+          <h3>Your year at a glance</h3>
+          <ul class="summary-list" id="summaryList"></ul>
+          <p class="data-note" id="dataNote"></p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ======================= How it works ======================= -->
+  <section class="section wrap" id="how-it-works" aria-labelledby="how-title">
+    <h2 id="how-title">How Developer Wrapped works</h2>
+    <p class="intro">Three steps, about ten seconds, zero sign-up. Developer Wrapped reads only public data — the same numbers anyone can see on your profile — and turns them into something worth posting.</p>
+    <div class="cards3">
+      <article class="card">
+        <span class="step">STEP 1</span>
+        <h3>Pick a platform, type a username</h3>
+        <p>Choose GitHub, GitLab or LeetCode and enter any public username — yours, a friend's, or a developer you admire. There is no password field and no OAuth wall, because public profiles are already public. If the account does not exist, or the platform's API is busy, you get a clear message and a retry — never a made-up number.</p>
+      </article>
+      <article class="card">
+        <span class="step">STEP 2</span>
+        <h3>Watch your story print</h3>
+        <p>Your year unfolds one slide at a time, Spotify Wrapped style: total output first, then your top language, your streaks and active days, your most-starred project, and the coding personality your timestamps reveal — Night Owl, Early Bird or Steady Shipper. Tap, click or use the arrow keys to move through it.</p>
+      </article>
+      <article class="card">
+        <span class="step">STEP 3</span>
+        <h3>Download it. Post it.</h3>
+        <p>Every Wrapped comes in three keepsake formats: a 1080×1350 poster for feeds, a 1080×1920 story image, and a Developer ID card. Pick one of three poster styles — Storybook, Bold Gradient or Terminal — download the PNG, then share it on LinkedIn, X or WhatsApp with ready-written post text.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================= Stats ======================= -->
+  <section class="section wrap" id="stats" aria-labelledby="stats-title">
+    <h2 id="stats-title">What stats are in your Wrapped?</h2>
+    <p class="intro">One Wrapped engine, three platforms. The badge and the stat list change with the source, and every figure is computed live in your browser from the platform's official public API.</p>
+    <div class="cards3">
+      <article class="card">
+        <span class="step">GITHUB WRAPPED</span>
+        <h3>Your GitHub year in review</h3>
+        <ul>
+          <li><strong>Public repositories</strong> and total <strong>stars received</strong></li>
+          <li><strong>Top languages</strong> across your repos, with percentages</li>
+          <li><strong>Most-starred repository</strong> — your headline project</li>
+          <li><strong>Followers</strong>, account age, and commits &amp; active days from recent public activity</li>
+          <li><strong>Coding personality</strong> from the hours you actually ship</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="step">GITLAB WRAPPED</span>
+        <h3>Your GitLab year in review</h3>
+        <ul>
+          <li><strong>Public projects</strong> and total <strong>stars received</strong></li>
+          <li><strong>Top languages</strong> aggregated from your biggest projects</li>
+          <li><strong>Most-starred project</strong> and forks earned</li>
+          <li><strong>Account age</strong> — how long you have been building there</li>
+          <li>Same story, poster and ID card formats as GitHub</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="step">LEETCODE WRAPPED</span>
+        <h3>Your LeetCode year in review</h3>
+        <ul>
+          <li><strong>Problems solved</strong> in total — and the Easy / Medium / Hard split</li>
+          <li><strong>Global ranking</strong> on the LeetCode leaderboard</li>
+          <li><strong>Submission streak</strong> and total active days</li>
+          <li>Your grinder personality: the year measured in problems, not commits</li>
+          <li>If LeetCode blocks the browser request, you get an honest error — never invented stats</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================= Why share ======================= -->
+  <section class="section wrap" id="why-share" aria-labelledby="why-title">
+    <h2 id="why-title">Why developers share their Wrapped</h2>
+    <div class="prose">
+      <p><strong>Your profile already tells the story — Wrapped makes it postable.</strong> A GitHub profile page is a wall of green squares and repository lists. Recruiters skim it, friends ignore it, and even you rarely stop to notice what a year of showing up actually added up to. Developer Wrapped compresses that year into the five or six numbers that matter, designs them properly, and hands you the post text to go with them.</p>
+      <p><strong>LinkedIn is where it lands.</strong> A year-in-review post is one of the few formats that performs on LinkedIn without feeling like self-promotion: it is a milestone, not a pitch. The poster is sized 1080×1350 — the 4:5 portrait LinkedIn and Instagram reward — the ID card works as a profile banner or an “about me” visual, and the share button copies a post written from your real stats, with the <strong>DevWrapped 2026</strong> brand credit and the hashtags <strong>#DeveloperWrapped</strong>, <strong>#GitHubWrapped</strong> and <strong>#100DaysOfCode</strong> already in place. Tag the projects and the people who shipped with you, and the post becomes a small end-of-year ritual for your whole team.</p>
+      <p><strong>It is also just honest motivation.</strong> Streaks break and side projects stall, but a Wrapped counts what you <em>did</em> ship: the repositories, the stars strangers gave your work, the 6 a.m. commits and the 2 a.m. ones. Developers pin their poster, set the ID card as a banner, and come back next December to beat their own numbers. No account, no tracking, no leaderboard shame — your data never leaves your browser.</p>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <p class="intro">Everything else people ask before they generate their first Wrapped.</p>
+    <details>
+      <summary>What is Developer Wrapped?</summary>
+      <p>Developer Wrapped is a free year-in-review generator for developers — Spotify Wrapped, but for code. Enter a public GitHub, GitLab or LeetCode username and it builds a tap-through story, a downloadable poster and a Developer ID card from your public stats: repositories, stars, top languages, streaks, solved problems and your coding personality.</p>
+    </details>
+    <details>
+      <summary>Is it free? Do I need to log in or connect my account?</summary>
+      <p>Yes, it is completely free, and there is no login, sign-up or account connection. Developer Wrapped only reads public profile data through the official public APIs, so a username is all it needs. You should never type your GitHub, GitLab or LeetCode password into any Wrapped tool — including this one. There is deliberately no password field.</p>
+    </details>
+    <details>
+      <summary>Which platforms are supported?</summary>
+      <p>GitHub, GitLab and LeetCode are supported today, all from public usernames. LinkedIn is supported as a <em>sharing</em> destination only: LinkedIn's API does not allow looking up a profile by username, so any tool claiming a “LinkedIn Wrapped” from just a username is not being straight with you. Codeforces, HackerRank and Stack Overflow use the same public-API pattern and are planned next.</p>
+    </details>
+    <details>
+      <summary>How accurate are the stats?</summary>
+      <p>Repository counts, stars, languages, followers and LeetCode solve counts come straight from the platforms' public APIs and are exact for public data. Activity-based numbers — commits, active days and streaks — are computed from your <em>recent public activity feed</em>, which the APIs limit to the most recent events, so treat those as “recent activity” rather than a lifetime audit. Private repositories are never visible and never counted. The data note under your results always says exactly what was used.</p>
+    </details>
+    <details>
+      <summary>How do I share my Wrapped on LinkedIn?</summary>
+      <p>Generate your Wrapped, download the poster or ID card PNG, then press “Share on LinkedIn”. The button copies a ready-made post — written from your real headline stats, with the DevWrapped 2026 brand credit and hashtags — and opens LinkedIn's share dialog. Paste the text, attach the downloaded image, and post. The same flow works for X and WhatsApp from the share row.</p>
+    </details>
+    <details>
+      <summary>Is my data stored or tracked?</summary>
+      <p>No. Everything runs locally in your browser: the page calls the public APIs directly from your device, computes your stats in memory, and renders the poster, story and ID card images on a local canvas. Nothing is uploaded, stored or analysed. The shareable link in the URL (for example <span class="mono">?platform=github&amp;user=torvalds</span>) simply re-runs the same public lookup when someone opens it.</p>
+    </details>
+  </section>
+
+  <!-- ======================= About / privacy ======================= -->
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this project</h2>
+    <div class="prose">
+      <p><strong>Developer Wrapped is a client-side web app with a deliberately small, readable codebase.</strong> The whole product is one static page: HTML, CSS and vanilla JavaScript, with no backend, no database and no build step — small enough to audit end to end before you trust it with a username. It fetches from the <strong>GitHub REST API</strong>, the <strong>GitLab API</strong> and the <strong>LeetCode GraphQL API</strong> — all public, all unauthenticated — computes your year in code locally, and draws your downloads on a canvas. The codebase ships to a public GitHub repository under the MIT licence at launch. Canonical and social URLs in this build use the project's GitHub Pages address, <span class="mono">vidipidi.github.io/devwrapped2026</span> — if a custom domain is connected later, those URLs move with it.</p>
+      <p><strong>Privacy, plainly:</strong> we never store your data, because there is nowhere to store it. No analytics on your stats, no copies of your posters, no accounts. If a platform's API rate-limits the shared free quota, you will see a friendly “try again shortly” message — that limit is the platform's, and it resets on its own.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= Footer ======================= -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Developer Wrapped</h3>
+        <p>Your GitHub, GitLab &amp; LeetCode year in code — as a story, a poster and a Developer ID card. Made for developers, by a developer and one very proud fox-cat named Pip.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#generator">Generate your Wrapped</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#stats">Stats for GitHub, GitLab &amp; LeetCode</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Good to know</h3>
+        <ul>
+          <li>Public APIs only — no login, ever</li>
+          <li>Nothing stored; runs in your browser</li>
+          <li>Share yours with <strong>#DeveloperWrapped</strong></li>
+          <li>By <strong>DevWrapped 2026</strong> <!-- Brand handle: none exists yet. When the official LinkedIn/X page is created, set BRAND_MENTION in the script config and mentions update everywhere. --></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Developer Wrapped · Single static page · Runs entirely in your browser</span>
+      <span>Made for developers • Share your #DeveloperWrapped</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="exportCanvas" width="1080" height="1350" style="display:none" aria-hidden="true"></canvas>
+
+<script>
+/* ================================================================
+   Developer Wrapped — application logic
+   Sections: 1 Config · 2 Utilities · 3 API clients · 4 Stats
+   5 Story player · 6 Canvas downloads · 7 Sharing · 8 UI wiring
+   ================================================================ */
+"use strict";
+
+/* ---------------- 1 · Config ---------------- */
+var SITE_URL = "https://vidipidi.github.io/devwrapped2026/";
+var BRAND_NAME = "DevWrapped 2026"; /* Brand config (one place): name used in share text + mentions.
+   No social handle exists yet, so BRAND_MENTION stays empty — set it (e.g. "@DevWrapped2026")
+   in this one spot once the official LinkedIn/X page is created and every mention updates. */
+var BRAND_MENTION = "";
+function brandCredit(){ return BRAND_MENTION || BRAND_NAME; }
+var HASHTAGS = "#DeveloperWrapped #GitHubWrapped #100DaysOfCode";
+var PLATFORMS = {
+  github:   { label: "GitHub",   badge: "GH", note: "GitHub · public profile — fetched live from the GitHub API. No login needed.", placeholder: "your GitHub username" },
+  gitlab:   { label: "GitLab",   badge: "GL", note: "GitLab · public profile — fetched live from the GitLab API. No login needed.", placeholder: "your GitLab username" },
+  leetcode: { label: "LeetCode", badge: "LC", note: "LeetCode · public profile — fetched live from LeetCode. No login needed.", placeholder: "your LeetCode username" }
+};
+/* Demo fallback: used ONLY if the live demo fetch fails (offline / rate-limited).
+   Clearly labelled as demo data wherever it is shown. */
+var DEMO = {
+  platform: "github", username: "torvalds", displayName: "Linus Torvalds (demo data)",
+  avatarUrl: "", memberSince: 2011, isDemo: true,
+  summary: [
+    { label: "Public repositories", value: "7" },
+    { label: "Stars received", value: "195,000+" },
+    { label: "Followers", value: "210,000+" },
+    { label: "Top language", value: "C" },
+    { label: "Most-starred repo", value: "linux" }
+  ],
+  languages: [ { name: "C", pct: 62 }, { name: "Shell", pct: 18 }, { name: "Python", pct: 11 }, { name: "Makefile", pct: 9 } ],
+  topRepo: { name: "linux", stars: 185000 },
+  personality: { name: "Steady Shipper", note: "Demo personality — connect to the live API for the real one." },
+  heroStat: { label: "stars received", value: 195000 },
+  activity: null,
+  dataNote: "Demo data shown because the live GitHub API could not be reached. These figures are illustrative, not fetched."
+};
+
+/* ---------------- 2 · Utilities ---------------- */
+function $(id){ return document.getElementById(id); }
+/* Escape any API-derived string before it touches innerHTML — profile fields
+   (names, usernames, repo names) are written by strangers, never trust them. */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+/* Only well-formed https URLs may be used as an avatar source. */
+function safeAvatarUrl(url){
+  return (typeof url === "string" && /^https:\/\/[^\s"'<>]+$/.test(url)) ? url : "";
+}
+function fmt(n){ return Number(n || 0).toLocaleString("en-IN"); }
+function clampPct(n){ return Math.max(0, Math.min(100, Math.round(n))); }
+var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var toastTimer = null;
+function showToast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function apiError(kind, platformLabel){
+  var map = {
+    notfound: "<strong>That username was not found on " + platformLabel + ".</strong> Check the spelling — and make sure the profile is public.",
+    ratelimit: "<strong>" + platformLabel + "'s free API limit is busy right now.</strong> It is a shared public quota and resets on its own. Wait a minute and try again.",
+    network: "<strong>Could not reach " + platformLabel + ".</strong> Check your connection and try again. No numbers were generated — we never invent stats.",
+    cors: "<strong>" + platformLabel + " blocked this browser request.</strong> LeetCode sometimes refuses direct browser calls depending on region and browser. Try again, or wrap a GitHub / GitLab profile instead. No numbers were invented.",
+    empty: "<strong>That profile exists but has no public data to wrap yet.</strong> Public repositories, projects or solved problems are needed to build a Wrapped."
+  };
+  return map[kind] || map.network;
+}
+function showStatus(html, kind){
+  var s = $("status");
+  if(!html){ s.className = "status"; s.innerHTML = ""; return; }
+  s.className = "status show";
+  s.innerHTML = kind === "loading"
+    ? '<div class="progress-line" aria-hidden="true"><b></b></div><div class="skeleton" style="margin-top:12px" aria-hidden="true"><i style="width:82%"></i><i style="width:64%"></i><i style="width:73%"></i></div><p style="margin:10px 0 0;font-size:15px;color:var(--ink-soft)">' + html + "</p>"
+    : '<div class="alert ' + (kind === "error" ? "error" : "info") + '">' + html + "</div>";
+}
+function fetchJSON(url, options){
+  return fetch(url, options).then(function(res){
+    if(res.status === 404){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    if(res.status === 403 || res.status === 429){ var e2 = new Error("ratelimit"); e2.kind = "ratelimit"; throw e2; }
+    if(!res.ok){ var e3 = new Error("network"); e3.kind = "network"; throw e3; }
+    return res.json();
+  }).catch(function(err){
+    if(err.kind) throw err;
+    var e = new Error("network"); e.kind = "network"; throw e;
+  });
+}
+function longestStreak(dateSet){
+  var days = Array.from(dateSet).sort(), best = 0, run = 0, prev = null;
+  days.forEach(function(dstr){
+    var d = new Date(dstr + "T00:00:00Z").getTime();
+    run = (prev !== null && d - prev === 86400000) ? run + 1 : 1;
+    if(run > best) best = run;
+    prev = d;
+  });
+  return best;
+}
+function personalityFromHours(hours){
+  var total = hours.reduce(function(a,b){ return a + b; }, 0);
+  if(!total) return null;
+  var night = 0, morning = 0, i;
+  for(i = 22; i < 24; i++) night += hours[i];
+  for(i = 0; i < 5; i++) night += hours[i];
+  for(i = 5; i < 12; i++) morning += hours[i];
+  var nightPct = Math.round(night / total * 100), morningPct = Math.round(morning / total * 100);
+  if(nightPct >= 40) return { name: "Night Owl", note: nightPct + "% of your recent public activity landed between 10 PM and 5 AM. The bugs fear you after dark." };
+  if(morningPct >= 40) return { name: "Early Bird", note: morningPct + "% of your recent public activity landed before noon. You ship before most people have had coffee." };
+  return { name: "Steady Shipper", note: "Your activity is spread right across the day — no drama, just consistent shipping." };
+}
+
+/* ---------------- 3 · API clients ---------------- */
+/* GitHub — public REST API, unauthenticated. */
+function fetchGitHub(username){
+  var base = "https://api.github.com/users/" + encodeURIComponent(username);
+  return Promise.all([
+    fetchJSON(base),
+    fetchJSON(base + "/repos?per_page=100&sort=updated").catch(function(){ return []; }),
+    fetchJSON(base + "/events/public?per_page=100").catch(function(){ return []; })
+  ]).then(function(parts){
+    var user = parts[0], repos = parts[1] || [], events = parts[2] || [];
+    var stars = 0, langCount = {}, topRepo = null;
+    repos.forEach(function(r){
+      stars += r.stargazers_count || 0;
+      if(r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
+      if(!topRepo || (r.stargazers_count || 0) > (topRepo.stargazers_count || 0)) topRepo = r;
+    });
+    var langTotal = Object.keys(langCount).reduce(function(a,k){ return a + langCount[k]; }, 0);
+    var languages = Object.keys(langCount).map(function(name){
+      return { name: name, pct: langTotal ? (langCount[name] / langTotal) * 100 : 0 };
+    }).sort(function(a,b){ return b.pct - a.pct; }).slice(0, 5);
+    languages.forEach(function(l){ l.pct = clampPct(l.pct); });
+    /* recent public activity: commits, active days, streak, hours */
+    var commits = 0, daySet = {}, hours = new Array(24).fill(0), weekdayCount = new Array(7).fill(0);
+    events.forEach(function(ev){
+      if(ev.type === "PushEvent" && ev.payload && ev.payload.size) commits += ev.payload.size;
+      var d = new Date(ev.created_at);
+      if(!isNaN(d)){
+        var key = d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+        daySet[key] = true; hours[d.getHours()]++; weekdayCount[d.getDay()]++;
+      }
+    });
+    var activeDays = Object.keys(daySet).length;
+    var activity = events.length ? {
+      commits: commits, activeDays: activeDays, streak: longestStreak(Object.keys(daySet)),
+      busiestDay: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][weekdayCount.indexOf(Math.max.apply(null, weekdayCount))]
+    } : null;
+    return {
+      platform: "github", username: user.login, displayName: user.name || user.login,
+      avatarUrl: user.avatar_url || "", memberSince: user.created_at ? new Date(user.created_at).getFullYear() : null,
+      summary: [
+        { label: "Public repositories", value: fmt(user.public_repos) },
+        { label: "Stars received", value: fmt(stars) },
+        { label: "Followers", value: fmt(user.followers) },
+        { label: "Top language", value: languages.length ? languages[0].name : "—" },
+        { label: "Most-starred repo", value: topRepo ? topRepo.name : "—" }
+      ],
+      languages: languages,
+      topRepo: topRepo ? { name: topRepo.name, stars: topRepo.stargazers_count || 0 } : null,
+      personality: personalityFromHours(hours) || { name: "Steady Shipper", note: "Not enough recent public activity to read your hours — your repos still tell a story." },
+      heroStat: { label: "stars received across your public repos", value: stars },
+      activity: activity,
+      dataNote: "Live from the GitHub API just now: profile, up to 100 public repositories, and your recent public activity feed (" + events.length + " events). Activity-based numbers describe that recent feed, not private or lifetime data."
+    };
+  });
+}
+
+/* GitLab — public API v4, unauthenticated. */
+function fetchGitLab(username){
+  return fetchJSON("https://gitlab.com/api/v4/users?username=" + encodeURIComponent(username)).then(function(list){
+    if(!list || !list.length){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    var user = list[0];
+    return fetchJSON("https://gitlab.com/api/v4/users/" + user.id + "/projects?per_page=100&order_by=star_count&sort=desc").catch(function(){ return []; })
+    .then(function(projects){
+      projects = projects || [];
+      var stars = 0, forks = 0;
+      projects.forEach(function(p){ stars += p.star_count || 0; forks += p.forks_count || 0; });
+      var top = projects.length ? projects[0] : null;
+      /* languages from up to the 5 biggest projects */
+      var langJobs = projects.slice(0, 5).map(function(p){
+        return fetchJSON("https://gitlab.com/api/v4/projects/" + p.id + "/languages").catch(function(){ return null; });
+      });
+      return Promise.all(langJobs).then(function(langSets){
+        var agg = {}, tot = 0;
+        langSets.forEach(function(ls){ if(ls) Object.keys(ls).forEach(function(k){ agg[k] = (agg[k] || 0) + ls[k]; tot += ls[k]; }); });
+        var languages = Object.keys(agg).map(function(name){ return { name: name, pct: tot ? clampPct(agg[name] / tot * 100) : 0 }; })
+          .sort(function(a,b){ return b.pct - a.pct; }).slice(0, 5);
+        return {
+          platform: "gitlab", username: user.username, displayName: user.name || user.username,
+          avatarUrl: user.avatar_url || "", memberSince: user.created_at ? new Date(user.created_at).getFullYear() : null,
+          summary: [
+            { label: "Public projects", value: fmt(projects.length) },
+            { label: "Stars received", value: fmt(stars) },
+            { label: "Forks earned", value: fmt(forks) },
+            { label: "Top language", value: languages.length ? languages[0].name : "—" },
+            { label: "Most-starred project", value: top ? top.name : "—" }
+          ],
+          languages: languages,
+          topRepo: top ? { name: top.name, stars: top.star_count || 0 } : null,
+          personality: { name: "Project Builder", note: "GitLab does not publish an activity-hours feed, so your Wrapped leads with the work itself: projects, stars and languages." },
+          heroStat: { label: "stars received across your public projects", value: stars },
+          activity: null,
+          dataNote: "Live from the GitLab API just now: your public profile and up to 100 public projects, with languages aggregated from the five biggest. GitLab's public API does not expose a commit-activity feed, so no activity numbers are shown."
+        };
+      });
+    });
+  });
+}
+
+/* LeetCode — public GraphQL, unauthenticated. May be CORS-blocked in some browsers:
+   that failure is reported honestly, never papered over with invented numbers. */
+function fetchLeetCode(username){
+  var query = "query getUser($username: String!) { matchedUser(username: $username) { username profile { ranking userAvatar realName } submitStats { acSubmissionNum { difficulty count submissions } } userCalendar { streak totalActiveDays } } }";
+  return fetch("https://leetcode.com/graphql", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: query, variables: { username: username } })
+  }).then(function(res){
+    if(res.status === 404){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    if(res.status === 403 || res.status === 429){ var e2 = new Error("ratelimit"); e2.kind = "ratelimit"; throw e2; }
+    if(!res.ok){ var e3 = new Error("cors"); e3.kind = "cors"; throw e3; }
+    return res.json();
+  }).catch(function(err){
+    if(err.kind) throw err;
+    var e = new Error("cors"); e.kind = "cors"; throw e;
+  }).then(function(json){
+    var mu = json && json.data && json.data.matchedUser;
+    if(!mu){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    var byDiff = {};
+    ((mu.submitStats && mu.submitStats.acSubmissionNum) || []).forEach(function(row){ byDiff[row.difficulty] = row.count; });
+    var total = byDiff.All || 0, easy = byDiff.Easy || 0, med = byDiff.Medium || 0, hard = byDiff.Hard || 0;
+    var cal = mu.userCalendar || {};
+    return {
+      platform: "leetcode", username: mu.username, displayName: (mu.profile && mu.profile.realName) || mu.username,
+      avatarUrl: (mu.profile && mu.profile.userAvatar) || "", memberSince: null,
+      summary: [
+        { label: "Problems solved", value: fmt(total) },
+        { label: "Easy solved", value: fmt(easy) },
+        { label: "Medium solved", value: fmt(med) },
+        { label: "Hard solved", value: fmt(hard) },
+        { label: "Global ranking", value: mu.profile && mu.profile.ranking ? fmt(mu.profile.ranking) : "—" }
+      ],
+      languages: [],
+      lcSplit: { easy: easy, medium: med, hard: hard },
+      topRepo: null,
+      personality: { name: hard >= 50 ? "Hard-Mode Grinder" : (total >= 300 ? "Problem Machine" : "Steady Solver"),
+        note: hard + " Hard problems solved. On LeetCode, that number does the talking." },
+      heroStat: { label: "problems solved on LeetCode", value: total },
+      activity: { streak: cal.streak || 0, activeDays: cal.totalActiveDays || 0 },
+      dataNote: "Live from LeetCode's public GraphQL just now: solve counts, ranking, submission streak and active days for this public profile."
+    };
+  });
+}
+var FETCHERS = { github: fetchGitHub, gitlab: fetchGitLab, leetcode: fetchLeetCode };
+
+/* ---------------- 4 · Model → slides ---------------- */
+function buildSlides(m){
+  var P = PLATFORMS[m.platform], slides = [];
+  slides.push({ kicker: "Your year in code", theme: 0,
+    big: fmt(m.heroStat.value), unit: "", body: "<strong>" + esc(m.heroStat.label) + ".</strong> This is @" + esc(m.username) + " on " + P.label + (m.memberSince ? " — building in public since " + m.memberSince : "") + "." });
+  if(m.activity && m.activity.commits){
+    slides.push({ kicker: "Recent public activity", theme: 1, big: fmt(m.activity.commits), unit: "",
+      body: "<strong>commits in your recent public activity</strong> — across " + m.activity.activeDays + " active days. Busiest day: " + m.activity.busiestDay + "." });
+  }
+  if(m.activity && m.activity.streak){
+    slides.push({ kicker: m.platform === "leetcode" ? "Submission streak" : "Active days", theme: 2,
+      big: fmt(m.activity.streak), unit: " day streak",
+      body: "<strong>" + fmt(m.activity.activeDays || 0) + " total active days.</strong> Showing up is the whole game — and you showed up." });
+  }
+  if(m.languages && m.languages.length){
+    slides.push({ kicker: "Top language", theme: 3, big: esc(m.languages[0].name), unit: "",
+      body: "<strong>" + m.languages[0].pct + "% of your public work.</strong> Your full language mix is on the poster.",
+      langRows: m.languages.slice(0, 4) });
+  }
+  if(m.lcSplit){
+    slides.push({ kicker: "The split", theme: 4, big: fmt(m.lcSplit.hard), unit: " Hard",
+      body: "<strong>Easy " + fmt(m.lcSplit.easy) + " · Medium " + fmt(m.lcSplit.medium) + " · Hard " + fmt(m.lcSplit.hard) + ".</strong> Every one of them earned.",
+      langRows: [ { name: "Easy", pct: m.lcSplit.easy }, { name: "Medium", pct: m.lcSplit.medium }, { name: "Hard", pct: m.lcSplit.hard } ], rawRows: true });
+  }
+  if(m.topRepo){
+    slides.push({ kicker: "Headline project", theme: 5, big: esc(m.topRepo.name), unit: "",
+      body: "<strong>" + fmt(m.topRepo.stars) + " stars.</strong> Your most-starred " + (m.platform === "gitlab" ? "project" : "repository") + " — the one strangers found and kept." });
+  }
+  slides.push({ kicker: "Coding personality", theme: 6, big: esc(m.personality.name), unit: "", body: esc(m.personality.note) });
+  slides.push({ kicker: "Your Wrapped is ready", theme: 7, big: "That's a wrap.", unit: "",
+    body: "Poster, story image and ID card are waiting in the panel — download them and share your year with <strong>" + esc(brandCredit()) + "</strong> and " + HASHTAGS.split(" ")[0] + "." });
+  return slides;
+}
+
+/* ---------------- 5 · Story player ---------------- */
+var state = { platform: "github", model: null, slides: [], current: 0, timer: null, posterStyle: "storybook" };
+function renderStory(){
+  var host = $("slideHost"), bars = $("storyBars");
+  host.innerHTML = ""; bars.innerHTML = "";
+  state.slides.forEach(function(s, i){
+    var bar = document.createElement("i"); bar.innerHTML = "<b></b>"; bars.appendChild(bar);
+    var el = document.createElement("article");
+    el.className = "slide th-" + s.theme;
+    var rows = "";
+    if(s.langRows){
+      rows = s.langRows.map(function(l){
+        return '<div class="langrow"><span>' + esc(l.name) + '</span><b>' + (s.rawRows ? fmt(l.pct) : l.pct + "%") + "</b></div>";
+      }).join("");
+    }
+    /* s.body is built by buildSlides() from escaped values + our own markup only. */
+    el.innerHTML = '<span class="kicker">' + esc(s.kicker) + '</span><div class="big">' + s.big + (s.unit ? '<span class="unit">' + esc(s.unit) + "</span>" : "") + "</div><p>" + s.body + "</p>" + rows +
+      '<div class="foot"><span>@' + esc(state.model.username) + '</span><span>Developer Wrapped</span></div>';
+    host.appendChild(el);
+  });
+  goToSlide(0);
+}
+function goToSlide(n){
+  var total = state.slides.length;
+  state.current = ((n % total) + total) % total;
+  var slides = $("slideHost").children, bars = $("storyBars").children, i;
+  for(i = 0; i < slides.length; i++){
+    slides[i].classList.toggle("active", i === state.current);
+    bars[i].className = i < state.current ? "done" : (i === state.current ? "now" : "");
+    /* restart the progress animation on the active bar */
+    if(i === state.current){ var b = bars[i].querySelector("b"); if(b){ b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; } }
+  }
+  $("slideCount").textContent = (state.current + 1) + " / " + total;
+  /* count-up on numeric big values (skipped under reduced motion) */
+  var big = slides[state.current].querySelector(".big");
+  var raw = state.slides[state.current].big;
+  if(big && !REDUCED && /^[0-9,]+$/.test(raw)){
+    var target = parseInt(raw.replace(/,/g, ""), 10), idx = state.current, t0 = null;
+    requestAnimationFrame(function step(ts){
+      if(state.current !== idx) return;
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 900, 1);
+      big.firstChild.textContent = fmt(Math.floor(target * (1 - Math.pow(1 - p, 3))));
+      if(p < 1) requestAnimationFrame(step);
+    });
+  }
+  restartAutoplay();
+}
+function restartAutoplay(){
+  clearTimeout(state.timer);
+  if(REDUCED || state.slides.length < 2) return;
+  state.timer = setTimeout(function(){ goToSlide(state.current + 1); }, 5000);
+}
+
+/* ---------------- 6 · Canvas downloads ---------------- */
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function wrapText(ctx, text, x, y, maxW, lineH, maxLines){
+  var words = String(text).split(" "), lines = [], line = "";
+  words.forEach(function(w){
+    var test = line ? line + " " + w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test;
+  });
+  if(line) lines.push(line);
+  lines.slice(0, maxLines || 99).forEach(function(l, i){ ctx.fillText(l, x, y + i * lineH); });
+  return Math.min(lines.length, maxLines || 99);
+}
+function loadAvatar(url){
+  return new Promise(function(resolve){
+    if(!url) return resolve(null);
+    var img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = function(){ resolve(img); };
+    img.onerror = function(){ resolve(null); };
+    img.src = url;
+  });
+}
+function posterPalette(style){
+  if(style === "bold") return { bg1: "#2E7FB8", bg2: "#9B7ED9", card: "rgba(255,253,247,0.96)", ink: "#2E241C", accent: "#C4502F", dark: false, mono: false };
+  if(style === "terminal") return { bg1: "#0D1117", bg2: "#0D1117", card: "#161B22", ink: "#D4D4D4", accent: "#7EE787", dark: true, mono: true };
+  return { bg1: "#CDEBF9", bg2: "#FCE9B8", card: "#FFFDF7", ink: "#2E241C", accent: "#1E5F91", dark: false, mono: false };
+}
+function drawPoster(style){
+  var m = state.model, cv = $("exportCanvas"); cv.width = 1080; cv.height = 1350;
+  var ctx = cv.getContext("2d"), pal = posterPalette(style);
+  var grad = ctx.createLinearGradient(0, 0, 0, 1350); grad.addColorStop(0, pal.bg1); grad.addColorStop(1, pal.bg2);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1350);
+  rr(ctx, 60, 60, 960, 1230, 28); ctx.fillStyle = pal.card; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = pal.dark ? "#2A313A" : "#2E241C"; ctx.stroke();
+  var F = pal.mono ? "'JetBrains Mono',monospace" : "'Kalam',cursive";
+  var FB = pal.mono ? "'JetBrains Mono',monospace" : "'Caveat',cursive";
+  ctx.fillStyle = pal.accent; ctx.font = "700 30px " + F; ctx.textAlign = "left";
+  ctx.fillText(pal.mono ? "// DEVELOPER WRAPPED — 2026" : "DEVELOPER WRAPPED · 2026", 110, 150);
+  return loadAvatar(safeAvatarUrl(m.avatarUrl)).then(function(av){
+    if(av){ ctx.save(); ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.clip(); ctx.drawImage(av, 110, 190, 140, 140); ctx.restore();
+      ctx.lineWidth = 5; ctx.strokeStyle = pal.dark ? "#2A313A" : "#2E241C"; ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(180, 260, 70, 0, 7); ctx.fillStyle = "#F0B429"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.stroke();
+      ctx.fillStyle = "#2E241C"; ctx.font = "700 72px " + FB; ctx.textAlign = "center"; ctx.fillText((m.displayName || "?").charAt(0).toUpperCase(), 180, 286); ctx.textAlign = "left"; }
+    ctx.fillStyle = pal.ink; ctx.font = "700 74px " + FB;
+    wrapText(ctx, m.displayName, 280, 252, 680, 76, 2);
+    ctx.font = "600 36px " + FB; ctx.fillStyle = pal.accent;
+    ctx.fillText("@" + m.username + " · " + PLATFORMS[m.platform].label + (m.personality ? " · " + m.personality.name : ""), 280, 322);
+    ctx.textAlign = "center";
+    ctx.font = "700 190px " + FB; ctx.fillStyle = pal.ink;
+    ctx.fillText(fmt(m.heroStat.value), 540, 560);
+    ctx.font = "600 38px " + FB; ctx.fillStyle = pal.accent;
+    wrapText(ctx, m.heroStat.label, 540, 622, 760, 46, 2);
+    ctx.textAlign = "left";
+    var y = 730;
+    ctx.font = "500 35px " + F;
+    m.summary.slice(0, 5).forEach(function(s){
+      ctx.fillStyle = pal.ink; ctx.fillText(s.label, 110, y);
+      ctx.textAlign = "right"; ctx.font = "700 38px " + FB; ctx.fillText(s.value, 970, y); ctx.textAlign = "left"; ctx.font = "500 35px " + F;
+      ctx.strokeStyle = pal.dark ? "#2A313A" : "rgba(46,36,28,.25)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(110, y + 18); ctx.lineTo(970, y + 18); ctx.stroke();
+      y += 78;
+    });
+    if(m.languages && m.languages.length){
+      y += 6; ctx.fillStyle = pal.accent; ctx.font = "700 30px " + F; ctx.fillText("TOP LANGUAGES", 110, y); y += 20;
+      m.languages.slice(0, 4).forEach(function(l){
+        y += 34; ctx.fillStyle = pal.ink; ctx.font = "500 32px " + F; ctx.fillText(l.name, 110, y);
+        rr(ctx, 420, y - 24, 420, 26, 13); ctx.fillStyle = pal.dark ? "#2A313A" : "#EFE6D2"; ctx.fill();
+        rr(ctx, 420, y - 24, Math.max(26, 420 * l.pct / 100), 26, 13); ctx.fillStyle = pal.accent; ctx.fill();
+        ctx.fillStyle = pal.ink; ctx.font = "700 32px " + FB; ctx.fillText(l.pct + "%", 866, y);
+      });
+    }
+    ctx.fillStyle = pal.accent; ctx.font = "600 32px " + FB; ctx.textAlign = "center";
+    ctx.fillText("vidipidi.github.io/devwrapped2026 · #DeveloperWrapped", 540, 1246); ctx.textAlign = "left";
+    return cv;
+  });
+}
+function drawStoryImage(){
+  var m = state.model, cv = $("exportCanvas"); cv.width = 1080; cv.height = 1920;
+  var ctx = cv.getContext("2d");
+  var grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#8ED0F5"); grad.addColorStop(0.55, "#CDEBF9"); grad.addColorStop(1, "#FCE9B8");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.fillStyle = "#2E241C"; ctx.font = "700 44px 'Kalam',cursive"; ctx.fillText("DEVELOPER WRAPPED · 2026", 70, 120);
+  ctx.font = "700 150px 'Caveat',cursive";
+  wrapText(ctx, m.displayName, 70, 300, 940, 150, 2);
+  ctx.font = "600 52px 'Caveat',cursive"; ctx.fillStyle = "#1E5F91";
+  ctx.fillText("@" + m.username + " · " + PLATFORMS[m.platform].label, 70, 390);
+  ctx.textAlign = "center"; ctx.fillStyle = "#2E241C"; ctx.font = "700 300px 'Caveat',cursive";
+  ctx.fillText(fmt(m.heroStat.value), 540, 830);
+  ctx.font = "600 54px 'Caveat',cursive"; ctx.fillStyle = "#1E5F91";
+  wrapText(ctx, m.heroStat.label, 540, 920, 800, 62, 2);
+  ctx.textAlign = "left"; var y = 1120;
+  ctx.font = "500 46px 'Kalam',cursive";
+  m.summary.slice(0, 5).forEach(function(s){
+    ctx.fillStyle = "#2E241C"; ctx.fillText(s.label, 70, y);
+    ctx.textAlign = "right"; ctx.font = "700 50px 'Caveat',cursive"; ctx.fillText(s.value, 1010, y); ctx.textAlign = "left"; ctx.font = "500 46px 'Kalam',cursive";
+    y += 105;
+  });
+  ctx.fillStyle = "#2E241C"; ctx.font = "600 46px 'Caveat',cursive"; ctx.textAlign = "center";
+  ctx.fillText("Coding personality: " + m.personality.name, 540, 1720);
+  ctx.font = "600 40px 'Caveat',cursive"; ctx.fillStyle = "#1E5F91";
+  ctx.fillText("vidipidi.github.io/devwrapped2026 · #DeveloperWrapped", 540, 1810); ctx.textAlign = "left";
+  return Promise.resolve(cv);
+}
+function drawIdCard(){
+  var m = state.model, cv = $("exportCanvas"); cv.width = 1080; cv.height = 680;
+  var ctx = cv.getContext("2d");
+  var grad = ctx.createLinearGradient(0, 0, 1080, 680); grad.addColorStop(0, "#FFF6DE"); grad.addColorStop(1, "#F6C390");
+  rr(ctx, 6, 6, 1068, 668, 30); ctx.fillStyle = grad; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.stroke();
+  var holo = ctx.createLinearGradient(0, 0, 1080, 0);
+  ["#E8836B","#F0B429","#8FB996","#4AA8D8","#9B7ED9"].forEach(function(c, i, a){ holo.addColorStop(i / (a.length - 1), c); });
+  rr(ctx, 40, 36, 1000, 14, 7); ctx.fillStyle = holo; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#2E241C"; ctx.stroke();
+  ctx.fillStyle = "#2E241C"; ctx.font = "700 26px 'Kalam',cursive";
+  ctx.fillText("DEVELOPER ID · CLASS OF 2026 · " + PLATFORMS[m.platform].label.toUpperCase(), 40, 104);
+  return loadAvatar(safeAvatarUrl(m.avatarUrl)).then(function(av){
+    if(av){ ctx.save(); ctx.beginPath(); ctx.arc(130, 230, 88, 0, 7); ctx.clip(); ctx.drawImage(av, 42, 142, 176, 176); ctx.restore();
+      ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.beginPath(); ctx.arc(130, 230, 88, 0, 7); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(130, 230, 88, 0, 7); ctx.fillStyle = "#4AA8D8"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#2E241C"; ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "700 88px 'Caveat',cursive"; ctx.textAlign = "center"; ctx.fillText((m.displayName || "?").charAt(0).toUpperCase(), 130, 262); ctx.textAlign = "left"; }
+    ctx.fillStyle = "#2E241C"; ctx.font = "700 84px 'Caveat',cursive";
+    wrapText(ctx, m.displayName, 250, 215, 560, 84, 1);
+    ctx.font = "600 40px 'Caveat',cursive"; ctx.fillStyle = "#5C4A38";
+    ctx.fillText("@" + m.username + " · DEVELOPER", 250, 272);
+    ctx.fillText(m.personality.name + (m.memberSince ? " · since " + m.memberSince : ""), 250, 322);
+    rr(ctx, 830, 150, 210, 130, 16); ctx.fillStyle = "#2E241C"; ctx.fill();
+    ctx.fillStyle = "#FFF6DE"; ctx.font = "700 24px 'Kalam',cursive"; ctx.textAlign = "center";
+    ctx.fillText("TOP STAT", 935, 192);
+    ctx.font = "700 56px 'Caveat',cursive"; ctx.fillText(fmt(m.heroStat.value), 935, 252); ctx.textAlign = "left";
+    var y = 420; ctx.font = "500 34px 'Kalam',cursive";
+    m.summary.slice(0, 4).forEach(function(s, i){
+      var x = 40 + (i % 2) * 520;
+      if(i === 2) y += 78;
+      ctx.fillStyle = "#5C4A38"; ctx.fillText(s.label.toUpperCase(), x, y);
+      ctx.fillStyle = "#2E241C"; ctx.font = "700 44px 'Caveat',cursive"; ctx.fillText(s.value, x, y + 50); ctx.font = "500 34px 'Kalam',cursive";
+    });
+    ctx.fillStyle = "#2E241C";
+    for(var bx = 40, i2 = 0; i2 < 46; i2++){ var wdt = (i2 * 37) % 13 + 2; ctx.fillRect(bx, 606, wdt, 44); bx += wdt + 6; if(bx > 640) break; }
+    ctx.font = "600 30px 'Caveat',cursive"; ctx.fillStyle = "#5C4A38";
+    ctx.fillText("DEV-2026-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14) + " · #DeveloperWrapped", 700, 640);
+    return cv;
+  });
+}
+function downloadCanvas(promise, filename){
+  promise.then(function(cv){
+    if(cv.toBlob){
+      cv.toBlob(function(blob){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        showToast("Downloading " + filename);
+      }, "image/png");
+    } else {
+      var a2 = document.createElement("a"); a2.href = cv.toDataURL("image/png"); a2.download = filename;
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      showToast("Downloading " + filename);
+    }
+  }).catch(function(){ showToast("Sorry — the image could not be rendered in this browser."); });
+}
+function fileBase(){ return "developer-wrapped-" + state.model.username.toLowerCase().replace(/[^a-z0-9-]/g, ""); }
+
+/* ---------------- 7 · Sharing ---------------- */
+function deepLink(){
+  return SITE_URL + "?platform=" + encodeURIComponent(state.platform) + "&user=" + encodeURIComponent(state.model.username);
+}
+function shareText(){
+  var m = state.model, top = m.summary.slice(0, 3).map(function(s){ return s.label + ": " + s.value; }).join(" · ");
+  return "My 2026 Developer Wrapped is here! " + top + ". Coding personality: " + m.personality.name + ". " +
+    "Get your free GitHub / GitLab / LeetCode Wrapped from " + brandCredit() + " — no login, just your username. " + HASHTAGS;
+}
+function copyText(text, okMsg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, function(){ showToast("Copy failed — your browser blocked it."); });
+  } else {
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(okMsg); } catch(e){ showToast("Copy failed — your browser blocked it."); }
+    ta.remove();
+  }
+}
+
+/* ---------------- 8 · UI wiring ---------------- */
+function setPlatform(p, silent){
+  state.platform = p;
+  document.querySelectorAll(".platform-tabs [role=tab]").forEach(function(t){
+    t.setAttribute("aria-selected", t.getAttribute("data-platform") === p ? "true" : "false");
+  });
+  $("platformNote").textContent = PLATFORMS[p].note;
+  $("username").placeholder = PLATFORMS[p].placeholder;
+  if(!silent) $("username").focus();
+}
+document.querySelectorAll(".platform-tabs [role=tab]").forEach(function(t){
+  t.addEventListener("click", function(){ setPlatform(t.getAttribute("data-platform")); });
+});
+function renderResults(m){
+  state.model = m; state.slides = buildSlides(m);
+  var head = $("resultsHead");
+  var avatarUrl = safeAvatarUrl(m.avatarUrl);
+  var avatar = avatarUrl
+    ? '<img class="avatar" id="resultsAvatar" src="' + esc(avatarUrl) + '" alt="Profile picture of ' + esc(m.displayName) + '" width="64" height="64" loading="lazy"/>'
+    : '<span class="avatar-fallback" aria-hidden="true">' + esc((m.displayName || "?").charAt(0).toUpperCase()) + "</span>";
+  head.innerHTML = avatar + "<div><h2 id=\"resultsTitle\">" + esc(m.displayName) + "'s Wrapped" + (m.isDemo ? " (demo)" : "") + "</h2><p>@" + esc(m.username) + " · " + PLATFORMS[m.platform].label + (m.memberSince ? " · member since " + m.memberSince : "") + " · Personality: <strong>" + esc(m.personality.name) + "</strong></p></div>";
+  var avImg = $("resultsAvatar");
+  if(avImg) avImg.addEventListener("error", function(){
+    var fb = document.createElement("span"); fb.className = "avatar-fallback"; fb.setAttribute("aria-hidden", "true");
+    fb.textContent = (m.displayName || "?").charAt(0).toUpperCase(); avImg.replaceWith(fb);
+  });
+  $("summaryList").innerHTML = m.summary.map(function(s){ return "<li><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b></li>"; }).join("");
+  $("dataNote").textContent = m.dataNote;
+  $("idPreview").style.display = "none"; $("idPreview").innerHTML = "";
+  $("results").classList.add("show");
+  if(navigator.share) $("webShare").hidden = false;
+  renderStory();
+  $("results").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+}
+function generate(username, platform, isDemoClick){
+  username = (username || "").trim().replace(/^@/, "");
+  if(!username){ showStatus("<strong>Type a username first.</strong> Any public " + PLATFORMS[platform].label + " username works — yours or someone else's.", "error"); $("username").focus(); return; }
+  if(!/^[A-Za-z0-9_.-]+$/.test(username)){ showStatus("<strong>That does not look like a valid username.</strong> Letters, numbers, hyphens and underscores only.", "error"); return; }
+  var btn = $("generateBtn"); btn.disabled = true; btn.textContent = "Wrapping…";
+  showStatus("Fetching @" + esc(username) + " live from " + PLATFORMS[platform].label + " — crunching the year…", "loading");
+  FETCHERS[platform](username).then(function(model){
+    showStatus("", null); renderResults(model);
+    try { history.replaceState(null, "", "?platform=" + platform + "&user=" + encodeURIComponent(model.username)); } catch(e){}
+    showToast("Wrapped ready — your real " + PLATFORMS[platform].label + " numbers!");
+  }).catch(function(err){
+    if(isDemoClick){
+      var demo = JSON.parse(JSON.stringify(DEMO)); demo.platform = platform;
+      showStatus("<strong>Live demo fetch failed, so here is clearly-labelled demo data instead.</strong> Nothing below was fetched.", "info");
+      renderResults(demo);
+    } else {
+      showStatus(apiError(err.kind || "network", PLATFORMS[platform].label), "error");
+    }
+  }).finally(function(){ btn.disabled = false; btn.textContent = "Generate my Wrapped →"; });
+}
+$("generator").addEventListener("submit", function(e){ e.preventDefault(); generate($("username").value, state.platform, false); });
+$("demoBtn").addEventListener("click", function(){ setPlatform("github", true); $("username").value = "torvalds"; generate("torvalds", "github", true); });
+/* story controls */
+$("tapNext").addEventListener("click", function(){ goToSlide(state.current + 1); });
+$("tapPrev").addEventListener("click", function(){ goToSlide(state.current - 1); });
+$("nextBtn").addEventListener("click", function(){ goToSlide(state.current + 1); });
+$("prevBtn").addEventListener("click", function(){ goToSlide(state.current - 1); });
+$("story").addEventListener("keydown", function(e){
+  if(e.key === "ArrowRight" || e.key === " "){ e.preventDefault(); goToSlide(state.current + 1); }
+  if(e.key === "ArrowLeft"){ e.preventDefault(); goToSlide(state.current - 1); }
+});
+document.addEventListener("visibilitychange", function(){ if(document.hidden) clearTimeout(state.timer); else restartAutoplay(); });
+/* poster styles + downloads */
+document.querySelectorAll(".style-picker button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".style-picker button").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", "true"); state.posterStyle = b.getAttribute("data-style");
+    showToast("Poster style: " + b.textContent + " — hit Download Poster.");
+  });
+});
+$("dlPoster").addEventListener("click", function(){ if(state.model) downloadCanvas(drawPoster(state.posterStyle), fileBase() + "-poster.png"); });
+$("dlStory").addEventListener("click", function(){ if(state.model) downloadCanvas(drawStoryImage(), fileBase() + "-story.png"); });
+$("dlId").addEventListener("click", function(){ if(state.model) downloadCanvas(drawIdCard(), fileBase() + "-id-card.png"); });
+$("flipId").addEventListener("click", function(){
+  if(!state.model) return;
+  var host = $("idPreview");
+  if(host.style.display !== "none"){ host.style.display = "none"; return; }
+  drawIdCard().then(function(){
+    var cv = $("exportCanvas"), img = new Image();
+    img.src = cv.toDataURL("image/png"); img.alt = "Preview of your Developer ID card for @" + state.model.username;
+    img.style.width = "100%"; img.style.borderRadius = "14px"; img.style.border = "2.5px solid var(--line)";
+    host.innerHTML = ""; host.appendChild(img); host.style.display = "block";
+    showToast("That is your ID card — download the PNG for the full-resolution file.");
+  });
+});
+/* sharing */
+$("shareLinkedIn").addEventListener("click", function(){
+  if(!state.model) return;
+  copyText(shareText(), "Post text copied — paste it into LinkedIn, attach your poster PNG, and post.");
+  window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(deepLink()), "_blank", "noopener,width=640,height=640");
+});
+$("shareX").addEventListener("click", function(){
+  if(!state.model) return;
+  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()) + "&url=" + encodeURIComponent(deepLink()), "_blank", "noopener,width=640,height=560");
+});
+$("shareWhatsApp").addEventListener("click", function(){
+  if(!state.model) return;
+  window.open("https://wa.me/?text=" + encodeURIComponent(shareText() + " " + deepLink()), "_blank", "noopener");
+});
+$("copyPost").addEventListener("click", function(){ if(state.model) copyText(shareText(), "Post text copied — ready to paste anywhere."); });
+$("webShare").addEventListener("click", function(){
+  if(state.model && navigator.share) navigator.share({ title: "My Developer Wrapped", text: shareText(), url: deepLink() }).catch(function(){});
+});
+/* deep link: ?platform=github&user=NAME auto-loads */
+(function initFromURL(){
+  var params;
+  try { params = new URLSearchParams(window.location.search); } catch(e){ return; }
+  var p = params.get("platform"), u = params.get("user");
+  if(u){
+    if(p && PLATFORMS[p]) setPlatform(p, true);
+    $("username").value = u;
+    generate(u, state.platform, false);
+  }
+})();
+</script>
+</body>
+</html>

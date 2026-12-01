@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vidipidi.github.io/devwrapped2026/sitemap.xml
