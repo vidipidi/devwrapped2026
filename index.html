@@ -59,7 +59,9 @@
 {"@type":"Question","name":"Is my data stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"Stats are computed in your browser and images are built locally on a canvas — no account, no tracking. The only thing stored is your public leaderboard entry (the username wrapped, its headline stat and level) in the global board database, so every visitor sees the same ranking."}},
 {"@type":"Question","name":"Is there a GitHub Wrapped?","acceptedAnswer":{"@type":"Answer","text":"GitHub does not publish an official Wrapped. Developer Wrapped builds your GitHub Wrapped for you from your public GitHub data — repositories, stars received, top languages, followers and recent activity — as a story, poster and ID card, free with no login."}},
 {"@type":"Question","name":"Is there a LeetCode Wrapped or Codeforces Wrapped?","acceptedAnswer":{"@type":"Answer","text":"Yes — the same generator wraps LeetCode (problems solved, Easy/Medium/Hard split, ranking and streaks) and Codeforces (rating, rank and problems solved), plus GitLab, Stack Overflow and Dev.to. Each platform has its own leaderboard, ranked by that platform's headline stat."}},
-{"@type":"Question","name":"What is the 2027 Wish Board?","acceptedAnswer":{"@type":"Answer","text":"The Wish Board is a wall where you drop a short message for your future self in 2027 — a goal, a promise or a note to next year's you. Open the wish popup, write your message with an optional name, and it appears on the board, newest first. Wishes are currently saved in your browser on this device, and the note under the board always states exactly how they are stored."}}
+{"@type":"Question","name":"What is the 2027 Wish Board?","acceptedAnswer":{"@type":"Answer","text":"The Wish Board is a wall where you drop a short message for your future self in 2027 — a goal, a promise or a note to next year's you. Open the wish popup, write your message with an optional name, and it appears on the board, newest first. Wishes are stored on the public board for everyone to read; only if the board cannot be reached are they kept in your browser on this device instead, and the note under the board always states exactly which."}},
+{"@type":"Question","name":"Can I see my Wrapped for previous years?","acceptedAnswer":{"@type":"Answer","text":"Yes — after generating a Wrapped, the year switcher above your results rebuilds any earlier year back to account creation from date-stamped public data only: repositories and projects created that year on GitHub and GitLab, Codeforces submissions and rating changes with your year-end rating, LeetCode per-day submission counts (active days and submissions, not unique solved), Dev.to articles published that year, and Stack Overflow questions and answers posted that year. Stats a platform cannot prove for a past year are marked not available, never estimated."}},
+{"@type":"Question","name":"Does Developer Wrapped update for the new year automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. The wrap year is read from your device's date at load, so every January the site rolls to the new year by itself — hero, story, posters, ID card, share text and page title — while previous years stay available in the year switcher and the leaderboard and wish board keep their history."}}
 ]}
 ]}
 </script>
@@ -160,6 +162,32 @@ button{touch-action:manipulation}
 .recent-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .recent-row .rlabel{font-size:13.5px;color:var(--ink-faint);font-weight:600}
 .recent-chip{border:2px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px}
+.year-switch{margin:0 0 18px;padding:14px 16px;border:2px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
+.ys-label{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:9px}
+.ys-years{display:flex;gap:8px;flex-wrap:wrap}
+.year-chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 15px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;font-family:var(--font-mono)}
+.year-chip[aria-pressed="true"]{background:var(--mustard);box-shadow:var(--shadow-pop)}
+.year-chip:disabled{opacity:.55;cursor:wait}
+.ys-note{margin:10px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.55}
+.sign-block{display:flex;gap:14px;align-items:center;margin-top:14px;border:2.5px solid var(--line);border-radius:18px;padding:14px;background:var(--surface-2)}
+.sign-medal{width:78px;height:78px;flex:0 0 auto;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center}
+.sign-k{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.sign-name{font-family:var(--font-display);font-size:22px;line-height:1.1}
+.sign-traits{margin:2px 0 6px;font-size:14px;color:var(--ink-soft)}
+.sign-meta{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft)}
+.sign-meta b{color:var(--ink)}
+.sign-medal-lg{width:112px;height:112px;flex:0 0 auto;border-radius:50%;border:3px solid #101014;display:grid;place-items:center;margin:0 auto}
+.idp-sign-badge{position:absolute;left:-3cqw;bottom:2cqw;width:9.5cqw;height:9.5cqw;border-radius:50%;border:2.5px solid #101014;display:grid;place-items:center;z-index:2}
+.idp-sign-line{display:block;font-family:var(--font-mono);font-weight:700;font-size:3.3cqw;letter-spacing:.05em;margin-top:1.4cqw}
+.cmp-side{display:flex;flex-direction:column;gap:6px;flex:1;min-width:min(230px,100%)}
+.cmp-side-label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.cmp-select{border:3px solid var(--line);border-radius:999px;padding:12px 16px;font-size:16px;font-weight:600;font-family:var(--font-body);background:var(--surface);color:var(--ink);min-height:52px;width:100%}
+.cmp-cats{margin-top:14px}
+.cmp-cat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cmp-chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+.cmp-chip[aria-pressed="true"]{background:var(--lime);box-shadow:var(--shadow-pop)}
+.cmp-verdict{padding:14px 16px;font-family:var(--font-display);font-size:18px;text-align:center;background:var(--surface-2);border-top:2px dashed rgba(110,110,120,.35);line-height:1.35}
+.cmp-plat{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;background:var(--mustard-soft);border:2px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink);flex:0 0 auto}
 .field-error{margin:8px 0 0;font-size:14.5px;color:var(--rose);display:none}
 .field-error.show{display:block}
 .input-row input::placeholder{color:#A08B6F}
@@ -306,7 +334,7 @@ button{touch-action:manipulation}
 .head-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-grid;place-items:center;font-size:19px;flex:0 0 auto}
 .head-cta{display:inline-flex}
-.skip-link{position:fixed;top:8px;left:8px;z-index:500;display:block;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-100px;left:8px;z-index:500;display:block;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .skip-link:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;padding:12px 18px;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--mustard);color:#2E241C;font-weight:700;border-radius:12px;z-index:300;text-decoration:none}
 .main-nav a[aria-current="true"]{background:var(--mustard-soft)}
 #offlineBanner{display:none;background:var(--rose);color:#fff;text-align:center;font-weight:600;font-size:15px;padding:10px 16px}
@@ -958,7 +986,10 @@ body{overflow-x:hidden;overflow-x:clip}
 
 <!--
   ================================================================
-  DEVWRAPPED 2026 — DATA & STORAGE DOCS (mirror into README.md)
+  DEVWRAPPED — DATA & STORAGE DOCS (mirror into README.md)
+  The displayed wrap year is NOT stored anywhere: it is computed at
+  load from the visitor's clock (CUR_YEAR / NEXT_YEAR in the script),
+  so the site rolls to the new year every 1 January on its own.
   ================================================================
   SINGLE SOURCE OF TRUTH: the DEVWRAPPED_DATA object at the top of
   the script holds ALL editable data: brand, hashtags, platform
@@ -1007,7 +1038,7 @@ body{overflow-x:hidden;overflow-x:clip}
          for select using (true);
        create policy "anon insert"  on public.wraps
          for insert with check (true);
-  WISH BOARD (2027) — same pattern, table public.wishes. The frontend
+  WISH BOARD (next year) — same pattern, table public.wishes. The frontend
   POSTs { username, message } and GETs ?select=id,username,message,
   created_at&order=created_at.desc&limit=30. Until this table exists
   the board honestly falls back to this-device-only storage:
@@ -1042,7 +1073,7 @@ body{overflow-x:hidden;overflow-x:clip}
     <a class="brand" href="#top" aria-label="Developer Wrapped — home">
       <img src="data:image/png;base64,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" alt="Developer Wrapped logo" width="42" height="42"/>
       <span class="brand-name">DevWrapped</span>
-      <span class="brand-year" aria-hidden="true">2026</span>
+      <span class="brand-year" data-cur-year aria-hidden="true">2026</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#generator" data-nav>Create</a>
@@ -1063,9 +1094,9 @@ body{overflow-x:hidden;overflow-x:clip}
   <section class="hero wrap" aria-labelledby="page-title">
    <div class="hero-grid">
     <div class="hero-main">
-    <span class="edition-badge">★ 2026 Edition</span>
+    <span class="edition-badge">★ <span data-cur-year>2026</span> Edition</span>
     <h1 id="page-title">Your year<br/>in <span class="accent">code.</span></h1>
-    <p class="lede">Type a public username. Get your 2026 as a story, a poster and an ID card. <strong>Free · No login · Public data only.</strong></p>
+    <p class="lede">Type a public username. Get your <span data-cur-year>2026</span> as a story, a poster and an ID card. <strong>Free · No login · Public data only.</strong></p>
 
     <form class="generator" id="generator" novalidate>
       <div class="platform-tabs" role="tablist" aria-label="Choose a platform">
@@ -1111,7 +1142,7 @@ body{overflow-x:hidden;overflow-x:clip}
       <div class="hero-visual" id="heroVisual">
         <div class="contrib-card" id="contribCard">
           <div class="contrib-grid" id="contribGrid" aria-hidden="true"></div>
-          <span class="float-sticker fs-1" aria-hidden="true">2026</span>
+          <span class="float-sticker fs-1" data-cur-year aria-hidden="true">2026</span>
           <span class="float-sticker fs-2" aria-hidden="true">SHIP IT ★</span>
         </div>
         <p class="hero-visual-cap">Your story plays here once you unwrap.</p>
@@ -1136,6 +1167,11 @@ body{overflow-x:hidden;overflow-x:clip}
     <!-- ======================= Results ======================= -->
     <section class="results" id="results" aria-labelledby="resultsTitle">
       <div class="results-head" id="resultsHead"></div>
+      <div class="year-switch" id="yearSwitch" hidden>
+        <span class="ys-label" id="yearSwitchLabel">Wrapped year — switch to a previous year</span>
+        <div class="ys-years" id="yearList" role="group" aria-labelledby="yearSwitchLabel"></div>
+        <p class="ys-note" id="yearNote"></p>
+      </div>
             <div class="panel-grid">
         <div class="panel">
           <h3>Your ID card</h3>
@@ -1161,6 +1197,7 @@ body{overflow-x:hidden;overflow-x:clip}
           <div class="bento" id="summaryList"></div>
           <div class="milestone-strip" id="milestoneStrip" hidden></div>
           <div class="level-block" id="levelBlock"></div>
+          <div class="sign-block" id="signBlock"></div>
           <div class="lang-bar-wrap" id="langBarWrap" hidden>
             <div class="lang-bar" id="langBar" role="img" aria-label="Top languages by share"></div>
             <div class="lang-legend" id="langLegend"></div>
@@ -1198,25 +1235,25 @@ body{overflow-x:hidden;overflow-x:clip}
     <div class="avatar-marquee" aria-hidden="true"><div class="am-track" id="amTrack"></div></div>
     <div class="examples-grid" id="examplesGrid">
       <button type="button" class="ex-card ex-0" data-user="torvalds">
-        <span class="ex-top"><span class="ex-ava" data-ava>T<img src="https://github.com/torvalds.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@torvalds</span><span class="ex-badge">2026</span></span>
+        <span class="ex-top"><span class="ex-ava" data-ava>T<img src="https://github.com/torvalds.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@torvalds</span><span class="ex-badge" data-cur-year>2026</span></span>
         <span class="ex-desc">Creator of Linux &amp; Git</span>
         <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
         <span class="ex-foot"><span class="ex-style">Bento style</span><span class="ex-go">Watch story →</span></span>
       </button>
       <button type="button" class="ex-card ex-1" data-user="sindresorhus">
-        <span class="ex-top"><span class="ex-ava" data-ava>S<img src="https://github.com/sindresorhus.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@sindresorhus</span><span class="ex-badge">2026</span></span>
+        <span class="ex-top"><span class="ex-ava" data-ava>S<img src="https://github.com/sindresorhus.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@sindresorhus</span><span class="ex-badge" data-cur-year>2026</span></span>
         <span class="ex-desc">Maintainer of a thousand packages</span>
         <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
         <span class="ex-foot"><span class="ex-style">Poster style</span><span class="ex-go">Watch story →</span></span>
       </button>
       <button type="button" class="ex-card ex-2" data-user="gaearon">
-        <span class="ex-top"><span class="ex-ava" data-ava>G<img src="https://github.com/gaearon.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@gaearon</span><span class="ex-badge">2026</span></span>
+        <span class="ex-top"><span class="ex-ava" data-ava>G<img src="https://github.com/gaearon.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@gaearon</span><span class="ex-badge" data-cur-year>2026</span></span>
         <span class="ex-desc">Co-author of Redux · React core</span>
         <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
         <span class="ex-foot"><span class="ex-style">Headline style</span><span class="ex-go">Watch story →</span></span>
       </button>
       <button type="button" class="ex-card ex-3" data-user="yyx990803">
-        <span class="ex-top"><span class="ex-ava" data-ava>Y<img src="https://github.com/yyx990803.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@yyx990803</span><span class="ex-badge">2026</span></span>
+        <span class="ex-top"><span class="ex-ava" data-ava>Y<img src="https://github.com/yyx990803.png?size=96" alt="" loading="lazy" onerror="this.remove()"/></span><span class="ex-user">@yyx990803</span><span class="ex-badge" data-cur-year>2026</span></span>
         <span class="ex-desc">Creator of Vue.js</span>
         <span class="ex-stats"><span><b data-stat="repos">…</b><small>repos</small></span><span><b data-stat="followers">…</b><small>followers</small></span></span>
         <span class="ex-foot"><span class="ex-style">Terminal style</span><span class="ex-go">Watch story →</span></span>
@@ -1230,22 +1267,50 @@ body{overflow-x:hidden;overflow-x:clip}
     <span class="sec-label" aria-hidden="true">Head to head</span>
     <h2 id="compare-title">You vs a friend</h2>
     <form class="compare-form" id="compareForm" novalidate>
-      <input id="cmpA" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="@ you" aria-label="First GitHub username"/>
+      <div class="cmp-side">
+        <label class="cmp-side-label" for="cmpPlatA">Side A · platform</label>
+        <select id="cmpPlatA" class="cmp-select">
+          <option value="github" selected>GitHub</option>
+          <option value="gitlab">GitLab</option>
+          <option value="leetcode">LeetCode</option>
+          <option value="codeforces">Codeforces</option>
+          <option value="stackoverflow">Stack Overflow</option>
+          <option value="devto">Dev.to</option>
+        </select>
+        <label class="cmp-side-label" for="cmpA">Side A · username on that platform</label>
+        <input id="cmpA" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="@ you"/>
+      </div>
       <span class="vs" aria-hidden="true">VS</span>
-      <input id="cmpB" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="@ a-friend" aria-label="Second GitHub username"/>
+      <div class="cmp-side">
+        <label class="cmp-side-label" for="cmpPlatB">Side B · platform</label>
+        <select id="cmpPlatB" class="cmp-select">
+          <option value="github" selected>GitHub</option>
+          <option value="gitlab">GitLab</option>
+          <option value="leetcode">LeetCode</option>
+          <option value="codeforces">Codeforces</option>
+          <option value="stackoverflow">Stack Overflow</option>
+          <option value="devto">Dev.to</option>
+        </select>
+        <label class="cmp-side-label" for="cmpB">Side B · username on that platform</label>
+        <input id="cmpB" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="@ a-friend"/>
+      </div>
       <button class="btn primary" type="submit">Compare →</button>
     </form>
-    <p class="compare-note">GitHub public profiles, fetched live — repos, stars, followers, top language.</p>
+    <p class="compare-note">Each side picks its own platform <em>and</em> its own username — the labels on every result row say exactly which platform and handle each number belongs to, so a GitHub name never gets read as a LeetCode one. Fetched live from public data only. LinkedIn sits this one out: its numbers are self-reported, so they can't be compared fairly.</p>
     <div class="compare-status" id="compareStatus" role="status" aria-live="polite"></div>
+    <div class="cmp-cats" id="cmpCats" hidden>
+      <span class="ys-label">Categories to compare — tap to toggle</span>
+      <div class="cmp-cat-row" id="cmpCatRow"></div>
+    </div>
     <div class="compare-grid" id="compareGrid" hidden></div>
   </section>
 
-  <!-- ======================= Wish board 2027 ======================= -->
+  <!-- ======================= Wish board (next year) ======================= -->
   <section class="section wrap" id="wishboard" aria-labelledby="wish-title">
-    <span class="sec-label" aria-hidden="true">Wish board · 2027</span>
-    <h2 id="wish-title">Drop a message for your new you in 2027</h2>
+    <span class="sec-label" aria-hidden="true">Wish board · <span data-next-year>2027</span></span>
+    <h2 id="wish-title">Drop a message for your new you in <span data-next-year>2027</span></h2>
     <p class="intro">A goal, a promise, a warning, a thank-you — write a short note to the developer you will be next year, and pin it on the board below. Future you says thanks.</p>
-    <button class="btn primary wish-open-btn" id="wishOpenBtn" type="button">Drop your 2027 wish ★</button>
+    <button class="btn primary wish-open-btn" id="wishOpenBtn" type="button">Drop your <span data-next-year>2027</span> wish ★</button>
     <div class="wish-grid" id="wishGrid" aria-live="polite"></div>
     <p class="board-note" id="wishNote"></p>
   </section>
@@ -1279,16 +1344,24 @@ body{overflow-x:hidden;overflow-x:clip}
       <p>Yes — the same generator wraps LeetCode (problems solved, Easy/Medium/Hard split, ranking and streaks) and Codeforces (rating, rank and problems solved), plus GitLab, Stack Overflow and Dev.to. Each platform has its own leaderboard, ranked by that platform's headline stat.</p>
     </details>
     <details>
-      <summary>What is the 2027 Wish Board?</summary>
-      <p>The Wish Board is a wall where you drop a short message for your future self in 2027 — a goal, a promise or a note to next year's you. Open the wish popup, write your message with an optional name, and it appears on the board, newest first. Wishes are currently saved in your browser on this device, and the note under the board always states exactly how they are stored.</p>
+      <summary>What is the <span data-next-year>2027</span> Wish Board?</summary>
+      <p>The Wish Board is a wall where you drop a short message for your future self in <span data-next-year>2027</span> — a goal, a promise or a note to next year's you. Open the wish popup, write your message with an optional name, and it appears on the board, newest first. Wishes are stored on the public board for everyone to read; only if the board cannot be reached are they kept in your browser on this device instead, and the note under the board always states exactly which.</p>
     </details>
     <details>
       <summary>How accurate are the stats?</summary>
       <p>Repository counts, stars, languages, followers and LeetCode solve counts come straight from the platforms' public APIs and are exact for public data. Activity-based numbers — commits, active days and streaks — are computed from your <em>recent public activity feed</em>, which the APIs limit to the most recent events, so treat those as “recent activity” rather than a lifetime audit. Private repositories are never visible and never counted. The data note under your results always says exactly what was used.</p>
     </details>
     <details>
+      <summary>Can I see my Wrapped for previous years?</summary>
+      <p>Yes — after generating a Wrapped, use the year switcher above your results to jump to any year back to when the account was created. Each past year is rebuilt live from date-stamped public data only: GitHub and GitLab repositories/projects created that year and their languages; Codeforces submissions and rating changes (including your rating at that year's end); LeetCode per-day submission counts — active days and submissions, since LeetCode does not publish unique solved counts per year; Dev.to articles published that year; Stack Overflow questions and answers posted that year. What a platform cannot prove for a past year — GitHub commits, for example, whose public events feed only covers about 90 days — is marked not available, never estimated. Wraps generated on this site are also stored on the global leaderboard, so from next year onward real stored year-over-year comparisons will exist.</p>
+    </details>
+    <details>
+      <summary>Does the site roll over to the new year by itself?</summary>
+      <p>Yes — the site is time-proof. The wrap year is read from your device's date when the page loads, so on 1 January the hero, story slides, posters, ID card, share text and even the page title switch to the new year automatically, with no update needed. The Wish Board always points at next year, previous years stay available in the year switcher, and the leaderboard and wish wall keep their full history across years. Every lookup still fetches live platform data at view time, so numbers are never baked in.</p>
+    </details>
+    <details>
       <summary>How do I share my Wrapped on LinkedIn?</summary>
-      <p>Generate your Wrapped, download the poster or ID card PNG, then press “Share on LinkedIn”. The button copies a ready-made post — written from your real headline stats, with the DevWrapped 2026 brand credit and hashtags — and opens LinkedIn's share dialog. Paste the text, attach the downloaded image, and post. The same flow works for X and WhatsApp from the share row.</p>
+      <p>Generate your Wrapped, download the poster or ID card PNG, then press “Share on LinkedIn”. The button copies a ready-made post — written from your real headline stats, with the DevWrapped <span data-cur-year>2026</span> brand credit and hashtags — and opens LinkedIn's share dialog. Paste the text, attach the downloaded image, and post. The same flow works for X and WhatsApp from the share row.</p>
     </details>
     <details>
       <summary>Why does LeetCode sometimes fail?</summary>
@@ -1306,7 +1379,7 @@ body{overflow-x:hidden;overflow-x:clip}
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-min">
-      <span class="foot-brand">DevWrapped <span class="foot-badge">2026</span></span>
+      <span class="foot-brand">DevWrapped <span class="foot-badge" data-cur-year>2026</span></span>
       <nav class="foot-nav" aria-label="Footer">
         <a href="#leaderboard">Leaderboard</a><a href="#examples">Examples</a><a href="#compare">Compare</a><a href="#wishboard">Wish board</a><a href="#faq">FAQ</a>
       </nav>
@@ -1318,7 +1391,7 @@ body{overflow-x:hidden;overflow-x:clip}
       <span><a href="https://github.com/vidipidi/devwrapped2026" target="_blank" rel="noopener">Star us on GitHub</a></span>
     </div>
     <div class="foot-base">
-      <span>© 2026 DevWrapped · Stats computed in your browser · Leaderboard entries stored globally · Not affiliated with GitHub, GitLab or LeetCode</span>
+      <span>© <span data-cur-year>2026</span> DevWrapped · Stats computed in your browser · Leaderboard entries stored globally · Not affiliated with GitHub, GitLab or LeetCode</span>
       <span>Made for developers • Share your #DeveloperWrapped</span>
     </div>
   </div>
@@ -1326,9 +1399,9 @@ body{overflow-x:hidden;overflow-x:clip}
 
 <div class="wish-backdrop" id="wishBackdrop" hidden></div>
 <section class="wish-modal" id="wishModal" hidden role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
-  <span class="wish-sticker" aria-hidden="true">FOR 2027 ★</span>
+  <span class="wish-sticker" aria-hidden="true">FOR <span data-next-year>2027</span> ★</span>
   <div class="wish-modal-head">
-    <h3 id="wishModalTitle">A message for your<br/>2027 self</h3>
+    <h3 id="wishModalTitle">A message for your<br/><span data-next-year>2027</span> self</h3>
     <button class="icon-btn" id="wishClose" type="button" aria-label="Close wish popup">×</button>
   </div>
   <p class="wish-modal-sub">Write it like you mean it — next December, this board is the first thing future you reads.</p>
@@ -1336,12 +1409,12 @@ body{overflow-x:hidden;overflow-x:clip}
     <label class="wish-field">Your name or @username <span class="wish-opt">(optional)</span>
       <input id="wishName" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. @torvalds"/>
     </label>
-    <label class="wish-field">Your wish for 2027
+    <label class="wish-field">Your wish for <span data-next-year>2027</span>
       <textarea id="wishText" rows="4" maxlength="240" placeholder="Dear 2027 me — ship the thing. You know the one."></textarea>
     </label>
     <div class="wish-meta"><span class="wish-count" id="wishCount">0 / 240</span><span class="wish-hint">Public — keep it kind, keep it yours.</span></div>
     <p class="field-error" id="wishError" role="alert"></p>
-    <button class="btn primary wish-submit" id="wishSubmit" type="submit">Pin it to the 2027 board ★</button>
+    <button class="btn primary wish-submit" id="wishSubmit" type="submit">Pin it to the <span data-next-year>2027</span> board ★</button>
   </form>
 </section>
 
@@ -1401,7 +1474,14 @@ body{overflow-x:hidden;overflow-x:clip}
      only), Hindi UI, premium poster packs, org Wrapped, Codeforces/HackerRank/
      Stack Overflow support. */
 var SITE_URL = "https://vidipidi.github.io/devwrapped2026/";
-var BRAND_NAME = "DevWrapped 2026"; /* Brand config (one place): name used in share text + mentions.
+/* TIME-PROOF YEARS: the wrap year is read from the visitor's clock at
+   load — never hardcoded — so the whole site (hero, story, posters,
+   ID card, share text, title/meta, wish-board target) rolls to the
+   new year every 1 January with zero code changes. The repo/URL name
+   (devwrapped2026) stays as-is: URLs can't change. */
+var CUR_YEAR = new Date().getFullYear();
+var NEXT_YEAR = CUR_YEAR + 1;
+var BRAND_NAME = "DevWrapped " + CUR_YEAR; /* Brand config (one place): name used in share text + mentions.
    No social handle exists yet, so BRAND_MENTION stays empty — set it (e.g. "@DevWrapped2026")
    in this one spot once the official LinkedIn/X page is created and every mention updates. */
 var BRAND_MENTION = "";
@@ -1414,7 +1494,7 @@ function brandCredit(){ return BRAND_MENTION || BRAND_NAME; }
    ================================================================ */
 var DEVWRAPPED_DATA = {
   version: 2,
-  brand: { name: "DevWrapped 2026", mention: "" },
+  brand: { name: BRAND_NAME, mention: "" },
   hashtags: "#DeveloperWrapped #GitHubWrapped #100DaysOfCode",
   platforms: {
     github:        { label: "GitHub",         badge: "GH", note: "GitHub · public profile — fetched live from the GitHub API. No login needed.", placeholder: "your GitHub username" },
@@ -1473,6 +1553,44 @@ var DEVWRAPPED_DATA = {
 };
 var HASHTAGS = DEVWRAPPED_DATA.hashtags;
 var PLATFORMS = DEVWRAPPED_DATA.platforms;
+/* ---------------- Time-proofing pass ----------------
+   Rewrites every year-bearing surface to CUR_YEAR / NEXT_YEAR at load:
+   static copy hooks ([data-cur-year] / [data-next-year]), the edition
+   badge, the ID-card lanyard, the generate button, the wish placeholder,
+   document.title, the SEO/social meta tags and the JSON-LD year strings.
+   The \b word boundary keeps "devwrapped2026" (the repo/URL name, which
+   must not change) untouched. In the year the site was built every
+   replacement is a no-op; from the next 1 January on it does the roll-over. */
+function applyDynamicYears(){
+  document.querySelectorAll("[data-cur-year]").forEach(function(el){ el.textContent = CUR_YEAR; });
+  document.querySelectorAll("[data-next-year]").forEach(function(el){ el.textContent = NEXT_YEAR; });
+  var lan = document.querySelector(".lanyard span");
+  if(lan) lan.textContent = "DEVWRAPPED " + CUR_YEAR + " ★ DEVWRAPPED " + CUR_YEAR + " ★ DEVWRAPPED " + CUR_YEAR + " ★";
+  var gb = $("generateBtn");
+  if(gb && !gb.disabled) gb.textContent = "Unwrap " + CUR_YEAR + " →";
+  var wt = $("wishText");
+  if(wt) wt.setAttribute("placeholder", "Dear " + NEXT_YEAR + " me — ship the thing. You know the one.");
+  function roll(text){ return String(text == null ? "" : text).replace(/\b202[67]\b/g, function (y) { return y === "2026" ? CUR_YEAR : NEXT_YEAR; }); }
+  document.title = roll(document.title);
+  ["meta[name=\"description\"]", "meta[name=\"keywords\"]", "meta[property=\"og:title\"]", "meta[property=\"og:description\"]", "meta[name=\"twitter:title\"]", "meta[name=\"twitter:description\"]"].forEach(function(sel){
+    var el = document.querySelector(sel);
+    if(el && el.getAttribute("content")) el.setAttribute("content", roll(el.getAttribute("content")));
+  });
+  var ld = document.querySelector('script[type="application/ld+json"]');
+  if(ld){
+    try {
+      var data = JSON.parse(ld.textContent);
+      (function walk(node){
+        if(typeof node === "string") return node.indexOf("http") === 0 ? node : roll(node);
+        if(Array.isArray(node)) return node.map(walk);
+        if(node && typeof node === "object"){ Object.keys(node).forEach(function(k){ node[k] = walk(node[k]); }); }
+        return node;
+      })(data);
+      ld.textContent = JSON.stringify(data);
+    } catch(e){}
+  }
+}
+applyDynamicYears();
 /* Demo fallback: used ONLY if the live demo fetch fails (offline / rate-limited).
    Clearly labelled as demo data wherever it is shown. */
 var DEMO = {
@@ -1881,6 +1999,9 @@ function buildSlides(m){
     body: "<strong>" + esc(lvSlide.name) + " — " + esc(lvSlide.title) + ".</strong> " + (lvSlide.level < 10 ? fmt(lvSlide.toNext) + " XP stands between you and Level " + (lvSlide.level + 1) + "." : "Max level. Beyond metrics."),
     level: lvSlide });
   slides.push({ type: "personality", kicker: "Coding personality", theme: 6, big: esc(m.personality.name), unit: "", body: esc(m.personality.note), mix: mix });
+  var sgMain = devSignFor(m);
+  slides.push({ type: "sign", kicker: "Your Dev Sign", theme: 5, big: esc(sgMain.name), unit: "", sign: sgMain,
+    body: "<strong>" + sgMain.traits.map(esc).join(" · ") + ".</strong> Lucky language: " + esc(sgMain.lucky) + " · Power stat: " + esc(sgMain.powerLabel) + " " + esc(sgMain.powerValue) + ". Minted from your real stats — same stats, same sign, every visit." });
   slides.push({ type: "final", kicker: "Your Wrapped is ready", theme: 7, big: "That's a wrap.", unit: "",
     body: "Poster, story image and ID card are waiting in the panel — download them and share your year with <strong>" + esc(brandCredit()) + "</strong> and " + HASHTAGS.split(" ")[0] + "." });
   return slides;
@@ -1907,7 +2028,7 @@ function vizHTML(s, m){
     var bars = [38, 62, 48, 80, 56, 92, 66, 44, 74, 52, 84, 60].map(function(h, i){
       return '<i style="height:' + h + "%;background:" + VIZ_COLORS[i % VIZ_COLORS.length] + '"></i>';
     }).join("");
-    return '<div class="viz">' + sparklesHTML() + '<span class="sticker">' + esc(PLATFORMS[m.platform].label) + " · Class of 2026</span>" +
+    return '<div class="viz">' + sparklesHTML() + '<span class="sticker">' + esc(PLATFORMS[m.platform].label) + " · Class of " + (m.year || CUR_YEAR) + "</span>" +
       '<div class="eqbars" aria-hidden="true">' + bars + "</div>" +
       '<span class="sticker" style="align-self:flex-end;transform:rotate(2deg)">@' + esc(m.username) + "</span></div>";
   }
@@ -1958,8 +2079,18 @@ function vizHTML(s, m){
     }).join("") + "</div>" : "";
     return '<div class="viz"><div class="medallion"><span class="med-ring" aria-hidden="true"></span><span class="med-core">' + starSVG() + "</span></div>" + traits + "</div>";
   }
+  if(s.type === "sign"){
+    var sgn = s.sign;
+    return '<div class="viz"><div class="sign-medal-lg" style="background:' + sgn.color + '">' + signSVG(sgn, 88) + '</div>' +
+      '<div class="badges" style="justify-content:center;margin-top:14px"><span class="badge-chip">Lucky language <b>' + esc(sgn.lucky) + '</b></span><span class="badge-chip">' + esc(sgn.powerLabel) + " <b>" + esc(sgn.powerValue) + "</b></span></div></div>";
+  }
+  if(s.type === "coverage"){
+    return '<div class="viz"><div class="stat-chips">' + s.covers.map(function(c){
+      return '<div class="stat-chip"><small>' + esc(c.k) + "</small><b>" + esc(c.v) + "</b></div>";
+    }).join("") + '</div><p class="legend">' + esc(s.note) + "</p></div>";
+  }
   if(s.type === "final"){
-    return '<div class="viz">' + sparklesHTML() + '<div class="postermini"><div class="pm-k">DEVELOPER WRAPPED · 2026</div><div class="pm-name">' + esc(m.displayName) + '</div><div class="pm-num">' + fmt(m.heroStat.value) + '</div><div class="pm-lab">' + esc(m.heroStat.label) + " · " + esc(m.personality.name) + '</div></div><span class="cta-chip">↓ Download your poster &amp; ID card</span></div>';
+    return '<div class="viz">' + sparklesHTML() + '<div class="postermini"><div class="pm-k">DEVELOPER WRAPPED · ' + (m.year || CUR_YEAR) + '</div><div class="pm-name">' + esc(m.displayName) + '</div><div class="pm-num">' + fmt(m.heroStat.value) + '</div><div class="pm-lab">' + esc(m.heroStat.label) + " · " + esc(m.personality.name) + '</div></div><span class="cta-chip">↓ Download your poster &amp; ID card</span></div>';
   }
   return '<div class="viz">' + sparklesHTML() + "</div>";
 }
@@ -1970,7 +2101,8 @@ function vizHTML(s, m){
    Autoplay rules: any manual navigation pauses autoplay until the reader
    presses Play; press-and-hold pauses temporarily while held. */
 var state = { platform: "github", model: null, slides: [], current: 0, timer: null, posterStyle: "storybook",
-  manualPaused: false, holdPaused: false, slideEls: {}, confettiDone: false, abort: null, reqToken: 0 };
+  manualPaused: false, holdPaused: false, slideEls: {}, confettiDone: false, abort: null, reqToken: 0,
+  baseModel: null, yearModels: {}, activeYear: CUR_YEAR, yearStart: CUR_YEAR };
 function buildSlideEl(i){
   if(state.slideEls[i]) return state.slideEls[i];
   var s = state.slides[i], el = document.createElement("article");
@@ -2130,7 +2262,7 @@ function drawPoster(style){
   var FB = pal.mono ? "'JetBrains Mono',monospace" : "'Archivo Black','Archivo',sans-serif";
   function displayFont(px){ return (pal.mono ? "700 " : "") + px + "px " + FB; }
   ctx.fillStyle = pal.accent; ctx.font = "700 29px " + F; ctx.textAlign = "left";
-  ctx.fillText(fitText(ctx, pal.mono ? "// DEVELOPER WRAPPED — 2026" : "DEVELOPER WRAPPED · 2026", 540), 110, 150);
+  ctx.fillText(fitText(ctx, pal.mono ? "// DEVELOPER WRAPPED — " + (m.year || CUR_YEAR) : "DEVELOPER WRAPPED · " + (m.year || CUR_YEAR), 540), 110, 150);
   if(m.level){
     ctx.font = "700 24px 'Archivo',sans-serif";
     var pillTxt = fitText(ctx, "LEVEL " + m.level.level + " · " + m.level.name.toUpperCase(), 236);
@@ -2157,6 +2289,12 @@ function drawPoster(style){
     var labelLines = wrapText(ctx, m.heroStat.label, 540, 596, 780, 42, 2);
     ctx.textAlign = "left";
     var y = 596 + labelLines * 42 + 52;
+    /* Dev Sign line — minted from the same real stats as everything else */
+    var sgP = devSignFor(m);
+    ctx.font = "700 25px " + F; ctx.fillStyle = pal.accent; ctx.textAlign = "center";
+    ctx.fillText(fitText(ctx, "★ DEV SIGN · " + sgP.name.toUpperCase() + " · LUCKY LANGUAGE: " + sgP.lucky.toUpperCase(), 880), 540, y + 4);
+    ctx.textAlign = "left";
+    y += 50;
     /* summary rows: value measured first, label truncated to the space left */
     m.summary.slice(0, 5).forEach(function(s){
       ctx.font = displayFont(33); var valW = ctx.measureText(s.value).width;
@@ -2197,7 +2335,7 @@ function drawStoryImage(){
   var grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#8ED0F5"); grad.addColorStop(0.55, "#CDEBF9"); grad.addColorStop(1, "#FCE9B8");
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
   ctx.fillStyle = "#101014"; ctx.font = "700 40px 'Archivo',sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(fitText(ctx, "DEVELOPER WRAPPED · 2026", 940), 70, 118);
+  ctx.fillText(fitText(ctx, "DEVELOPER WRAPPED · " + (m.year || CUR_YEAR), 940), 70, 118);
   /* name: up to 2 wrapped lines, everything below flows from its real height */
   ctx.font = "126px 'Archivo Black','Archivo',sans-serif";
   var nameLines = wrapText(ctx, m.displayName, 70, 262, 940, 128, 2);
@@ -2222,7 +2360,7 @@ function drawStoryImage(){
   });
   ctx.textAlign = "center"; ctx.fillStyle = "#101014"; ctx.font = "700 44px 'Archivo',sans-serif";
   ctx.fillText(fitText(ctx, "Coding personality: " + m.personality.name, 940), 540, 1612);
-  ctx.fillText(fitText(ctx, "Level " + (m.level ? m.level.level : "–") + (m.level ? " · " + m.level.name : ""), 940), 540, 1676);
+  ctx.fillText(fitText(ctx, "Level " + (m.level ? m.level.level : "–") + (m.level ? " · " + m.level.name : "") + " · ★ Dev Sign: " + devSignFor(m).name, 940), 540, 1676);
   ctx.strokeStyle = "rgba(16,16,20,.3)"; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(70, 1740); ctx.lineTo(1010, 1740); ctx.stroke();
   ctx.font = "700 38px 'Archivo',sans-serif"; ctx.fillStyle = "#1D4ED8";
@@ -2239,7 +2377,7 @@ function drawIdCard(){
   rr(ctx, 6, 6, 708, 1068, 30); ctx.fillStyle = grad; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
   rr(ctx, 40, 38, 640, 56, 12); ctx.fillStyle = "#101014"; ctx.fill();
   ctx.fillStyle = "#CDF463"; ctx.font = "700 23px 'JetBrains Mono',monospace"; ctx.textAlign = "center";
-  ctx.fillText(fitText(ctx, "DEVELOPER ID · CLASS OF 2026 · " + PLATFORMS[m.platform].label.toUpperCase(), 610), 360, 74);
+  ctx.fillText(fitText(ctx, "DEVELOPER ID · CLASS OF " + (m.year || CUR_YEAR) + " · " + PLATFORMS[m.platform].label.toUpperCase(), 610), 360, 74);
   return loadAvatar(safeAvatarUrl(m.avatarUrl)).then(function(av){
     ctx.beginPath(); ctx.arc(360, 268, 128, 0, 7); ctx.lineWidth = 12; ctx.strokeStyle = lv.color; ctx.stroke();
     if(av){ ctx.save(); ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.clip(); ctx.drawImage(av, 244, 152, 232, 232); ctx.restore();
@@ -2274,8 +2412,10 @@ function drawIdCard(){
     ctx.fillStyle = "#101014";
     for(var bx = 70, i2 = 0; i2 < 40; i2++){ var wdt = (i2 * 37) % 11 + 2; ctx.fillRect(bx, 986, wdt, 44); bx += wdt + 6; if(bx > 400) break; }
     ctx.font = "500 21px 'JetBrains Mono',monospace"; ctx.fillStyle = "#5C4A38"; ctx.textAlign = "right";
-    ctx.fillText(fitText(ctx, "DEV-2026-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14), 230), 650, 1018);
+    ctx.fillText(fitText(ctx, "DEV-" + (m.year || CUR_YEAR) + "-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14), 230), 650, 1018);
     ctx.fillText(fitText(ctx, "LEVEL " + lv.level + " · " + lv.name.toUpperCase(), 230), 650, 986);
+    ctx.font = "700 20px 'JetBrains Mono',monospace"; ctx.fillStyle = "#5C4A38"; ctx.textAlign = "left";
+    ctx.fillText(fitText(ctx, "DEV SIGN ★ " + devSignFor(m).name.toUpperCase(), 330), 70, 1058);
     ctx.textAlign = "left";
     return cv;
   });
@@ -2298,7 +2438,10 @@ function downloadCanvas(promise, filename){
     }
   }).catch(function(){ showToast("Sorry — the image could not be rendered in this browser."); });
 }
-function fileBase(){ return "developer-wrapped-" + state.model.username.toLowerCase().replace(/[^a-z0-9-]/g, ""); }
+function fileBase(){
+  var m = state.model;
+  return "developer-wrapped-" + m.username.toLowerCase().replace(/[^a-z0-9-]/g, "") + (m.year && m.year !== CUR_YEAR ? "-" + m.year : "");
+}
 
 /* ---------------- 7 · Sharing ---------------- */
 function deepLink(){
@@ -2306,7 +2449,7 @@ function deepLink(){
 }
 function shareText(){
   var m = state.model, top = m.summary.slice(0, 3).map(function(s){ return s.label + ": " + s.value; }).join(" · ");
-  return "My 2026 Developer Wrapped is here! " + top + ". Coding personality: " + m.personality.name + ". " +
+  return "My " + (m.year || CUR_YEAR) + " Developer Wrapped is here! " + top + ". Coding personality: " + m.personality.name + ". " +
     "Get your free GitHub / GitLab / LeetCode Wrapped from " + brandCredit() + " — no login, just your username. " + HASHTAGS;
 }
 function copyText(text, okMsg){
@@ -2335,14 +2478,25 @@ function setPlatform(p, silent){
 document.querySelectorAll(".platform-tabs [role=tab]").forEach(function(t){
   t.addEventListener("click", function(){ setPlatform(t.getAttribute("data-platform")); });
 });
-function renderResults(m){
-  state.model = m; state.slides = buildSlides(m);
+function renderResults(m, opts){
+  opts = opts || {};
+  if(!m.year) m.year = CUR_YEAR;
+  state.model = m;
+  state.slides = m.isYearView ? buildYearSlides(m) : buildSlides(m);
+  if(!opts.yearView){
+    /* A fresh generate resets the year switcher to the current year.
+       Year views (opts.yearView) skip the leaderboard record, the
+       recent-search row and the scroll — they are a re-render of the
+       same person's Wrapped for another year, not a new wrap. */
+    state.baseModel = m; state.yearModels = {}; state.activeYear = CUR_YEAR;
+    buildYearSwitch(m);
+  }
   var head = $("resultsHead");
   var avatarUrl = safeAvatarUrl(m.avatarUrl);
   var avatar = avatarUrl
     ? '<img class="avatar" id="resultsAvatar" src="' + esc(avatarUrl) + '" alt="Profile picture of ' + esc(m.displayName) + '" width="64" height="64" loading="lazy"/>'
     : '<span class="avatar-fallback" aria-hidden="true">' + esc((m.displayName || "?").charAt(0).toUpperCase()) + "</span>";
-  head.innerHTML = avatar + "<div><h2 id=\"resultsTitle\">" + esc(m.displayName) + "'s Wrapped" + (m.isDemo ? " (demo)" : "") + "</h2><p>@" + esc(m.username) + " · " + PLATFORMS[m.platform].label + (m.memberSince ? " · member since " + m.memberSince : "") + " · Personality: <strong>" + esc(m.personality.name) + "</strong></p></div>";
+  head.innerHTML = avatar + "<div><h2 id=\"resultsTitle\">" + esc(m.displayName) + "'s " + (m.isYearView ? m.year + " " : "") + "Wrapped" + (m.isDemo ? " (demo)" : "") + "</h2><p>@" + esc(m.username) + " · " + PLATFORMS[m.platform].label + (m.memberSince ? " · member since " + m.memberSince : "") + (m.isYearView ? " · " + m.year + " Wrapped — rebuilt from date-stamped public data only" : "") + " · Personality: <strong>" + esc(m.personality.name) + "</strong></p></div>";
   var avImg = $("resultsAvatar");
   if(avImg) avImg.addEventListener("error", function(){
     var fb = document.createElement("span"); fb.className = "avatar-fallback"; fb.setAttribute("aria-hidden", "true");
@@ -2375,6 +2529,11 @@ function renderResults(m){
   }
   $("levelBlock").innerHTML = '<div class="mascot-box">' + mascotSVG(lvR.level, 74) + '</div><div class="lvl-info"><div class="lvl-name">Level ' + lvR.level + " · " + esc(lvR.name) + '</div><p class="lvl-sub">' + esc(lvR.title) + " · " + fmt(lvR.xp) + " XP" + (lvR.level < 10 ? " · " + fmt(lvR.toNext) + " XP to Level " + (lvR.level + 1) : " · Max level") + '</p><div class="lvl-track"><i style="background:' + lvR.color + '"></i></div></div>';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ var f = $("levelBlock").querySelector(".lvl-track i"); if(f) f.style.width = lvR.pct + "%"; }); });
+  var sgBlock = $("signBlock");
+  if(sgBlock){
+    var sgR = devSignFor(m);
+    sgBlock.innerHTML = '<div class="sign-medal" style="background:' + sgR.color + '">' + signSVG(sgR, 52) + '</div><div class="sign-info"><div class="sign-k">Your Dev Sign · minted from your real stats</div><div class="sign-name">' + esc(sgR.name) + '</div><p class="sign-traits">' + sgR.traits.map(esc).join(" · ") + '</p><div class="sign-meta"><span>Lucky language <b>' + esc(sgR.lucky) + '</b></span><span>Power stat <b>' + esc(sgR.powerLabel) + " · " + esc(sgR.powerValue) + "</b></span></div></div>";
+  }
   /* language split as a stacked bar with legend (real percentages only) */
   var langWrap = $("langBarWrap");
   if(m.languages && m.languages.length){
@@ -2400,9 +2559,11 @@ function renderResults(m){
   document.title = "@" + m.username + "'s " + PLATFORMS[m.platform].label + " Wrapped — " + BRAND_NAME;
   if(navigator.share) $("webShare").hidden = false;
   renderStory();
-  if(!m.isDemo){ try { recordWrap(m); } catch(e){} }
-  addRecent(m.platform, m.username);
-  $("results").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  if(!opts.yearView){
+    if(!m.isDemo){ try { recordWrap(m); } catch(e){} }
+    addRecent(m.platform, m.username);
+    $("results").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  }
 }
 /* Recent searches — this session only, one tap to re-run. */
 var recentSearches = [];
@@ -2463,7 +2624,7 @@ function generate(username, platform, isDemoClick){
     state.reqToken++;
     if(state.abort) state.abort.abort();
     clearInterval(stepTimer);
-    btn.disabled = false; btn.textContent = "Unwrap 2026 →";
+    btn.disabled = false; btn.textContent = "Unwrap " + CUR_YEAR + " →";
     showStatus("<strong>Lookup cancelled.</strong> Nothing was fetched — try again whenever you're ready.", "info");
   });
   statusEl.appendChild(cancelBtn);
@@ -2495,7 +2656,7 @@ function generate(username, platform, isDemoClick){
       showToast("That lookup didn't work — see the message above the form.");
     }
   }).finally(function(){
-    if(token === state.reqToken){ btn.disabled = false; btn.textContent = "Unwrap 2026 →"; }
+    if(token === state.reqToken){ btn.disabled = false; btn.textContent = "Unwrap " + CUR_YEAR + " →"; }
   });
 }
 $("generator").addEventListener("submit", function(e){ e.preventDefault(); generate($("username").value, state.platform, false); });
@@ -2603,22 +2764,23 @@ function buildIdPreview(m){
   if(!stage || !front || !back) return;
   var P = PLATFORMS[m.platform], avatarUrl = safeAvatarUrl(m.avatarUrl);
   var lv = m.level || levelFor(m); m.level = lv;
-  var cardNo = "DEV-2026-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14);
+  var sg = devSignFor(m);
+  var cardNo = "DEV-" + (m.year || CUR_YEAR) + "-" + m.username.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14);
   front.innerHTML =
     '<span class="idf-slot" aria-hidden="true"></span><div class="idp-inner">' +
-    '<div class="idp-band">DEVELOPER ID · CLASS OF 2026 · ' + esc(P.label.toUpperCase()) + "</div>" +
+    '<div class="idp-band">DEVELOPER ID · CLASS OF ' + (m.year || CUR_YEAR) + " · " + esc(P.label.toUpperCase()) + "</div>" +
     '<div class="idp-ava" style="border-color:' + lv.color + '"><span class="idf-init" aria-hidden="true">' + esc((m.displayName || "?").charAt(0).toUpperCase()) + "</span>" +
     (avatarUrl ? '<img id="idAvatar" src="' + esc(avatarUrl) + '" alt="" loading="lazy"/>' : "") +
-    '<span class="idp-lvl" style="background:' + lv.color + '">LVL ' + lv.level + "</span></div>" +
+    '<span class="idp-lvl" style="background:' + lv.color + '">LVL ' + lv.level + '</span><span class="idp-sign-badge" style="background:' + sg.color + '" title="Dev Sign: ' + esc(sg.name) + '">' + signSVG(sg, 15) + "</span></div>" +
     '<div class="idp-name">' + esc(m.displayName) + '</div><div class="idp-user">@' + esc(m.username) + " · " + esc(P.label) + (m.isManual ? " · SELF-REPORTED" : "") + "</div>" +
-    '<div class="idp-persona">' + esc(m.personality.name.toUpperCase()) + "</div>" +
+    '<div class="idp-persona">' + esc(m.personality.name.toUpperCase()) + '<span class="idp-sign-line">★ DEV SIGN · ' + esc(sg.name.toUpperCase()) + "</span></div>" +
     '<div class="idp-stats">' + m.summary.slice(0, 4).map(function(s){ return "<div><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b></div>"; }).join("") + "</div>" +
     '<div class="idp-barcode" aria-hidden="true"></div><div class="idp-num">' + esc(cardNo) + " · #DeveloperWrapped</div></div>";
   var avImg = $("idAvatar");
   if(avImg) avImg.addEventListener("error", function(){ avImg.remove(); });
   back.innerHTML =
     '<span class="idf-slot" aria-hidden="true"></span><div class="idp-inner">' +
-    '<div class="idp-band">DEVWRAPPED 2026 · ' + esc(P.label.toUpperCase()) + "</div>" +
+    '<div class="idp-band">DEVWRAPPED ' + (m.year || CUR_YEAR) + " · " + esc(P.label.toUpperCase()) + "</div>" +
     '<div class="idb-qr">' + qrMatrixHTML(m.platform + ":" + m.username) + "</div>" +
     '<div class="idp-stats">' + m.summary.slice(0, 5).map(function(s){ return "<div><span>" + esc(s.label) + "</span><b>" + esc(s.value) + "</b></div>"; }).join("") + "</div>" +
     '<div class="idb-link">' + esc(deepLink()) + '</div><p class="idb-note">Open the link to re-run this Wrapped live — stats are fetched fresh, nothing is stored. Level ' + lv.level + " · " + esc(lv.name) + (lv.level < 10 ? " — " + fmt(lv.toNext) + " XP to Level " + (lv.level + 1) + "." : " — max level.") + "</p></div>";
@@ -2811,6 +2973,12 @@ function levelFor(m){
   else if(m.platform === "stackoverflow") xp = cap(m.heroStat.value, 90000) / 15 + cap(s["Answers"], 1000) * 1.5 + cap(s["Badges"], 1000) * 0.5;
   else if(m.platform === "devto") xp = (s["Articles published"] || 0) * 12 + m.heroStat.value * 0.15;
   else if(m.platform === "linkedin"){ var tot = 0; (m.summary || []).forEach(function(r){ tot += parseFloat(String(r.value).replace(/[^0-9.]/g, "")) || 0; }); xp = cap(tot * 0.05, 3000); }
+  return levelFromXp(xp);
+}
+/* Shared tail of levelFor: XP → level object. Previous-year models use
+   it too (via yearLevelFor in the previous-years section), so a past
+   year's level is computed on the same scale from that year's numbers. */
+function levelFromXp(xp){
   xp = Math.round(xp);
   var idx = 0;
   XP_THRESHOLDS.forEach(function(t, i){ if(xp >= t) idx = i; });
@@ -3266,8 +3434,8 @@ function wireBoardTap(btn){
   });
 }
 
-/* ---------------- Wish board 2027 ----------------
-   "Drop a message for your new you in 2027." Wishes are stored through
+/* ---------------- Wish board (next year) ----------------
+   "Drop a message for your new you next year." Wishes are stored through
    the Neon Data API table "wishes" with the same anonymous-JWT flow
    as wraps (SQL + RLS documented in the head comment). When Neon is
    unreachable — including while the wishes table does not exist yet —
@@ -3336,9 +3504,9 @@ function renderWishes(){
       var who = w.username ? "@" + String(w.username).replace(/^@+/, "") : "Anonymous dev";
       return '<article class="wish-card wc-' + (i % 4) + ' board-anim" style="animation-delay:' + (i % 9) * 60 + 'ms"><p class="wish-msg">' + esc(w.message) +
         '</p><footer class="wish-foot"><span class="wish-who">' + esc(who) + '</span><span class="wish-when">' + esc(wishDate(w.at)) + "</span></footer></article>";
-    }).join("") : '<div class="wish-empty">No wishes yet — be the first to write to 2027. ★</div>';
+    }).join("") : '<div class="wish-empty">No wishes yet — be the first to write to ' + NEXT_YEAR + ". ★</div>";
     if(note) note.textContent = res.source === "neon"
-      ? "Wishes are pinned to the public 2027 board (Neon) — every visitor sees the same wall, newest first. Names and messages only, shown exactly as written."
+      ? "Wishes are pinned to the public " + NEXT_YEAR + " board (Neon) — every visitor sees the same wall, newest first. Names and messages only, shown exactly as written."
       : "The public wish board could not be reached just now, so these wishes live in this browser, on this device only — they are never presented as the public board.";
   });
 }
@@ -3380,11 +3548,11 @@ function renderWishes(){
     var btn = $("wishSubmit");
     btn.disabled = true; btn.textContent = "Pinning…";
     WishStore.add({ username: name, message: msg, at: Date.now() }).then(function(global){
-      sending = false; btn.disabled = false; btn.textContent = "Pin it to the 2027 board ★";
+      sending = false; btn.disabled = false; btn.textContent = "Pin it to the " + NEXT_YEAR + " board ★";
       form.reset(); count.textContent = "0 / 240";
       closeWish();
       renderWishes();
-      showToast(global ? "Wish pinned to the public 2027 board ★" : "Wish saved on this device — the public board was unreachable just now.");
+      showToast(global ? "Wish pinned to the public " + NEXT_YEAR + " board ★" : "Wish saved on this device — the public board was unreachable just now.");
       var sec = $("wishboard");
       if(sec) sec.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
     });
@@ -3503,6 +3671,626 @@ function fetchDevTo(username){
 FETCHERS.codeforces = fetchCodeforces;
 FETCHERS.stackoverflow = fetchStackOverflow;
 FETCHERS.devto = fetchDevTo;
+
+/* ================================================================
+   12 · Previous years — a year-specific Wrapped rebuilt ONLY from
+   date-stamped public data. Every fetcher below pulls records that
+   carry their own timestamps and aggregates them per calendar year:
+     GitHub / GitLab — every public repo/project's created_at
+     Codeforces      — user.status + user.rating (both timestamped)
+     LeetCode        — the public submissionCalendar (per-day counts)
+     Dev.to          — every article's published_at
+     Stack Overflow  — questions/answers counted with fromdate/todate
+   A stat a platform cannot prove for a past year is labelled
+   "not available" in the UI — never estimated, never extrapolated.
+   Raw pulls are cached in memory for this session only (the same
+   short-TTL spirit as the rest of the page), so switching years
+   back and forth does not re-burn the shared API quotas.
+   ================================================================ */
+function yearShell(base, year){
+  return { platform: base.platform, username: base.username, displayName: base.displayName,
+    avatarUrl: base.avatarUrl, memberSince: base.memberSince, year: year, isYearView: true,
+    summary: [], languages: [], topRepo: null, activity: null, milestones: null };
+}
+/* A past year's level, on the same 1–10 scale, from that year's real
+   numbers alone (hero stat + the year-specific extras each builder sets). */
+function yearLevelFor(ym){
+  var xp = 0, h = ym.heroStat ? (ym.heroStat.value || 0) : 0;
+  if(ym.platform === "github") xp = h * 6 + (ym.yearStars || 0) * 0.02 + (ym.languages ? ym.languages.length * 15 : 0);
+  else if(ym.platform === "gitlab") xp = h * 6 + (ym.yearStars || 0) * 0.02;
+  else if(ym.platform === "leetcode") xp = h * 0.3 + (ym.activity ? ym.activity.activeDays * 2 : 0);
+  else if(ym.platform === "codeforces") xp = (ym.cfYearEndRating || 0) * 1.2 + h * 0.4;
+  else if(ym.platform === "stackoverflow") xp = h * 8;
+  else if(ym.platform === "devto") xp = h * 12 + (ym.yearReactions || 0) * 0.15;
+  return levelFromXp(Math.round(xp));
+}
+function yearPersonality(ym){
+  var Y = ym.year, h = ym.heroStat.value || 0;
+  function blank(unit){ return { name: "Blank Page Year", note: "No public " + unit + " in " + Y + ". Public data is silent for that year — it says nothing about what was built in private." }; }
+  if(ym.platform === "github"){
+    if(h >= 15) return { name: "Prolific Builder", note: h + " public repositories created in " + Y + " — a year of starting things in the open." };
+    if(h >= 5) return { name: "Steady Shipper", note: h + " public repositories created in " + Y + " — a steady, public building rhythm." };
+    if(h >= 1) return { name: "Quiet Starter", note: "A small, real footprint: " + h + " public " + (h === 1 ? "repository" : "repositories") + " created in " + Y + "." };
+    return blank("repositories were created");
+  }
+  if(ym.platform === "gitlab"){
+    if(h >= 15) return { name: "Prolific Builder", note: h + " public projects created in " + Y + " — a year of starting things in the open." };
+    if(h >= 5) return { name: "Project Builder", note: h + " public projects created in " + Y + "." };
+    if(h >= 1) return { name: "Quiet Starter", note: "A small, real footprint: " + h + " public " + (h === 1 ? "project" : "projects") + " created in " + Y + "." };
+    return blank("projects were created");
+  }
+  if(ym.platform === "leetcode"){
+    var days = ym.activity ? ym.activity.activeDays : 0;
+    if(h >= 1000) return { name: "Problem Machine", note: fmt(h) + " submissions across " + fmt(days) + " active days in " + Y + " — relentless, by the calendar's own count." };
+    if(h >= 300) return { name: "Steady Solver", note: fmt(h) + " submissions across " + fmt(days) + " active days in " + Y + "." };
+    if(h >= 1) return { name: "Warming Up", note: fmt(h) + " submissions in " + Y + " — the calendar shows the habit forming." };
+    return blank("submissions were recorded");
+  }
+  if(ym.platform === "codeforces"){
+    var yr2 = ym.cfYearEndRating || 0;
+    if(h >= 300) return { name: "Problem Hunter", note: h + " distinct problems solved in " + Y + (yr2 ? ", closing the year rated " + fmt(yr2) : "") + "." };
+    if(h >= 100) return { name: "Contest Climber", note: h + " distinct problems solved in " + Y + (yr2 ? ", closing the year rated " + fmt(yr2) : "") + "." };
+    if(h >= 1) return { name: "Getting Rated", note: h + " distinct " + (h === 1 ? "problem" : "problems") + " solved in " + Y + (yr2 ? " — year-end rating " + fmt(yr2) : "") + "." };
+    return blank("accepted submissions were recorded");
+  }
+  if(ym.platform === "stackoverflow"){
+    if(h >= 100) return { name: "Answer Engine", note: h + " questions and answers posted in " + Y + " — a year of showing up for other developers." };
+    if(h >= 20) return { name: "Trusted Helper", note: h + " questions and answers posted in " + Y + "." };
+    if(h >= 1) return { name: "Curious Asker", note: h + " " + (h === 1 ? "post" : "posts") + " in " + Y + " — every expert starts by asking." };
+    return blank("questions or answers were posted");
+  }
+  if(ym.platform === "devto"){
+    if(h >= 12) return { name: "Prolific Publisher", note: h + " articles published in " + Y + " — writing in public, all year." };
+    if(h >= 4) return { name: "Regular Writer", note: h + " articles published in " + Y + "." };
+    if(h >= 1) return { name: "Ink Rookie", note: h + " " + (h === 1 ? "article" : "articles") + " published in " + Y + " — the byline era begins." };
+    return blank("articles were published");
+  }
+  return { name: "Steady Shipper", note: "Your " + Y + " on " + PLATFORMS[ym.platform].label + ", counted from date-stamped public data." };
+}
+
+/* ---- GitHub: ALL public repos (every page), filtered by created_at ---- */
+var ghRepoCache = {};
+function ghAllRepos(username){
+  var key = username.toLowerCase();
+  if(ghRepoCache[key]) return ghRepoCache[key];
+  var all = [];
+  function page(n){
+    return fetchJSON("https://api.github.com/users/" + encodeURIComponent(username) + "/repos?per_page=100&sort=created&direction=asc&page=" + n)
+      .catch(function(err){ if(err && err.kind === "ratelimit") throw err; return []; })
+      .then(function(rs){
+        rs = Array.isArray(rs) ? rs : [];
+        all = all.concat(rs);
+        if(rs.length === 100 && n < 10) return page(n + 1);
+        return all;
+      });
+  }
+  ghRepoCache[key] = page(1);
+  return ghRepoCache[key];
+}
+function githubYearModel(base, year, repos){
+  var yr = repos.filter(function(r){ return r.created_at && new Date(r.created_at).getUTCFullYear() === year; });
+  var stars = 0, langCount = {}, topRepo = null;
+  yr.forEach(function(r){
+    stars += r.stargazers_count || 0;
+    if(r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
+    if(!topRepo || (r.stargazers_count || 0) > (topRepo.stargazers_count || 0)) topRepo = r;
+  });
+  var langTotal = Object.keys(langCount).reduce(function(a, k){ return a + langCount[k]; }, 0);
+  var languages = Object.keys(langCount).map(function(name){
+    return { name: name, pct: langTotal ? (langCount[name] / langTotal) * 100 : 0 };
+  }).sort(function(a, b){ return b.pct - a.pct; }).slice(0, 5);
+  languages.forEach(function(l){ l.pct = clampPct(l.pct); });
+  var ym = yearShell(base, year);
+  ym.summary = [
+    { label: "Repositories created in " + year, value: fmt(yr.length) },
+    { label: "Stars on those repos (today)", value: fmt(stars) },
+    { label: "Top language in " + year, value: languages.length ? languages[0].name : "—" },
+    { label: "Most-starred " + year + " repo", value: topRepo ? topRepo.name : "—" },
+    { label: "Year on GitHub", value: base.memberSince ? (year === base.memberSince ? "Joined in " + year : "Year " + (year - base.memberSince + 1)) : "—" }
+  ];
+  ym.languages = languages;
+  ym.topRepo = topRepo ? { name: topRepo.name, stars: topRepo.stargazers_count || 0 } : null;
+  ym.heroStat = { label: "public repositories created in " + year, value: yr.length };
+  ym.yearStars = stars;
+  ym.yearChips = [
+    { k: "Stars on " + year + " repos (today)", v: fmt(stars) },
+    { k: "Languages used in " + year, v: fmt(languages.length) },
+    { k: "Year on GitHub", v: base.memberSince ? (year === base.memberSince ? "Joined" : "Year " + (year - base.memberSince + 1)) : "—" }
+  ];
+  ym.coverage = { covers: [
+      { k: "Included", v: "Repos created in " + year }, { k: "Included", v: "Languages of those repos" },
+      { k: "Not available", v: "Commits & active days" } ],
+    note: "GitHub's public events feed only covers roughly the last 90 days, so commits and active days for " + year + " do not exist in public data — they are left out, never extrapolated." };
+  ym.personality = yearPersonality(ym);
+  ym.dataNote = "Your " + year + " GitHub Wrapped is rebuilt from date-stamped public data only: the created_at of every public repository (" + fmt(repos.length) + " fetched across all pages). Commits and active days for " + year + " are NOT available — GitHub's public events feed covers only about the last 90 days — so they are not shown or estimated. Stars on " + year + "'s repositories are counted as of today.";
+  ym.level = yearLevelFor(ym);
+  return ym;
+}
+
+/* ---- GitLab: ALL public projects (every page), filtered by created_at ---- */
+var glProjCache = {};
+function glAllProjects(username){
+  var key = username.toLowerCase();
+  if(glProjCache[key]) return glProjCache[key];
+  var p = fetchJSON("https://gitlab.com/api/v4/users?username=" + encodeURIComponent(username)).then(function(list){
+    if(!list || !list.length){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    var id = list[0].id, all = [];
+    function page(n){
+      return fetchJSON("https://gitlab.com/api/v4/users/" + id + "/projects?per_page=100&order_by=created_at&sort=asc&page=" + n)
+        .catch(function(err){ if(err && err.kind === "ratelimit") throw err; return []; })
+        .then(function(ps){
+          ps = Array.isArray(ps) ? ps : [];
+          all = all.concat(ps);
+          if(ps.length === 100 && n < 5) return page(n + 1);
+          return all;
+        });
+    }
+    return page(1);
+  });
+  glProjCache[key] = p;
+  return p;
+}
+function gitlabYearModel(base, year, projects){
+  var yr = projects.filter(function(p){ return p.created_at && new Date(p.created_at).getUTCFullYear() === year; });
+  var stars = 0, forks = 0, top = null;
+  yr.forEach(function(p){
+    stars += p.star_count || 0; forks += p.forks_count || 0;
+    if(!top || (p.star_count || 0) > (top.star_count || 0)) top = p;
+  });
+  var langJobs = yr.slice(0, 5).map(function(p){
+    return fetchJSON("https://gitlab.com/api/v4/projects/" + p.id + "/languages").catch(function(){ return null; });
+  });
+  return Promise.all(langJobs).then(function(langSets){
+    var agg = {}, tot = 0;
+    langSets.forEach(function(ls){ if(ls) Object.keys(ls).forEach(function(k){ agg[k] = (agg[k] || 0) + ls[k]; tot += ls[k]; }); });
+    var languages = Object.keys(agg).map(function(name){ return { name: name, pct: tot ? clampPct(agg[name] / tot * 100) : 0 }; })
+      .sort(function(a, b){ return b.pct - a.pct; }).slice(0, 5);
+    var ym = yearShell(base, year);
+    ym.summary = [
+      { label: "Projects created in " + year, value: fmt(yr.length) },
+      { label: "Stars on those projects (today)", value: fmt(stars) },
+      { label: "Forks on those projects (today)", value: fmt(forks) },
+      { label: "Top language in " + year, value: languages.length ? languages[0].name : "—" },
+      { label: "Most-starred " + year + " project", value: top ? top.name : "—" }
+    ];
+    ym.languages = languages;
+    ym.topRepo = top ? { name: top.name, stars: top.star_count || 0 } : null;
+    ym.heroStat = { label: "public projects created in " + year, value: yr.length };
+    ym.yearStars = stars;
+    ym.yearChips = [
+      { k: "Stars on " + year + " projects (today)", v: fmt(stars) },
+      { k: "Forks on " + year + " projects (today)", v: fmt(forks) },
+      { k: "Languages used in " + year, v: fmt(languages.length) }
+    ];
+    ym.coverage = { covers: [
+        { k: "Included", v: "Projects created in " + year }, { k: "Included", v: "Languages of those projects" },
+        { k: "Not available", v: "Commit activity per year" } ],
+      note: "GitLab's public API does not expose a per-year commit-activity feed, so " + year + " shows the projects themselves — created that year, with their languages — and nothing invented on top." };
+    ym.personality = yearPersonality(ym);
+    ym.dataNote = "Your " + year + " GitLab Wrapped is rebuilt from date-stamped public data only: the created_at of every public project (" + fmt(projects.length) + " fetched across all pages), with languages aggregated from that year's five biggest projects. GitLab's public API exposes no per-year activity feed, so no activity numbers are shown. Stars and forks on " + year + "'s projects are counted as of today.";
+    ym.level = yearLevelFor(ym);
+    return ym;
+  });
+}
+
+/* ---- LeetCode: the public submissionCalendar, aggregated per year ---- */
+var LC_CAL_QUERY = "query userCal($username: String!) { matchedUser(username: $username) { userCalendar { submissionCalendar } } }";
+var lcCalCache = {};
+function lcCalendarFetch(username){
+  var key = username.toLowerCase();
+  if(lcCalCache[key]) return lcCalCache[key];
+  var p = fetchWithTimeout("https://leetcode.com/graphql", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ query: LC_CAL_QUERY, variables: { username: username } })
+  }, 12000).then(lcCheckStatus).then(function(json){
+    var mu = json && json.data && json.data.matchedUser;
+    var raw = mu && mu.userCalendar && mu.userCalendar.submissionCalendar;
+    var cal = {};
+    if(raw){ try { cal = JSON.parse(raw); } catch(e){ cal = {}; } }
+    var byYear = {}, earliest = null;
+    Object.keys(cal).forEach(function(ts){
+      var count = Number(cal[ts]) || 0;
+      if(!count) return;
+      var d = new Date(Number(ts) * 1000);
+      if(isNaN(d)) return;
+      var y = d.getUTCFullYear();
+      var dayKey = y + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+      if(!byYear[y]) byYear[y] = { submissions: 0, days: {} };
+      byYear[y].submissions += count;
+      byYear[y].days[dayKey] = true;
+      if(earliest === null || y < earliest) earliest = y;
+    });
+    return { byYear: byYear, earliest: earliest };
+  }).catch(function(err){ delete lcCalCache[key]; throw err; });
+  lcCalCache[key] = p;
+  return p;
+}
+function leetcodeYearModel(base, year, cal){
+  var yd = cal.byYear[year] || { submissions: 0, days: {} };
+  var dayKeys = Object.keys(yd.days);
+  var streak = dayKeys.length ? longestStreak(dayKeys) : 0;
+  var ym = yearShell(base, year);
+  ym.summary = [
+    { label: "Submissions in " + year, value: fmt(yd.submissions) },
+    { label: "Active days in " + year, value: fmt(dayKeys.length) },
+    { label: "Longest streak in " + year, value: fmt(streak) + " days" }
+  ];
+  ym.heroStat = { label: "submissions in " + year + " — counted from your public submission calendar (submissions, not unique problems solved)", value: yd.submissions };
+  ym.activity = dayKeys.length ? { streak: streak, activeDays: dayKeys.length } : null;
+  ym.yearChips = [
+    { k: "Active days in " + year, v: fmt(dayKeys.length) },
+    { k: "Longest streak in " + year, v: fmt(streak) + " days" },
+    { k: "Submissions in " + year, v: fmt(yd.submissions) }
+  ];
+  ym.coverage = { covers: [
+      { k: "Included", v: "Submissions per day" }, { k: "Included", v: "Active days & streaks" },
+      { k: "Not available", v: "Unique solved per year" } ],
+    note: "LeetCode publishes per-day submission counts, not per-year solve counts — so " + year + " shows submissions and active days, never an invented solved number." };
+  ym.personality = yearPersonality(ym);
+  ym.dataNote = "Your " + year + " LeetCode Wrapped comes from your public submission calendar: per-day submission counts, aggregated for " + year + ". LeetCode does not publish unique problems solved per year, so past years show submissions and active days — clearly labelled as submissions, never dressed up as solves.";
+  ym.level = yearLevelFor(ym);
+  return ym;
+}
+
+/* ---- Codeforces: timestamped submissions + rating history ---- */
+var cfRawCache = {};
+function cfRawFetch(username){
+  var key = username.toLowerCase();
+  if(cfRawCache[key]) return cfRawCache[key];
+  var base = "https://codeforces.com/api/", enc = encodeURIComponent(username);
+  var p = Promise.all([
+    cfJSON(base + "user.status?handle=" + enc),
+    cfJSON(base + "user.rating?handle=" + enc)
+  ]).then(function(parts){ return { subs: parts[0] || [], ratings: parts[1] || [] }; })
+  .catch(function(err){ delete cfRawCache[key]; throw err; });
+  cfRawCache[key] = p;
+  return p;
+}
+function codeforcesYearModel(base, year, raw){
+  var solvedSet = {}, subs = 0;
+  (raw.subs || []).forEach(function(s){
+    if(!s.creationTimeSeconds || new Date(s.creationTimeSeconds * 1000).getUTCFullYear() !== year) return;
+    subs++;
+    if(s.verdict === "OK" && s.problem) solvedSet[s.problem.contestId + "-" + s.problem.index] = true;
+  });
+  var solved = Object.keys(solvedSet).length;
+  var endTs = Date.UTC(year, 11, 31, 23, 59, 59) / 1000, endRating = null, inYear = [];
+  (raw.ratings || []).forEach(function(r){
+    if(r.ratingUpdateTimeSeconds <= endTs) endRating = r.newRating;
+    if(new Date(r.ratingUpdateTimeSeconds * 1000).getUTCFullYear() === year) inYear.push(r);
+  });
+  var maxInYear = inYear.length ? Math.max.apply(null, inYear.map(function(r){ return r.newRating; })) : null;
+  var ym = yearShell(base, year);
+  ym.summary = [
+    { label: "Problems solved in " + year, value: fmt(solved) },
+    { label: "Submissions in " + year, value: fmt(subs) },
+    { label: "Rated contests in " + year, value: fmt(inYear.length) },
+    { label: "Rating at end of " + year, value: endRating !== null ? fmt(endRating) : "Not rated yet" }
+  ];
+  ym.heroStat = { label: "problems solved in " + year + " (unique accepted problems)", value: solved };
+  ym.cfYearEndRating = endRating || 0;
+  ym.yearChips = [
+    { k: "Submissions in " + year, v: fmt(subs) },
+    { k: "Rated contests in " + year, v: fmt(inYear.length) },
+    { k: "Rating at end of " + year, v: endRating !== null ? fmt(endRating) : "—" }
+  ];
+  if(maxInYear !== null) ym.yearChips.push({ k: "Peak rating in " + year, v: fmt(maxInYear) });
+  ym.coverage = { covers: [
+      { k: "Included", v: "Solved & submissions" }, { k: "Included", v: "Rating history & year-end rating" } ],
+    note: "Every Codeforces record is timestamped, so " + year + " is computed exactly: accepted problems and submissions from that year, and the rating held at the end of it." };
+  ym.personality = yearPersonality(ym);
+  ym.dataNote = "Your " + year + " Codeforces Wrapped is computed from timestamped public records only: every submission (problems solved = unique accepted problems in " + year + ") and every rating change, with the year-end rating taken from the last change on or before 31 Dec " + year + ".";
+  ym.level = yearLevelFor(ym);
+  return ym;
+}
+
+/* ---- Dev.to: ALL articles (every page), filtered by published_at ---- */
+var devtoArtCache = {};
+function devtoAllArticles(username){
+  var key = username.toLowerCase();
+  if(devtoArtCache[key]) return devtoArtCache[key];
+  var all = [];
+  function page(n){
+    return fetchWithTimeout("https://dev.to/api/articles?username=" + encodeURIComponent(username) + "&per_page=100&page=" + n, {}, 20000)
+      .then(function(r){
+        if(r.status === 403 || r.status === 429){ var e = new Error("ratelimit"); e.kind = "ratelimit"; throw e; }
+        return r.ok ? r.json() : [];
+      })
+      .then(function(arts){
+        arts = Array.isArray(arts) ? arts : [];
+        all = all.concat(arts);
+        if(arts.length === 100 && n < 6) return page(n + 1);
+        return all;
+      });
+  }
+  devtoArtCache[key] = page(1);
+  return devtoArtCache[key];
+}
+function devtoYearModel(base, year, articles){
+  var yr = articles.filter(function(a){ return a.published_at && new Date(a.published_at).getUTCFullYear() === year; });
+  var reactions = 0, comments = 0;
+  yr.forEach(function(a){ reactions += a.public_reactions_count || 0; comments += a.comments_count || 0; });
+  var ym = yearShell(base, year);
+  ym.summary = [
+    { label: "Articles published in " + year, value: fmt(yr.length) },
+    { label: "Reactions on " + year + " articles (today)", value: fmt(reactions) },
+    { label: "Comments on " + year + " articles (today)", value: fmt(comments) }
+  ];
+  ym.heroStat = { label: "articles published in " + year, value: yr.length };
+  ym.yearReactions = reactions;
+  ym.yearChips = [
+    { k: "Articles in " + year, v: fmt(yr.length) },
+    { k: "Reactions on them (today)", v: fmt(reactions) },
+    { k: "Comments on them (today)", v: fmt(comments) }
+  ];
+  ym.coverage = { covers: [
+      { k: "Included", v: "Articles published in " + year }, { k: "Included", v: "Their reactions & comments" } ],
+    note: "Publication dates are exact. Reactions and comments are the live totals those " + year + " articles have collected as of today — Dev.to does not publish per-year reaction history, and none is invented." };
+  ym.personality = yearPersonality(ym);
+  ym.dataNote = "Your " + year + " Dev.to Wrapped is built from date-stamped public data only: every article's published_at (" + fmt(articles.length) + " articles fetched across all pages). Reaction and comment counts are the totals those " + year + " articles show today.";
+  ym.level = yearLevelFor(ym);
+  return ym;
+}
+
+/* ---- Stack Overflow: questions/answers counted inside the year ---- */
+function soYearCount(id, type, year){
+  var from = Date.UTC(year, 0, 1) / 1000, to = Date.UTC(year, 11, 31, 23, 59, 59) / 1000;
+  return fetchWithTimeout("https://api.stackexchange.com/2.3/users/" + encodeURIComponent(id) + "/" + type + "?site=stackoverflow&pagesize=1&filter=total&fromdate=" + from + "&todate=" + to, {}, 10000)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j && j.error_id === 502){ var e = new Error("ratelimit"); e.kind = "ratelimit"; throw e; }
+      return (j && typeof j.total === "number") ? j.total : 0;
+    });
+}
+function stackoverflowYearModel(base, year, counts){
+  var ym = yearShell(base, year);
+  ym.summary = [
+    { label: "Questions in " + year, value: fmt(counts.questions) },
+    { label: "Answers in " + year, value: fmt(counts.answers) },
+    { label: "Reputation today (all-time)", value: fmt(base.heroStat.value || 0) }
+  ];
+  ym.heroStat = { label: "questions + answers posted in " + year, value: counts.questions + counts.answers };
+  ym.yearChips = [
+    { k: "Questions in " + year, v: fmt(counts.questions) },
+    { k: "Answers in " + year, v: fmt(counts.answers) }
+  ];
+  ym.coverage = { covers: [
+      { k: "Included", v: "Questions & answers in " + year }, { k: "Not available", v: "Reputation earned per year" } ],
+    note: "The Stack Exchange API counts posts inside a date range exactly, but reputation and badges are all-time totals — per-year reputation is not exposed, so it is not shown for " + year + "." };
+  ym.personality = yearPersonality(ym);
+  ym.dataNote = "Your " + year + " Stack Overflow Wrapped counts questions and answers posted between 1 Jan and 31 Dec " + year + " via the API's date filters. Reputation and badges are all-time totals — the public API does not break them down per year, so no per-year reputation is shown or estimated.";
+  ym.level = yearLevelFor(ym);
+  return ym;
+}
+
+function fetchYearModel(base, year){
+  if(base.platform === "github") return ghAllRepos(base.username).then(function(repos){ return githubYearModel(base, year, repos); });
+  if(base.platform === "gitlab") return glAllProjects(base.username).then(function(projects){ return gitlabYearModel(base, year, projects); });
+  if(base.platform === "leetcode") return lcCalendarFetch(base.username).then(function(cal){ return leetcodeYearModel(base, year, cal); });
+  if(base.platform === "codeforces") return cfRawFetch(base.username).then(function(raw){ return codeforcesYearModel(base, year, raw); });
+  if(base.platform === "devto") return devtoAllArticles(base.username).then(function(arts){ return devtoYearModel(base, year, arts); });
+  if(base.platform === "stackoverflow") return Promise.all([soYearCount(base.username, "questions", year), soYearCount(base.username, "answers", year)])
+    .then(function(c){ return stackoverflowYearModel(base, year, { questions: c[0], answers: c[1] }); });
+  var e = new Error("noyear"); e.kind = "noyear"; return Promise.reject(e);
+}
+
+/* ---- Year slides: same story player, that year's numbers + year labels ---- */
+function buildYearSlides(m){
+  var P = PLATFORMS[m.platform], Y = m.year, slides = [];
+  slides.push({ type: "hero", kicker: "Your " + Y + " in code", theme: 0, big: fmt(m.heroStat.value), unit: "",
+    body: "<strong>" + esc(m.heroStat.label) + ".</strong> This is @" + esc(m.username) + "'s " + Y + " on " + P.label + " — rebuilt only from date-stamped public data." });
+  if(m.activity && m.activity.activeDays){
+    slides.push({ type: "streak", kicker: "Active days in " + Y, theme: 2, big: fmt(m.activity.streak), unit: " day streak",
+      streak: m.activity.streak, activeDays: m.activity.activeDays,
+      body: "<strong>" + fmt(m.activity.activeDays) + " active days in " + Y + ".</strong> Counted day by day from public date-stamped records — showing up is the whole game." });
+  }
+  if(m.languages && m.languages.length){
+    slides.push({ type: "language", kicker: "Top language of " + Y, theme: 3, big: esc(m.languages[0].name), unit: "",
+      body: "<strong>" + m.languages[0].pct + "% of what you created in " + Y + ".</strong> The full " + Y + " language mix is on the poster.",
+      langs: m.languages.slice(0, 4) });
+  }
+  if(m.yearChips && m.yearChips.length){
+    slides.push({ type: "stats", kicker: "The " + Y + " numbers", theme: 4, big: fmt(m.heroStat.value), unit: "",
+      body: "<strong>Your " + Y + " on " + P.label + ", counted from timestamps.</strong> Every figure below is real public data from that year.",
+      chips: m.yearChips });
+  }
+  if(m.topRepo){
+    slides.push({ type: "repo", kicker: "Headline project of " + Y, theme: 5, big: esc(m.topRepo.name), unit: "",
+      body: "<strong>" + fmt(m.topRepo.stars) + " stars (counted today).</strong> Your most-starred " + (m.platform === "gitlab" ? "project" : "repository") + " created in " + Y + "." });
+  }
+  if(m.coverage){
+    slides.push({ type: "coverage", kicker: "Honest coverage", theme: 1, big: "What " + Y + " can prove", unit: "",
+      body: "<strong>Only date-stamped public data made it in.</strong> Anything " + P.label + " cannot prove for " + Y + " is marked not available — never estimated, never extrapolated.",
+      covers: m.coverage.covers, note: m.coverage.note });
+  }
+  var lv = m.level || yearLevelFor(m); m.level = lv;
+  slides.push({ type: "level", kicker: "Level up · " + Y, theme: 1, big: "Level " + lv.level, unit: "",
+    body: "<strong>" + esc(lv.name) + " — " + esc(lv.title) + ".</strong> Your level for " + Y + ", computed from that year's numbers alone.",
+    level: lv });
+  slides.push({ type: "personality", kicker: "Coding personality · " + Y, theme: 6, big: esc(m.personality.name), unit: "", body: esc(m.personality.note),
+    mix: (m.languages || []).slice(0, 3).map(function(l){ return { name: l.name, pct: l.pct }; }) });
+  var sgYear = devSignFor(m);
+  slides.push({ type: "sign", kicker: "Your Dev Sign · " + Y, theme: 5, big: esc(sgYear.name), unit: "", sign: sgYear,
+    body: "<strong>" + sgYear.traits.map(esc).join(" · ") + ".</strong> Lucky language: " + esc(sgYear.lucky) + " · Power stat: " + esc(sgYear.powerLabel) + " " + esc(sgYear.powerValue) + ". Minted from your real " + Y + " stats — same stats, same sign, every visit." });
+  slides.push({ type: "final", kicker: "Your " + Y + " Wrapped is ready", theme: 7, big: "That's a wrap.", unit: "",
+    body: "This " + Y + " poster, story image and ID card are waiting in the panel. Wraps you generate on this site are stored on the global leaderboard — so from " + NEXT_YEAR + " onward, real stored year-over-year comparisons will exist." });
+  return slides;
+}
+
+/* ---- Year switcher: current year first, then every year back to
+   account creation — generated dynamically, never a fixed list, so
+   it auto-extends every January. ---- */
+function yearNoteText(m, y){
+  if(y === CUR_YEAR) return "You're viewing the " + CUR_YEAR + " Wrapped. Pick an earlier year and it is rebuilt live from date-stamped public data only — whatever " + PLATFORMS[m.platform].label + " cannot prove for a past year is left out, never estimated. Wraps generated on this site are stored on the global leaderboard, so from " + NEXT_YEAR + " onward real stored year-over-year comparisons will exist.";
+  return "Showing " + y + " — rebuilt from date-stamped public data only; anything " + PLATFORMS[m.platform].label + " cannot prove for " + y + " is marked not available, never estimated. Wraps generated on this site are stored on the global leaderboard, so from " + NEXT_YEAR + " onward real stored year-over-year comparisons will exist.";
+}
+function renderYearChips(){
+  var list = $("yearList");
+  if(!list) return;
+  var html = "";
+  for(var y = CUR_YEAR; y >= state.yearStart; y--){
+    html += '<button type="button" class="year-chip" data-year="' + y + '" aria-pressed="' + (y === state.activeYear ? "true" : "false") + '">' + y + (y === CUR_YEAR ? " · now" : "") + "</button>";
+  }
+  list.innerHTML = html;
+  list.querySelectorAll(".year-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){ switchYear(parseInt(chip.getAttribute("data-year"), 10)); });
+  });
+}
+function setYearChipsDisabled(on){
+  var list = $("yearList");
+  if(!list) return;
+  list.querySelectorAll(".year-chip").forEach(function(chip){ chip.disabled = !!on; });
+}
+function buildYearSwitch(m){
+  var box = $("yearSwitch"), note = $("yearNote");
+  if(!box) return;
+  box.hidden = false;
+  var start = m.memberSince || CUR_YEAR;
+  if(start > CUR_YEAR || m.isDemo || m.platform === "linkedin") start = CUR_YEAR;
+  state.yearStart = start;
+  renderYearChips();
+  if(note){
+    if(m.platform === "linkedin") note.textContent = "LinkedIn Wrapped is built from numbers you type in for the current year — LinkedIn has no public API, so previous years are not available.";
+    else if(m.isDemo) note.textContent = "Demo data covers the current year only. Generate a real Wrapped to unlock previous years.";
+    else note.textContent = yearNoteText(m, CUR_YEAR);
+  }
+  /* LeetCode models carry no account-creation year — the first year
+     comes from the submission calendar itself. Fetch it once so the
+     switcher can offer every year the calendar actually covers. */
+  if(m.platform === "leetcode" && !m.isDemo){
+    lcCalendarFetch(m.username).then(function(cal){
+      if(state.baseModel !== m) return;
+      if(cal && cal.earliest && cal.earliest < state.yearStart){
+        state.yearStart = cal.earliest;
+        renderYearChips();
+      }
+    }).catch(function(){});
+  }
+}
+function switchYear(y){
+  if(!state.baseModel || y === state.activeYear) return;
+  var prev = state.activeYear, base = state.baseModel, note = $("yearNote");
+  state.activeYear = y;
+  renderYearChips();
+  if(y === CUR_YEAR){
+    if(note) note.textContent = yearNoteText(base, y);
+    renderResults(base, { yearView: true });
+    return;
+  }
+  if(state.yearModels && state.yearModels[y]){
+    if(note) note.textContent = yearNoteText(base, y);
+    renderResults(state.yearModels[y], { yearView: true });
+    return;
+  }
+  setYearChipsDisabled(true);
+  if(note) note.textContent = "Fetching " + y + " from " + PLATFORMS[base.platform].label + " — only date-stamped public data is used…";
+  fetchYearModel(base, y).then(function(ym){
+    state.yearModels = state.yearModels || {};
+    state.yearModels[y] = ym;
+    setYearChipsDisabled(false);
+    if(state.activeYear !== y) return;
+    if(note) note.textContent = yearNoteText(base, y);
+    renderResults(ym, { yearView: true });
+  }).catch(function(){
+    setYearChipsDisabled(false);
+    state.activeYear = prev;
+    renderYearChips();
+    if(note) note.textContent = "Could not load " + y + " from " + PLATFORMS[base.platform].label + " just now — nothing was estimated or filled in. Try again in a moment.";
+    showToast("Previous-year lookup failed — see the note under the year switcher.");
+  });
+}
+/* ================================================================
+   13 · Dev Signs — a zodiac-style mascot sign for every Wrapped.
+   Twelve signs, each with its own SVG glyph, traits, lucky language
+   and power stat. The sign is MINTED deterministically from the
+   user's real stats: an FNV-1a hash of platform + username +
+   personality + top language (all computed from live public data),
+   so the same user, on the same platform, with the same stats gets
+   the same sign on every visit — collectible and shareable, never
+   random, never stored.
+   ================================================================ */
+var DEV_SIGNS = [
+  { name: "The Debugger", color: "#F0937A", lucky: "Rust",
+    traits: ["Reads stack traces like poetry", "Rubber-duck confidant", "Breakpoints everywhere"],
+    powerLabel: "Problems solved", keys: ["Problems solved"],
+    glyph: '<circle cx="24" cy="28" r="9"/><path d="M24 19v18M15.5 24 8 20M15 30l-8 2M17 36l-5 6M32.5 24 40 20M33 30l8 2M31 36l5 6"/><circle cx="24" cy="14" r="4.5"/><path d="M21 10 18 5M27 10l3-5"/>' },
+  { name: "The Shipper", color: "#8FD0F5", lucky: "TypeScript",
+    traits: ["Done beats perfect", "Deploys on Fridays", "Changelog poet"],
+    powerLabel: "Recent commits", keys: ["Recent commits"],
+    glyph: '<path d="M24 4c6 5 9.5 12 9.5 20L24 33 14.5 24C14.5 16 18 9 24 4z"/><circle cx="24" cy="18" r="4"/><path d="M14.5 26 8 34l7-1M33.5 26 40 34l-7-1M20 38c1 2.5 2.3 4 4 6 1.7-2 3-3.5 4-6"/>' },
+  { name: "The Night Owl", color: "#B49AF0", lucky: "Python",
+    traits: ["Peak focus at 2 AM", "Dark mode everything", "Silent refactors"],
+    powerLabel: "Active days", keys: ["Active days"], special: "activedays",
+    glyph: '<path d="M13 10l6 4M35 10l-6 4"/><circle cx="24" cy="25" r="16"/><circle cx="17.5" cy="22" r="4.6"/><circle cx="30.5" cy="22" r="4.6"/><circle cx="17.5" cy="22" r="1.7" fill="#101014"/><circle cx="30.5" cy="22" r="1.7" fill="#101014"/><path d="M24 27.5 21.8 31h4.4z"/><path d="M18 38c2 1.6 4 2.4 6 2.4s4-.8 6-2.4"/>' },
+  { name: "The Architect", color: "#6FC3EC", lucky: "Go",
+    traits: ["Diagrams before code", "Systems thinker", "Names things well"],
+    powerLabel: "Repos & projects built", keys: ["Public repositories", "Public projects"],
+    glyph: '<circle cx="24" cy="12" r="3.6"/><path d="M24 15.6 13 41M24 15.6 35 41"/><path d="M17.5 31h13"/><path d="M8 44h32"/>' },
+  { name: "The Alchemist", color: "#F0B429", lucky: "JavaScript",
+    traits: ["Turns drafts into gold", "Experiment runner", "Reaction magnet"],
+    powerLabel: "Reactions earned", keys: ["Total reactions", "Reactions on"],
+    glyph: '<path d="M20 5h8M22 5v13L12.5 37a3.2 3.2 0 0 0 2.9 4.5h17.2a3.2 3.2 0 0 0 2.9-4.5L26 18V5"/><path d="M16.5 29h15"/><circle cx="21" cy="35" r="1.8" fill="#101014" stroke="none"/><circle cx="27.5" cy="37.5" r="1.3" fill="#101014" stroke="none"/>' },
+  { name: "The Gardener", color: "#8FC496", lucky: "Ruby",
+    traits: ["Tends the backlog", "Small commits, daily", "Prunes dead code"],
+    powerLabel: "Longest streak", keys: [], special: "streak",
+    glyph: '<path d="M24 43V25"/><path d="M24 25c0-8-6-13-15-13 0 9 6 13 15 13z"/><path d="M24 21c0-8 5-12 14-12 0 8-5 12-14 12z"/><path d="M13 43h22"/>' },
+  { name: "The Explorer", color: "#4AA8D8", lucky: "Kotlin",
+    traits: ["New framework every quarter", "Reads the source", "Maps unknown APIs"],
+    powerLabel: "Followers", keys: ["Followers"],
+    glyph: '<circle cx="24" cy="24" r="17"/><path d="M24 9l3.2 11.8L39 24l-11.8 3.2L24 39l-3.2-11.8L9 24l11.8-3.2z"/><circle cx="24" cy="24" r="2.2" fill="#101014" stroke="none"/>' },
+  { name: "The Blacksmith", color: "#E7CD9E", lucky: "C",
+    traits: ["Forged in production", "Fixes it at the root", "Tests like armour"],
+    powerLabel: "Stars forged", keys: ["Stars received"],
+    glyph: '<path d="M8 14h32c0 6-5 9-11 10l-1 5h6v5H14v-5h6l-1-5c-6-1-11-4-11-10z"/><path d="M17 38h14"/>' },
+  { name: "The Sentinel", color: "#2FD35F", lucky: "Java",
+    traits: ["Answers the call", "Guardian of the thread", "First to help"],
+    powerLabel: "Answers posted", keys: ["Answers"],
+    glyph: '<path d="M20 44l1.8-25h4.4L28 44"/><path d="M13 44h22"/><path d="M18.5 19h11v-5h-11z"/><circle cx="24" cy="9.5" r="2.4"/><path d="M14.5 7 8 4.5M33.5 7 40 4.5M14.5 13 7.5 15M33.5 13l7 2"/><path d="M20.8 29h6.4M20.2 36h7.6"/>' },
+  { name: "The Timekeeper", color: "#F6C390", lucky: "Swift",
+    traits: ["In it for the long run", "Consistency over sprints", "Veteran of many deploys"],
+    powerLabel: "Years on the platform", keys: [], special: "years",
+    glyph: '<path d="M14 5h20M14 43h20"/><path d="M17 5v5c0 5 3.5 7.5 7 11 3.5-3.5 7-6 7-11V5"/><path d="M17 43v-5c0-5 3.5-7.5 7-11 3.5 3.5 7 6 7 11v5"/><circle cx="24" cy="24" r="1.6" fill="#101014" stroke="none"/>' },
+  { name: "The Weaver", color: "#D8A7F0", lucky: "Elixir",
+    traits: ["Connects everything", "Polyglot by practice", "Glue-code artist"],
+    powerLabel: "Languages in the mix", keys: [], special: "languages",
+    glyph: '<circle cx="14" cy="9" r="4"/><circle cx="14" cy="39" r="4"/><circle cx="35" cy="24" r="4"/><path d="M14 13v22"/><path d="M14 24h17"/>' },
+  { name: "The Wizard", color: "#FF9CCB", lucky: "Haskell",
+    traits: ["Hard problems, soft voice", "Optimises for fun", "One-liner sorcery"],
+    powerLabel: "Hard problems solved", keys: ["Hard solved"],
+    glyph: '<path d="M8 40 29 19"/><path d="M35 4l1.9 4.6 4.6 1.9-4.6 1.9L35 17l-1.9-4.6-4.6-1.9 4.6-1.9z"/><path d="M41 22l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/><circle cx="11" cy="37" r="2.2"/>' }
+];
+function signSVG(sg, size){
+  return '<svg viewBox="0 0 48 48" width="' + size + '" height="' + size + '" fill="none" stroke="#101014" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + sg.glyph + "</svg>";
+}
+/* The sign's power stat, read from the model's REAL numbers: summary
+   rows first (by label), then activity/member fields, and only then
+   the headline stat as the honest fallback. */
+function signPower(sign, m){
+  function num(v){ var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; }
+  if(sign.special === "streak" && m.activity && m.activity.streak) return { label: sign.powerLabel, value: fmt(m.activity.streak) + " days" };
+  if(sign.special === "languages" && m.languages && m.languages.length) return { label: sign.powerLabel, value: fmt(m.languages.length) };
+  if(sign.special === "years" && m.memberSince) return { label: sign.powerLabel, value: fmt(Math.max(0, (m.year || CUR_YEAR) - m.memberSince)) };
+  var rows = m.summary || [], i, j, n;
+  for(i = 0; i < sign.keys.length; i++){
+    for(j = 0; j < rows.length; j++){
+      if(rows[j].label.indexOf(sign.keys[i]) !== -1){ n = num(rows[j].value); if(n !== null) return { label: sign.powerLabel, value: fmt(n) }; }
+    }
+  }
+  if(sign.special === "activedays" && m.activity && m.activity.activeDays) return { label: sign.powerLabel, value: fmt(m.activity.activeDays) };
+  return { label: m.heroStat.label, value: fmt(m.heroStat.value) };
+}
+function devSignFor(m){
+  if(m.sign) return m.sign;
+  var topLang = (m.languages && m.languages.length) ? m.languages[0].name : "";
+  var seed = m.platform + ":" + String(m.username).toLowerCase() + ":" + (m.personality ? m.personality.name : "") + ":" + (topLang || (m.heroStat ? m.heroStat.label : ""));
+  var sign = DEV_SIGNS[hashStr(seed) % DEV_SIGNS.length];
+  var power = signPower(sign, m);
+  m.sign = { name: sign.name, color: sign.color, glyph: sign.glyph, traits: sign.traits,
+    lucky: topLang || sign.lucky, powerLabel: power.label, powerValue: power.value };
+  return m.sign;
+}
+
 /* ---------------- LinkedIn manual mode (no public API exists) ---------------- */
 function generateLinkedInManual(rawSlug){
   var fields = [ ["Connections", "liConnections"], ["Followers", "liFollowers"], ["Posts published", "liPosts"], ["Profile views", "liViews"], ["Endorsements", "liEndorsements"] ];
@@ -3532,7 +4320,7 @@ function generateLinkedInManual(rawSlug){
 }
 /* ---------------- Instagram share + caption ---------------- */
 function captionText(){
-  return shareText() + "\n\n" + "My Developer Wrapped 2026 — story, poster & ID card, made free from my public stats.\n" + HASHTAGS + " #CodingLife #OpenSource #DevCommunity";
+  return shareText() + "\n\n" + "My Developer Wrapped " + (state.model ? (state.model.year || CUR_YEAR) : CUR_YEAR) + " — story, poster & ID card, made free from my public stats.\n" + HASHTAGS + " #CodingLife #OpenSource #DevCommunity";
 }
 $("shareInstagram").addEventListener("click", function(){
   if(!state.model) return;
@@ -3582,7 +4370,7 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
   /* ticker */
   var ticker = $("tickerTrack");
   if(ticker){
-    var phrase = "<span>WRAPPED 2026 ★</span><span>GITHUB ★</span><span>GITLAB ★</span><span>LEETCODE ★</span><span>CODEFORCES ★</span><span>STACK OVERFLOW ★</span><span>DEV.TO ★</span><span>FREE · NO LOGIN ★</span>";
+    var phrase = "<span>WRAPPED " + CUR_YEAR + " ★</span><span>GITHUB ★</span><span>GITLAB ★</span><span>LEETCODE ★</span><span>CODEFORCES ★</span><span>STACK OVERFLOW ★</span><span>DEV.TO ★</span><span>FREE · NO LOGIN ★</span>";
     ticker.innerHTML = phrase + phrase + phrase + phrase;
   }
   /* examples: real profile photos up front (letter is only the
@@ -3631,35 +4419,128 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
     if(exObs) exObs.observe(exGrid);
     else EXAMPLES.forEach(function(u){ fetchJSON("https://api.github.com/users/" + encodeURIComponent(u)).then(fillExample).catch(function(){}); });
   }
-  /* head-to-head compare (GitHub) */
+  /* head-to-head compare — each side has its OWN platform + username,
+     categories are toggleable chips, every category names a winner and
+     the verdict counts the selected categories only. */
+  var cmpState = { A: null, B: null, cats: [], selected: {} };
+  function cmpNum(v){ var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; }
+  /* Map each platform's summary labels onto shared category keys, so a
+     GitHub "Public repositories" and a GitLab "Public projects" land in
+     the same row, while platform-only stats keep their own row. */
+  function cmpCanonical(label){
+    var L = String(label || "");
+    if(/stars received/i.test(L)) return { key: "stars", label: "Stars received" };
+    if(/public repositories/i.test(L)) return { key: "repos", label: "Repositories" };
+    if(/public projects/i.test(L)) return { key: "repos", label: "Repos & projects" };
+    if(/articles published/i.test(L)) return { key: "articles", label: "Articles published" };
+    if(/problems solved/i.test(L)) return { key: "solved", label: "Problems solved" };
+    if(/^rating$/i.test(L.trim())) return { key: "rating", label: "Rating" };
+    if(/reputation/i.test(L)) return { key: "reputation", label: "Reputation" };
+    if(/followers/i.test(L)) return { key: "followers", label: "Followers" };
+    if(/answers/i.test(L)) return { key: "answers", label: "Answers" };
+    if(/active days/i.test(L)) return { key: "activedays", label: "Active days" };
+    if(/streak/i.test(L)) return { key: "streak", label: "Streak" };
+    if(/reactions/i.test(L)) return { key: "reactions", label: "Reactions" };
+    if(/forks/i.test(L)) return { key: "forks", label: "Forks" };
+    if(/badges/i.test(L)) return { key: "badges", label: "Badges" };
+    if(/commits/i.test(L)) return { key: "commits", label: "Recent commits" };
+    return { key: "raw:" + L, label: L };
+  }
+  function cmpCategories(A, B){
+    var cats = [], byKey = {};
+    function add(cat){ if(!byKey[cat.key]){ byKey[cat.key] = cat; cats.push(cat); } return byKey[cat.key]; }
+    add({ key: "hero", label: "Headline stat", aVal: A.heroStat.value, bVal: B.heroStat.value, aDisp: fmt(A.heroStat.value), bDisp: fmt(B.heroStat.value) });
+    var la = levelFor(A), lb = levelFor(B);
+    add({ key: "level", label: "DevWrapped level", aVal: la.level * 10000000 + la.xp, bVal: lb.level * 10000000 + lb.xp, aDisp: "Level " + la.level + " · " + la.name, bDisp: "Level " + lb.level + " · " + lb.name });
+    function scan(m, side){
+      (m.summary || []).forEach(function(row){
+        var n = cmpNum(row.value);
+        if(n === null) return;
+        var c = cmpCanonical(row.label);
+        var ex = add({ key: c.key, label: c.label, aVal: null, bVal: null, aDisp: "—", bDisp: "—" });
+        if(side === "a" && ex.aVal === null){ ex.aVal = n; ex.aDisp = row.value; }
+        if(side === "b" && ex.bVal === null){ ex.bVal = n; ex.bDisp = row.value; }
+      });
+    }
+    scan(A, "a"); scan(B, "b");
+    /* streak / active days also live on the activity object (LeetCode,
+       GitHub) when the summary doesn't carry them */
+    [["streak", "Best streak", "streak"], ["activedays", "Active days", "activeDays"]].forEach(function(spec){
+      var av = A.activity ? A.activity[spec[2]] : null, bv = B.activity ? B.activity[spec[2]] : null;
+      if(av == null && bv == null) return;
+      var ex = add({ key: spec[0], label: spec[1], aVal: null, bVal: null, aDisp: "—", bDisp: "—" });
+      if(ex.aVal === null && av != null){ ex.aVal = av; ex.aDisp = fmt(av); }
+      if(ex.bVal === null && bv != null){ ex.bVal = bv; ex.bDisp = fmt(bv); }
+    });
+    /* languages count — comparable on every platform that reports a mix */
+    if((A.languages && A.languages.length) || (B.languages && B.languages.length)){
+      var lc = add({ key: "languages", label: "Languages in the mix", aVal: null, bVal: null, aDisp: "—", bDisp: "—" });
+      if(A.languages && A.languages.length){ lc.aVal = A.languages.length; lc.aDisp = fmt(A.languages.length); }
+      if(B.languages && B.languages.length){ lc.bVal = B.languages.length; lc.bDisp = fmt(B.languages.length); }
+    }
+    return cats.filter(function(c){ return c.aVal !== null && c.bVal !== null; });
+  }
+  function renderCompare(){
+    var A = cmpState.A, B = cmpState.B, gridEl = $("compareGrid"), rowEl = $("cmpCatRow");
+    if(!A || !B || !gridEl || !rowEl) return;
+    rowEl.innerHTML = cmpState.cats.map(function(c){
+      return '<button type="button" class="cmp-chip" data-cat="' + esc(c.key) + '" aria-pressed="' + (cmpState.selected[c.key] ? "true" : "false") + '">' + esc(c.label) + "</button>";
+    }).join("");
+    rowEl.querySelectorAll(".cmp-chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        var k = chip.getAttribute("data-cat");
+        cmpState.selected[k] = !cmpState.selected[k];
+        renderCompare();
+      });
+    });
+    var sel = cmpState.cats.filter(function(c){ return cmpState.selected[c.key]; });
+    var head = '<div class="cmp-head"><span class="cmp-user">' + (safeAvatarUrl(A.avatarUrl) ? '<img src="' + esc(safeAvatarUrl(A.avatarUrl)) + '" alt=""/>' : "") + "<span>@" + esc(A.username) + '</span><span class="cmp-plat">' + esc(PLATFORMS[A.platform].label) + '</span></span><span class="vs" style="font-family:var(--font-display)">VS</span><span class="cmp-user r">' + (safeAvatarUrl(B.avatarUrl) ? '<img src="' + esc(safeAvatarUrl(B.avatarUrl)) + '" alt=""/>' : "") + "<span>@" + esc(B.username) + '</span><span class="cmp-plat">' + esc(PLATFORMS[B.platform].label) + "</span></span></div>";
+    if(!sel.length){
+      gridEl.innerHTML = head + '<div class="cmp-verdict">Pick at least one category above to see the head-to-head.</div>';
+      gridEl.hidden = false;
+      return;
+    }
+    var winsA = 0, winsB = 0;
+    var rows = sel.map(function(c){
+      var win = "";
+      if(c.aVal !== c.bVal) win = c.aVal > c.bVal ? "a" : "b";
+      if(win === "a") winsA++; else if(win === "b") winsB++;
+      return '<div class="cmp-row"><span class="cmp-val' + (win === "a" ? " win" : "") + '">' + esc(c.aDisp) + '</span><span class="cmp-lab">' + esc(c.label) + (win === "" ? " · tie" : "") + '</span><span class="cmp-val r' + (win === "b" ? " win" : "") + '">' + esc(c.bDisp) + "</span></div>";
+    }).join("");
+    var verdict = winsA === winsB
+      ? "Dead heat — " + winsA + " categor" + (winsA === 1 ? "y" : "ies") + " each across " + sel.length + " compared. Toggle categories for a rematch."
+      : "@" + (winsA > winsB ? A.username : B.username) + " (" + PLATFORMS[(winsA > winsB ? A : B).platform].label + ") takes it — " + Math.max(winsA, winsB) + " of " + sel.length + " categories.";
+    gridEl.innerHTML = head + rows + '<div class="cmp-verdict">' + esc(verdict) + "</div>";
+    gridEl.hidden = false;
+  }
   var cmpForm = $("compareForm");
   if(cmpForm) cmpForm.addEventListener("submit", function(e){
     e.preventDefault();
-    var a = cleanUsername($("cmpA").value, "github"), b = cleanUsername($("cmpB").value, "github");
-    var status = $("compareStatus"), gridEl = $("compareGrid");
-    if(!a || !b){ status.textContent = "Type two GitHub usernames to compare."; return; }
-    status.textContent = "Fetching @" + a + " and @" + b + " live…";
-    function get(u){
-      var hit = cacheGet("github:" + u.toLowerCase());
+    var pa = $("cmpPlatA").value, pb = $("cmpPlatB").value;
+    var a = cleanUsername($("cmpA").value, pa), b = cleanUsername($("cmpB").value, pb);
+    var status = $("compareStatus"), gridEl = $("compareGrid"), catsEl = $("cmpCats");
+    if(!a || !b){ status.textContent = "Type a username for both sides — each side picks its own platform and its own username."; return; }
+    status.textContent = "Fetching Side A (@" + a + " · " + PLATFORMS[pa].label + ") and Side B (@" + b + " · " + PLATFORMS[pb].label + ") live…";
+    function get(p, u){
+      var hit = cacheGet(p + ":" + u.toLowerCase());
       if(hit) return Promise.resolve(hit);
-      return fetchGitHub(u).then(function(m){ cacheSet("github:" + u.toLowerCase(), m); return m; });
+      return FETCHERS[p](u).then(function(m){ cacheSet(p + ":" + u.toLowerCase(), m); return m; });
     }
-    Promise.all([get(a), get(b)]).then(function(models){
-      var A = models[0], B = models[1];
-      function num(v){ var n = parseFloat(String(v).replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; }
-      var rows = A.summary.map(function(s, i){
-        var bv = B.summary[i] ? B.summary[i].value : "—";
-        var na = num(s.value), nb = num(bv), win = "";
-        if(na !== null && nb !== null && na !== nb) win = na > nb ? "a" : "b";
-        return '<div class="cmp-row"><span class="cmp-val' + (win === "a" ? " win" : "") + '">' + esc(s.value) + '</span><span class="cmp-lab">' + esc(s.label) + '</span><span class="cmp-val r' + (win === "b" ? " win" : "") + '">' + esc(bv) + "</span></div>";
-      }).join("");
-      gridEl.innerHTML = '<div class="cmp-head"><span class="cmp-user">' + (safeAvatarUrl(A.avatarUrl) ? '<img src="' + esc(safeAvatarUrl(A.avatarUrl)) + '" alt=""/>' : "") + "@" + esc(A.username) + '</span><span class="vs" style="font-family:var(--font-display)">VS</span><span class="cmp-user r">' + (safeAvatarUrl(B.avatarUrl) ? '<img src="' + esc(safeAvatarUrl(B.avatarUrl)) + '" alt=""/>' : "") + "@" + esc(B.username) + "</span></div>" + rows;
-      gridEl.hidden = false;
-      status.textContent = "Live from GitHub — the lime tile wins each row.";
+    Promise.all([get(pa, a), get(pb, b)]).then(function(models){
+      cmpState.A = models[0]; cmpState.B = models[1];
+      cmpState.cats = cmpCategories(models[0], models[1]);
+      cmpState.selected = {};
+      cmpState.cats.forEach(function(c){ cmpState.selected[c.key] = true; });
+      if(catsEl) catsEl.hidden = false;
+      status.textContent = "Live on both sides — " + cmpState.cats.length + " categories can be compared head-to-head. Toggle categories to change the verdict.";
+      renderCompare();
       gridEl.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
     }).catch(function(err){
-      status.textContent = err && err.kind === "notfound" ? "One of those usernames was not found on GitHub." : "Could not reach GitHub — check your connection and try again.";
+      status.textContent = err && err.kind === "notfound"
+        ? "One of those usernames was not found on the platform picked for its side — check the Side A / Side B labels and try again."
+        : "A lookup failed — check your connection and try again. Nothing was estimated.";
       gridEl.hidden = true;
+      if(catsEl) catsEl.hidden = true;
     });
   });
   /* scroll reveals with stagger */
