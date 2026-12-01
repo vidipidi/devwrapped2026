@@ -43,6 +43,7 @@
 <link rel="preconnect" href="https://api.github.com"/>
 <link rel="preconnect" href="https://gitlab.com"/>
 <link rel="preconnect" href="https://leetcode.com"/>
+<link rel="dns-prefetch" href="https://alfa-leetcode-api.onrender.com"/>
 <link rel="dns-prefetch" href="https://avatars.githubusercontent.com"/>
 <link rel="dns-prefetch" href="https://secure.gravatar.com"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -1898,7 +1899,7 @@ body{overflow-x:hidden;overflow-x:clip}
     </details>
     <details>
       <summary>Why does LeetCode sometimes fail?</summary>
-      <p>Your username is sent only to leetcode.com — to no other third party. Some browsers and regions block that direct cross-origin call; when that happens the lookup fails with that exact error, never invented numbers (try again, or a different browser or network). If LeetCode rate-limits (HTTP 429), you'll see that exact message instead. Successful lookups are cached in your browser for 24 hours.</p>
+      <p>Your LeetCode username is sent to leetcode.com; if your browser blocks that, it is sent to the public alfa-leetcode-api relay (alfa-leetcode-api.onrender.com) as a fallback. Nothing else is sent. Some browsers and regions block the direct cross-origin call to leetcode.com — that is exactly when the relay fallback kicks in, so most blocked lookups still succeed with real numbers. The relay is a public service that can be slow to wake up (up to ~30 seconds) and can rate-limit; if the relay rate-limits, you'll see a message saying so (try again in about an hour). Only if both the direct call and the relay fail do you get an honest error — numbers are never invented. Successful lookups are cached in your browser for 24 hours.</p>
     </details>
     <details>
       <summary>What are the story games, challenges and paper planes?</summary>
@@ -2063,7 +2064,7 @@ var DEVWRAPPED_DATA = {
   platforms: {
     github:        { label: "GitHub",         badge: "GH", note: "GitHub · public profile — fetched live from the GitHub API. No login needed.", placeholder: "your GitHub username" },
     gitlab:        { label: "GitLab",         badge: "GL", note: "GitLab · public profile — fetched live from the GitLab API. No login needed.", placeholder: "your GitLab username" },
-    leetcode:      { label: "LeetCode",       badge: "LC", note: "LeetCode · public profile — fetched live from LeetCode. No login needed.", placeholder: "your LeetCode username" },
+    leetcode:      { label: "LeetCode",       badge: "LC", note: "LeetCode · public profile — fetched live from LeetCode directly, or via the alfa-leetcode-api relay if your browser blocks the direct call. No login needed.", placeholder: "your LeetCode username" },
     codeforces:    { label: "Codeforces",     badge: "CF", note: "Codeforces · public handle — rating, contests and solved problems, fetched live.", placeholder: "your Codeforces handle" },
     stackoverflow: { label: "Stack Overflow", badge: "SO", note: "Stack Overflow · numeric user ID or a pasted profile URL — reputation and badges, fetched live.", placeholder: "user ID or profile URL" },
     devto:         { label: "Dev.to",         badge: "DV", note: "Dev.to · public username — articles, reactions and comments, fetched live.", placeholder: "your Dev.to username" },
@@ -2216,6 +2217,15 @@ function apiError(kind, platformLabel){
      message instead of a generic failure. */
   if(kind === "ratelimit" && platformLabel === "LeetCode"){
     return "<strong>LeetCode rate-limited this request</strong> — try again in a few minutes, or wrap a GitHub profile. No numbers were invented.";
+  }
+  /* Relay fallback rate-limit (HTTP 429 from alfa-leetcode-api):
+     its own specific, honest message — the relay's window is ~1h. */
+  if(kind === "lcrelayratelimit"){
+    return "<strong>LeetCode relay rate-limited this request</strong> — the direct call to leetcode.com was blocked in this browser, and the public alfa-leetcode-api relay (alfa-leetcode-api.onrender.com) is rate-limited right now. Try again in about an hour, or try the direct call from a different browser or network. No numbers were invented.";
+  }
+  /* LeetCode blocked error: BOTH paths were tried — direct and relay. */
+  if(kind === "cors" && platformLabel === "LeetCode"){
+    return "<strong>LeetCode could not be reached from this browser.</strong> The direct call to leetcode.com was blocked, and the alfa-leetcode-api relay fallback could not be reached either. Try once more, or a different browser or network — or wrap a GitHub / GitLab profile instead. No numbers were invented.";
   }
   var map = {
     notfound: "<strong>That username was not found on " + platformLabel + ".</strong> Check the spelling — and make sure the profile is public.",
@@ -2493,20 +2503,28 @@ function fetchGitLab(username, signal){
   });
 }
 
-/* LeetCode — public data, unauthenticated, DIRECT ONLY: the
-   username goes to leetcode.com's own GraphQL endpoint and to no
-   other host. (A third-party relay fallback was restored in
-   cycle-4 and then removed again on security review: a viewer's
-   lookup must never be sent to a relay the user did not name.
-   It can only return with the user's explicit go-ahead naming
-   the relay, or via a governed server action.) Some browsers
-   and regions block the direct cross-origin call; when that
-   happens the lookup fails honestly with the blocked error —
-   numbers are never invented. A GraphQL 429 (rate limit) and a
-   GraphQL "user not found" surface with their specific messages.
-   Successful results are cached in localStorage for 24h, so a
-   repeat lookup for the same username never re-hits LeetCode
-   again that day. */
+/* LeetCode — public data, unauthenticated. Order of attempts:
+   1) DIRECT: leetcode.com's own GraphQL endpoint.
+   2) FALLBACK (only when the direct call is blocked / CORS /
+      network / timeout / rate-limited): the public
+      alfa-leetcode-api relay at alfa-leetcode-api.onrender.com.
+      The relay was removed in an earlier security pass because a
+      viewer's lookup must never be sent to a relay the user did
+      not name; the site owner then named this relay himself
+      (2026-12-01: "Use alfa-leetcode-api.onrender.com as LeetCode
+      fallback"), which is the explicit go-ahead that restores it.
+      Disclosure (FAQ + platform note + error copy): "Your
+      LeetCode username is sent to leetcode.com; if your browser
+      blocks that, it is sent to the public alfa-leetcode-api
+      relay (alfa-leetcode-api.onrender.com) as a fallback.
+      Nothing else is sent."
+   A GraphQL "user not found" is authoritative and is NEVER
+   relayed. The relay gets a 30s timeout (Render cold start) and
+   one retry; a relay HTTP 429 surfaces as "relay rate-limited,
+   try in ~1h". An honest error shows only if BOTH paths fail —
+   numbers are never invented. Successful results are cached in
+   localStorage for 24h, so a repeat lookup for the same username
+   never re-hits LeetCode (or the relay) again that day. */
 var LC_QUERY = "query getUser($username: String!) { matchedUser(username: $username) { username profile { ranking userAvatar realName } submitStats { acSubmissionNum { difficulty count submissions } } userCalendar { streak totalActiveDays } } }";
 function lcModelFromGraphQL(json){
   var mu = json && json.data && json.data.matchedUser;
@@ -2566,33 +2584,178 @@ function lcCacheGet(username){
 function lcCacheSet(username, model){
   try { localStorage.setItem(LC_CACHE_PREFIX + String(username).toLowerCase(), JSON.stringify({ at: Date.now(), model: model })); } catch(e){}
 }
+/* --- LeetCode relay fallback (alfa-leetcode-api) ---
+   Owner-named relay: https://alfa-leetcode-api.onrender.com
+   Endpoints used: /{username} for solved counts,
+   /{username}/solvedProblem if the root payload carries no solved
+   data, /userProfile/{username} for ranking / avatar / real name,
+   /{username}/calendar for streak / active days. Every field is
+   mapped only when the relay actually returned it — missing
+   fields stay missing (shown as "—" / Unranked / no activity),
+   never invented. Relay responses vary by deployment, so the
+   mapper probes every documented field name. */
+var LC_RELAY_BASE = "https://alfa-leetcode-api.onrender.com";
+var LC_RELAY_NOTE = "Live from LeetCode's public data just now, via the public alfa-leetcode-api relay (alfa-leetcode-api.onrender.com) — the direct leetcode.com call was blocked in this browser, so the relay fallback fetched it: solve counts, ranking, submission streak and active days for this public profile, with any field the relay did not return left out, never invented.";
+function lcRelayError(kind){ var e = new Error(kind); e.kind = kind; return e; }
+function lcNum(v){ if(v === null || v === undefined || v === "") return null; var n = Number(v); return isNaN(n) ? null : n; }
+function lcFirstNum(list){ for(var i = 0; i < list.length; i++){ var n = lcNum(list[i]); if(n !== null) return n; } return null; }
+function lcRelayGet(path, ms){
+  return fetchWithTimeout(LC_RELAY_BASE + path, { headers: { "Accept": "application/json" } }, ms || 30000).then(function(res){
+    if(res.status === 404) throw lcRelayError("notfound");
+    if(res.status === 429) throw lcRelayError("lcrelayratelimit");
+    if(!res.ok) throw lcRelayError("network");
+    return res.json();
+  });
+}
+function lcRelayGetRetry(path){
+  /* 30s per attempt (Render cold start can be slow), retried once
+     on transient failures only — 404 and 429 are definitive. */
+  return lcRelayGet(path, 30000).catch(function(err){
+    if(err && (err.kind === "notfound" || err.kind === "lcrelayratelimit")) throw err;
+    return lcRelayGet(path, 30000);
+  });
+}
+function lcModelFromRelay(main, profile, calJson, username){
+  main = main || {}; profile = profile || {}; calJson = calJson || {};
+  var mu = (main.matchedUser) || (main.user) || {};
+  var mProf = mu.profile || main.profile || {};
+  var byDiff = {};
+  var rows = null;
+  if(Array.isArray(main.acSubmissionNum)) rows = main.acSubmissionNum;
+  else if(main.submitStats && Array.isArray(main.submitStats.acSubmissionNum)) rows = main.submitStats.acSubmissionNum;
+  else if(mu.submitStats && Array.isArray(mu.submitStats.acSubmissionNum)) rows = mu.submitStats.acSubmissionNum;
+  if(rows) rows.forEach(function(r){ if(r && r.difficulty) byDiff[r.difficulty] = lcNum(r.count); });
+  var easy = lcFirstNum([main.easySolved, main.easy, byDiff.Easy, profile.easySolved, mu.easySolved]);
+  var med  = lcFirstNum([main.mediumSolved, main.medium, byDiff.Medium, profile.mediumSolved, mu.mediumSolved]);
+  var hard = lcFirstNum([main.hardSolved, main.hard, byDiff.Hard, profile.hardSolved, mu.hardSolved]);
+  var total = lcFirstNum([main.totalSolved, main.solvedProblem, main.solved, main.total, byDiff.All, mu.totalSolved]);
+  if(total === null && easy !== null && med !== null && hard !== null) total = easy + med + hard; /* sum of the relay's own real split */
+  if(total === null) return null; /* relay published no solved data at all */
+  var rawRank = lcFirstNum([main.ranking, main.rank, profile.ranking, profile.rank, mProf.ranking, calJson.ranking]);
+  var ranking = (rawRank && rawRank < 5000000 && total > 0) ? rawRank : null; /* sentinel / zero-solve => unranked, same rule as GraphQL */
+  var streak = lcFirstNum([main.streak, calJson.streak, (main.userCalendar || {}).streak, (calJson.userCalendar || {}).streak, mu.streak]);
+  var activeDays = lcFirstNum([main.totalActiveDays, calJson.totalActiveDays, (main.userCalendar || {}).totalActiveDays, (calJson.userCalendar || {}).totalActiveDays, mu.totalActiveDays]);
+  var calRaw = main.submissionCalendar || calJson.submissionCalendar || (main.userCalendar || {}).submissionCalendar || (calJson.userCalendar || {}).submissionCalendar || null;
+  if(calRaw && (streak === null || activeDays === null)){
+    try {
+      var calObj = (typeof calRaw === "string") ? JSON.parse(calRaw) : calRaw;
+      var dayKeys = Object.keys(calObj).filter(function(ts){ return Number(calObj[ts]) > 0; }).map(function(ts){
+        var d = new Date(Number(ts) * 1000);
+        return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+      });
+      if(activeDays === null && dayKeys.length) activeDays = dayKeys.length;
+      if(streak === null && dayKeys.length) streak = longestStreak(dayKeys);
+    } catch(e){ /* unparseable calendar: leave the fields missing */ }
+  }
+  var avatar = main.avatar || main.userAvatar || profile.avatar || profile.userAvatar || mProf.userAvatar || "";
+  var realName = main.name || main.realName || profile.name || profile.realName || mProf.realName || "";
+  var uname = main.username || profile.username || mu.username || username;
+  return {
+    platform: "leetcode", username: uname, displayName: realName || uname,
+    avatarUrl: avatar, location: "", memberSince: null,
+    summary: [
+      { label: "Problems solved", value: fmt(total) },
+      { label: "Easy solved", value: easy === null ? "—" : fmt(easy) },
+      { label: "Medium solved", value: med === null ? "—" : fmt(med) },
+      { label: "Hard solved", value: hard === null ? "—" : fmt(hard) },
+      { label: "Global ranking", value: ranking ? lcRankTier(ranking) : "Unranked" }
+    ],
+    languages: [],
+    lcSplit: (easy !== null && med !== null && hard !== null) ? { easy: easy, medium: med, hard: hard } : null,
+    ranking: ranking, acceptanceRate: null,
+    topRepo: null,
+    personality: { name: (hard || 0) >= 50 ? "Hard-Mode Grinder" : (total >= 300 ? "Problem Machine" : "Steady Solver"),
+      note: hard !== null ? (hard + " Hard problems solved. On LeetCode, that number does the talking.") : (fmt(total) + " problems solved. On LeetCode, that number does the talking.") },
+    heroStat: { label: "problems solved on LeetCode", value: total },
+    activity: (streak !== null || activeDays !== null) ? { streak: streak || 0, activeDays: activeDays || 0 } : null,
+    lcSource: "relay",
+    dataNote: LC_RELAY_NOTE
+  };
+}
+function lcRelayFetch(username){
+  var enc = encodeURIComponent(username);
+  var relayRateLimited = false;
+  /* Root payload first; a relay 404 here is not yet "user not
+     found" — sub-endpoints get the deciding vote below. */
+  return lcRelayGetRetry("/" + enc).catch(function(err){
+    if(err && err.kind === "notfound") return null;
+    throw err;
+  }).then(function(main){
+    var hasSolved = !!(main && (lcNum(main.totalSolved) !== null || lcNum(main.solvedProblem) !== null || lcNum(main.easySolved) !== null || lcNum(main.mediumSolved) !== null || Array.isArray(main.acSubmissionNum) || (main.submitStats && Array.isArray(main.submitStats.acSubmissionNum)) || (main.data && main.data.matchedUser) || (main.matchedUser && main.matchedUser.submitStats)));
+    var solvedP = hasSolved ? Promise.resolve(main) : lcRelayGetRetry("/" + enc + "/solvedProblem").then(function(sp){
+      if(sp && typeof sp === "object"){
+        var merged = {};
+        Object.keys(sp).forEach(function(k){ merged[k] = sp[k]; });
+        if(main) Object.keys(main).forEach(function(k){ merged[k] = main[k]; }); /* root payload wins */
+        return merged;
+      }
+      return main;
+    }).catch(function(){ return main; });
+    return solvedP.then(function(mergedMain){
+      var needProfile = !mergedMain || lcNum(mergedMain.ranking) === null || !(mergedMain.avatar || mergedMain.userAvatar || mergedMain.name || mergedMain.realName);
+      var profileP = needProfile ? lcRelayGet("/userProfile/" + enc, 30000).catch(function(e){ if(e && e.kind === "lcrelayratelimit") relayRateLimited = true; return null; }) : Promise.resolve(null);
+      return profileP.then(function(profile){
+        var needCal = !mergedMain || (lcNum(mergedMain.streak) === null && lcNum(mergedMain.totalActiveDays) === null && !mergedMain.submissionCalendar && !(mergedMain.userCalendar && mergedMain.userCalendar.submissionCalendar));
+        var calP = needCal ? lcRelayGet("/" + enc + "/calendar", 30000).catch(function(){ return null; }) : Promise.resolve(null);
+        return calP.then(function(calJson){
+          if(mergedMain && mergedMain.data && mergedMain.data.matchedUser){
+            var gm = lcModelFromGraphQL(mergedMain); /* relay proxied a GraphQL-shaped payload */
+            if(gm){ gm.lcSource = "relay"; gm.dataNote = LC_RELAY_NOTE; if(!gm.avatarUrl && profile) gm.avatarUrl = profile.avatar || profile.userAvatar || ""; return gm; }
+          }
+          var model = lcModelFromRelay(mergedMain, profile, calJson, username);
+          if(!model){
+            if(relayRateLimited) throw lcRelayError("lcrelayratelimit");
+            if(!profile) throw lcRelayError("notfound"); /* root, solved and profile all empty: no such user */
+            throw lcRelayError("network"); /* profile exists but the relay published no solved stats */
+          }
+          return model;
+        });
+      });
+    });
+  });
+}
 function fetchLeetCode(username, signal, onSlow){
   /* 24h localStorage cache first: a repeat lookup never re-hits
-     LeetCode, so it can never trip a rate limit a second time. */
+     LeetCode (or the relay), so it can never trip a rate limit a
+     second time. */
   var cachedModel = lcCacheGet(username);
   if(cachedModel) return Promise.resolve(cachedModel);
   /* If nothing has come back after 3s, tell the UI it is still fetching. */
   var slowTimer = setTimeout(function(){ if(onSlow) onSlow(); }, 3000);
   /* Path 1 — direct GraphQL POST to leetcode.com. */
-  return fetchWithTimeout("https://leetcode.com/graphql", {
+  var direct = fetchWithTimeout("https://leetcode.com/graphql", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ query: LC_QUERY, variables: { username: username } })
   }, 12000).then(lcCheckStatus).then(function(json){
-    clearTimeout(slowTimer);
     var model = lcModelFromGraphQL(json);
     if(!model){ var e = new Error("notfound"); e.kind = "notfound"; throw e; }
+    return model;
+  });
+  return direct.then(function(model){
+    clearTimeout(slowTimer);
     lcCacheSet(username, model); /* success only — errors are never cached */
     return model;
   }).catch(function(err){
-    clearTimeout(slowTimer);
-    /* Direct only: a real 429 keeps its specific message and a real
-       "no such user" stays not-found; a blocked / unreachable direct
-       call surfaces as the honest "cors" error. Nothing is retried
-       through any third party. */
-    if(err && err.kind) throw err;
-    if(err && err.name === "AbortError") throw err;
-    var e = new Error("cors"); e.kind = "cors"; throw e;
+    /* A GraphQL "user not found" is authoritative: the profile does
+       not exist, so the relay is never consulted for it. */
+    if(err && err.kind === "notfound"){ clearTimeout(slowTimer); throw err; }
+    /* Path 2 — owner-named relay fallback: the direct call was
+       blocked / CORS / network / timed out / rate-limited. */
+    return lcRelayFetch(username).then(function(model){
+      clearTimeout(slowTimer);
+      lcCacheSet(username, model); /* success only — errors are never cached */
+      return model;
+    }).catch(function(relayErr){
+      clearTimeout(slowTimer);
+      /* Honest error only now that BOTH paths have failed: a relay
+         429 keeps its specific message, a relay not-found stays
+         not-found, a direct 429 keeps its message; anything else
+         is the blocked/unreachable error. Nothing is invented. */
+      if(relayErr && relayErr.kind) throw relayErr;
+      if(err && err.kind) throw err;
+      var e = new Error("cors"); e.kind = "cors"; throw e;
+    });
   });
 }
 var FETCHERS = { github: fetchGitHub, gitlab: fetchGitLab, leetcode: fetchLeetCode };
@@ -3635,7 +3798,7 @@ function generate(username, platform, isDemoClick){
   var onSlow = function(){
     statusEl.dataset.slow = "1";
     if(stepP) stepP.textContent = platform === "leetcode"
-      ? "Still waiting… LeetCode's direct API can be slow, and some browsers block it outright — if it is blocked you'll get that exact error, never made-up numbers."
+      ? "Still waiting… LeetCode can be slow, and if the direct call is blocked the alfa-leetcode-api relay fallback kicks in — the relay can take up to ~30 seconds to wake up. Hang tight; real numbers only, never made-up ones."
       : "Still waiting on " + PLATFORMS[platform].label + "… it is taking a little longer than usual. Hang tight — your real numbers are on their way.";
   };
   FETCHERS[platform](username, ctrl ? ctrl.signal : undefined, onSlow).then(function(model){
@@ -5072,6 +5235,24 @@ function gitlabYearModel(base, year, projects){
 /* ---- LeetCode: the public submissionCalendar, aggregated per year ---- */
 var LC_CAL_QUERY = "query userCal($username: String!) { matchedUser(username: $username) { userCalendar { submissionCalendar } } }";
 var lcCalCache = {};
+function lcParseCalendarRaw(raw){
+  var cal = {};
+  if(raw){ try { cal = (typeof raw === "string") ? JSON.parse(raw) : raw; } catch(e){ cal = {}; } }
+  var byYear = {}, earliest = null;
+  Object.keys(cal).forEach(function(ts){
+    var count = Number(cal[ts]) || 0;
+    if(!count) return;
+    var d = new Date(Number(ts) * 1000);
+    if(isNaN(d)) return;
+    var y = d.getUTCFullYear();
+    var dayKey = y + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+    if(!byYear[y]) byYear[y] = { submissions: 0, days: {} };
+    byYear[y].submissions += count;
+    byYear[y].days[dayKey] = true;
+    if(earliest === null || y < earliest) earliest = y;
+  });
+  return { byYear: byYear, earliest: earliest };
+}
 function lcCalendarFetch(username){
   var key = username.toLowerCase();
   if(lcCalCache[key]) return lcCalCache[key];
@@ -5082,27 +5263,20 @@ function lcCalendarFetch(username){
   }, 12000).then(lcCheckStatus).then(function(json){
     var mu = json && json.data && json.data.matchedUser;
     var raw = mu && mu.userCalendar && mu.userCalendar.submissionCalendar;
-    var cal = {};
-    if(raw){ try { cal = JSON.parse(raw); } catch(e){ cal = {}; } }
-    var byYear = {}, earliest = null;
-    Object.keys(cal).forEach(function(ts){
-      var count = Number(cal[ts]) || 0;
-      if(!count) return;
-      var d = new Date(Number(ts) * 1000);
-      if(isNaN(d)) return;
-      var y = d.getUTCFullYear();
-      var dayKey = y + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
-      if(!byYear[y]) byYear[y] = { submissions: 0, days: {} };
-      byYear[y].submissions += count;
-      byYear[y].days[dayKey] = true;
-      if(earliest === null || y < earliest) earliest = y;
-    });
-    return { byYear: byYear, earliest: earliest };
+    return lcParseCalendarRaw(raw);
   }).catch(function(err){
-    /* Direct only, same rule as the main lookup: any failure —
-       blocked, rate-limited, not found — drops the cached promise
-       and surfaces honestly. No third-party retry. */
-    delete lcCalCache[key]; throw err;
+    /* Same order as the main lookup: a GraphQL not-found is
+       authoritative; any other direct failure falls back to the
+       owner-named alfa-leetcode-api relay's calendar endpoint.
+       Only if the relay also fails does the error surface. */
+    if(err && err.kind === "notfound"){ delete lcCalCache[key]; throw err; }
+    return lcRelayGet("/" + encodeURIComponent(username) + "/calendar", 30000).then(function(cj){
+      var raw = cj && (cj.submissionCalendar || (cj.userCalendar && cj.userCalendar.submissionCalendar));
+      if(!raw) throw err;
+      return lcParseCalendarRaw(raw);
+    }).catch(function(){
+      delete lcCalCache[key]; throw err;
+    });
   });
   lcCalCache[key] = p;
   return p;
