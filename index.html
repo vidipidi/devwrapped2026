@@ -1342,6 +1342,19 @@ body{overflow-x:hidden;overflow-x:clip}
   .ba-wrap{height:238px}
 }
 
+/* ============================================================
+   v10 — cycle-4 fixes (2026-12-01): org suppression chrome,
+   unmissable canvas confetti.
+   ============================================================ */
+/* Confetti renders on ONE full-viewport canvas above every overlay
+   (sheet 120 · modal 150 · plane 200 · toast 500) so a burst can
+   never hide behind the story, a sheet or a modal again. */
+#dwConfettiCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none}
+/* Org Wrapped: person-only blocks are removed from layout entirely
+   (not just emptied) so no LVL / sign / personality shell lingers. */
+.org-hidden{display:none!important}
+.org-note{border:2.5px solid var(--line);border-radius:14px;background:var(--mustard-soft);color:var(--ink);padding:12px 14px;font-weight:700;font-size:15px;line-height:1.5;margin-top:14px}
+.org-note small{display:block;font-weight:600;color:var(--ink-soft);margin-top:3px}
 
 </style>
 
@@ -1885,7 +1898,7 @@ body{overflow-x:hidden;overflow-x:clip}
     </details>
     <details>
       <summary>Why does LeetCode sometimes fail?</summary>
-      <p>LeetCode is called directly (your username goes only to leetcode.com). Some browsers/regions block that call, and LeetCode rate-limits at times — you'll see that exact error, never invented numbers. Successful lookups are cached in your browser for 24 hours.</p>
+      <p>Your username is sent only to leetcode.com — to no other third party. Some browsers and regions block that direct cross-origin call; when that happens the lookup fails with that exact error, never invented numbers (try again, or a different browser or network). If LeetCode rate-limits (HTTP 429), you'll see that exact message instead. Successful lookups are cached in your browser for 24 hours.</p>
     </details>
     <details>
       <summary>What are the story games, challenges and paper planes?</summary>
@@ -2209,7 +2222,7 @@ function apiError(kind, platformLabel){
     ratelimit: "<strong>" + platformLabel + "'s free API limit is busy right now.</strong> It is a shared public quota and resets on its own. Wait a minute and try again.",
     lcratelimit: "<strong>LeetCode rate-limited this request</strong> — try again in a few minutes, or wrap a GitHub profile. No numbers were invented.",
     network: "<strong>Could not reach " + platformLabel + ".</strong> Check your connection and try again. No numbers were generated — we never invent stats.",
-    cors: "<strong>" + platformLabel + " blocked this browser request.</strong> LeetCode sometimes refuses direct browser calls depending on region and browser. Try again, or wrap a GitHub / GitLab profile instead. No numbers were invented.",
+    cors: "<strong>" + platformLabel + " could not be reached from this browser.</strong> Some browsers and regions block the direct cross-origin call to the platform's API. Try once more, or a different browser or network — or wrap a GitHub / GitLab profile instead. No numbers were invented.",
     empty: "<strong>That profile exists but has no public data to wrap yet.</strong> Public repositories, projects or solved problems are needed to build a Wrapped."
   };
   return map[kind] || map.network;
@@ -2389,7 +2402,13 @@ function fetchGitHub(username, signal){
       languages: languages,
       milestones: milestones,
       topRepo: topRepo ? { name: topRepo.name, stars: topRepo.stargazers_count || 0 } : null,
-      personality: personalityFromHours(hours) || { name: "Steady Shipper", note: "Not enough recent public activity to read your hours — your repos still tell a story." },
+      /* Cycle-4 #1: an Organization account has no person to read —
+         its personality slot carries the org marker only, and every
+         person surface (level / Dev Sign / ID card / share text) is
+         suppressed downstream on m.isOrg. */
+      personality: user.type === "Organization"
+        ? { name: "Organization", note: "This is an organization account, not a person — so this is an Org Wrapped: repositories, stars and languages only, no personality, level, Dev Sign or ID card." }
+        : (personalityFromHours(hours) || { name: "Steady Shipper", note: "Not enough recent public activity to read your hours — your repos still tell a story." }),
       isOrg: user.type === "Organization",
       repoCoverage: { fetched: allRepos.length, total: totalRepos, complete: reposComplete },
       heroStat: { label: reposComplete ? "stars received across your public repos" : "stars received across your " + fmt(allRepos.length) + " most recent public repos", value: stars },
@@ -2474,15 +2493,20 @@ function fetchGitLab(username, signal){
   });
 }
 
-/* LeetCode — public data, unauthenticated, fetched DIRECTLY from
-   leetcode.com's own GraphQL endpoint. The username goes only to
-   LeetCode itself — no third-party relay ever sees a lookup. (A free
-   relay proxy was used previously and was removed for exactly that
-   reason.) Some browsers or regions block direct cross-origin calls
-   to leetcode.com; when that happens the lookup fails with the honest
-   "blocked" message — numbers are never invented. Successful results
-   are cached in localStorage for 24h, so a repeat lookup for the same
-   username never re-hits LeetCode at all. */
+/* LeetCode — public data, unauthenticated, DIRECT ONLY: the
+   username goes to leetcode.com's own GraphQL endpoint and to no
+   other host. (A third-party relay fallback was restored in
+   cycle-4 and then removed again on security review: a viewer's
+   lookup must never be sent to a relay the user did not name.
+   It can only return with the user's explicit go-ahead naming
+   the relay, or via a governed server action.) Some browsers
+   and regions block the direct cross-origin call; when that
+   happens the lookup fails honestly with the blocked error —
+   numbers are never invented. A GraphQL 429 (rate limit) and a
+   GraphQL "user not found" surface with their specific messages.
+   Successful results are cached in localStorage for 24h, so a
+   repeat lookup for the same username never re-hits LeetCode
+   again that day. */
 var LC_QUERY = "query getUser($username: String!) { matchedUser(username: $username) { username profile { ranking userAvatar realName } submitStats { acSubmissionNum { difficulty count submissions } } userCalendar { streak totalActiveDays } } }";
 function lcModelFromGraphQL(json){
   var mu = json && json.data && json.data.matchedUser;
@@ -2511,7 +2535,8 @@ function lcModelFromGraphQL(json){
       note: hard + " Hard problems solved. On LeetCode, that number does the talking." },
     heroStat: { label: "problems solved on LeetCode", value: total },
     activity: { streak: cal.streak || 0, activeDays: cal.totalActiveDays || 0 },
-    dataNote: "Live from LeetCode's public data just now: solve counts, ranking, submission streak and active days for this public profile."
+    lcSource: "graphql",
+    dataNote: "Live from LeetCode's public data just now (direct from leetcode.com): solve counts, ranking, submission streak and active days for this public profile."
   };
 }
 function lcCheckStatus(res){
@@ -2548,8 +2573,7 @@ function fetchLeetCode(username, signal, onSlow){
   if(cachedModel) return Promise.resolve(cachedModel);
   /* If nothing has come back after 3s, tell the UI it is still fetching. */
   var slowTimer = setTimeout(function(){ if(onSlow) onSlow(); }, 3000);
-  /* Direct GraphQL POST to leetcode.com — the only origin a LeetCode
-     username is ever sent to. */
+  /* Path 1 — direct GraphQL POST to leetcode.com. */
   return fetchWithTimeout("https://leetcode.com/graphql", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -2562,7 +2586,12 @@ function fetchLeetCode(username, signal, onSlow){
     return model;
   }).catch(function(err){
     clearTimeout(slowTimer);
+    /* Direct only: a real 429 keeps its specific message and a real
+       "no such user" stays not-found; a blocked / unreachable direct
+       call surfaces as the honest "cors" error. Nothing is retried
+       through any third party. */
     if(err && err.kind) throw err;
+    if(err && err.name === "AbortError") throw err;
     var e = new Error("cors"); e.kind = "cors"; throw e;
   });
 }
@@ -2753,6 +2782,9 @@ function vizHTML(s, m){
     }).join("") + '</div><p class="legend">' + esc(s.note) + "</p></div>";
   }
   if(s.type === "final"){
+    if(m.isOrg){
+      return '<div class="viz">' + sparklesHTML() + '<div class="postermini"><div class="pm-k">ORG WRAPPED · ' + (m.year || CUR_YEAR) + '</div><div class="pm-name">' + esc(m.displayName) + '</div><div class="pm-num">' + fmt(m.heroStat.value) + '</div><div class="pm-lab">' + esc(m.heroStat.label) + ' · Organization account</div></div><span class="cta-chip">↓ Download the org poster</span></div>';
+    }
     return '<div class="viz">' + sparklesHTML() + '<div class="postermini"><div class="pm-k">DEVELOPER WRAPPED · ' + (m.year || CUR_YEAR) + '</div><div class="pm-name">' + esc(m.displayName) + '</div><div class="pm-num">' + fmt(m.heroStat.value) + '</div><div class="pm-lab">' + esc(m.heroStat.label) + " · " + esc(m.personality.name) + '</div></div><span class="cta-chip">↓ Download your poster &amp; ID card</span></div>';
   }
   return '<div class="viz">' + sparklesHTML() + "</div>";
@@ -2910,7 +2942,7 @@ function goToSlide(n, manual){
     });
   }
   if(state.slides[state.current] && state.slides[state.current].type === "level") confettiBurst();
-  if(state.current === total - 1 && !state.confettiDone){ state.confettiDone = true; confettiBurst(); }
+  if(state.current === total - 1 && !state.confettiDone){ state.confettiDone = true; confettiBurst(true); }
   scheduleAutoplay();
 }
 function isGamePending(){
@@ -2932,27 +2964,132 @@ function setHold(on){
   if(cur){ var b = cur.querySelector("b"); if(b) b.classList.toggle("paused", on || state.manualPaused); }
   if(on) clearTimeout(state.timer); else scheduleAutoplay();
 }
-/* One lightweight confetti burst on the final slide — transform/opacity only,
-   elements removed afterwards, skipped under reduced motion. */
-function confettiBurst(){
-  if(REDUCED) return;
-  var story = $("story"); if(!story) return;
-  var r = story.getBoundingClientRect(); if(!r.width) return;
-  var colors = ["#CDF463", "#FF5CA8", "#2E6BFF", "#FF7A1A", "#2FD35F", "#F0B429"], i;
-  for(i = 0; i < 34; i++){
-    var bit = document.createElement("i");
-    bit.className = "confetti-bit";
-    bit.style.background = colors[i % colors.length];
-    bit.style.left = (r.left + r.width * (0.06 + Math.random() * 0.88)) + "px";
-    bit.style.top = (r.top - 14) + "px";
-    document.body.appendChild(bit);
-    var dx = (Math.random() - 0.5) * 170, dy = r.height * (0.55 + Math.random() * 0.5), rot = Math.random() * 560 - 280;
-    var anim = bit.animate([
-      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-      { transform: "translate(" + dx + "px," + dy + "px) rotate(" + rot + "deg)", opacity: 0 }
-    ], { duration: 1250 + Math.random() * 750, easing: "cubic-bezier(.2,.7,.3,1)", delay: Math.random() * 160 });
-    (function(node, a){ if(a) a.onfinish = function(){ node.remove(); }; else setTimeout(function(){ node.remove(); }, 2300); })(bit, anim);
+/* Confetti (cycle-4 #3) — rebuilt to be UNMISSABLE after two live
+   tests showed zero visible confetti. Root causes in the old version:
+   34 tiny 9×14px DOM bits spawned from the story's rect (viewport
+   coordinates fed to absolutely-positioned nodes — off-screen by the
+   scroll offset on a scrolled page), a ≤160ms stagger, and a fade
+   that finished in ~1.3s, so an immediate screenshot could miss it
+   entirely. The new version draws on ONE full-viewport canvas at
+   z-index 10000 (above story, sheets, modals and the toast), fires
+   150 particles (220 for a finale "big" burst, plus a delayed second
+   wave), keeps every particle on screen for ≥1.8s, and never depends
+   on the story element existing — the viewport is the stage. The
+   ONLY early return is prefers-reduced-motion, as required.
+   window.__dwConfettiBursts counts fired bursts so verification can
+   prove the code path executed. The animation is driven by an
+   interval with a synchronous first paint (see dwConfettiRun):
+   requestAnimationFrame alone was pausable in throttled contexts
+   and could leave a fired burst permanently unpainted. */
+var dwConfetti = { canvas: null, ctx: null, parts: [], raf: 0, timer: 0, last: 0 };
+window.__dwConfettiBursts = 0;
+function dwConfettiCanvas(){
+  if(dwConfetti.canvas && dwConfetti.canvas.isConnected) return dwConfetti.canvas;
+  var cv = document.createElement("canvas");
+  cv.id = "dwConfettiCanvas";
+  cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  dwConfetti.canvas = cv;
+  dwConfetti.ctx = cv.getContext("2d");
+  return cv;
+}
+function dwConfettiSize(){
+  var cv = dwConfetti.canvas; if(!cv) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(window.innerWidth * dpr);
+  cv.height = Math.round(window.innerHeight * dpr);
+  if(dwConfetti.ctx) dwConfetti.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function dwConfettiSpawn(n, big){
+  var W = window.innerWidth, H = window.innerHeight;
+  var colors = ["#CDF463", "#FF5CA8", "#2E6BFF", "#FF7A1A", "#2FD35F", "#F0B429", "#8B6FE8"];
+  var story = $("story"), r = story ? story.getBoundingClientRect() : null;
+  var cx = (r && r.width) ? (r.left + r.width / 2) : W / 2;
+  var cy = (r && r.height) ? (r.top + Math.min(r.height * 0.35, 260)) : H * 0.32;
+  /* The burst is always born on-screen, even if the page happens to
+     sit scrolled past the story when it fires. */
+  cx = Math.max(40, Math.min(W - 40, cx));
+  cy = Math.max(70, Math.min(H - 70, cy));
+  for(var i = 0; i < n; i++){
+    var fromSide = big && i >= n * 0.55; /* finale: side cannons join the centre burst */
+    var ang, spd, x, y;
+    if(fromSide){
+      var leftSide = i % 2 === 0;
+      x = leftSide ? -8 : W + 8; y = H * (0.55 + Math.random() * 0.3);
+      ang = (leftSide ? -0.5 : Math.PI + 0.5) + (Math.random() - 0.5) * 0.7;
+      spd = 9 + Math.random() * 8;
+    } else {
+      x = cx + (Math.random() - 0.5) * 90; y = cy + (Math.random() - 0.5) * 40;
+      ang = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      spd = 7 + Math.random() * 9;
+    }
+    dwConfetti.parts.push({
+      x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+      w: 7 + Math.random() * 7, h: 10 + Math.random() * 9,
+      rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.3,
+      color: colors[i % colors.length], circle: Math.random() < 0.22,
+      born: performance.now(), life: 1900 + Math.random() * 1100, sway: Math.random() * Math.PI * 2
+    });
   }
+}
+function dwConfettiTick(now){
+  now = now || performance.now();
+  var ctx = dwConfetti.ctx, cv = dwConfetti.canvas;
+  if(!ctx || !cv){ dwConfettiStop(); return; }
+  var dt = Math.min(32, now - (dwConfetti.last || now)); dwConfetti.last = now;
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  var alive = [];
+  dwConfetti.parts.forEach(function(p){
+    var age = now - p.born;
+    if(age >= p.life) return;
+    alive.push(p);
+    var step = dt / 16.7;
+    p.vy += 0.16 * step;               /* gravity */
+    p.vx *= Math.pow(0.992, step);     /* drag */
+    p.vy *= Math.pow(0.995, step);
+    p.x += p.vx * step + Math.sin((now / 240) + p.sway) * 0.7;
+    p.y += p.vy * step;
+    p.rot += p.vr * step;
+    var fade = age > p.life - 450 ? Math.max(0, (p.life - age) / 450) : 1;
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    if(p.circle){ ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 7); ctx.fill(); }
+    else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.35 + 0.65 * Math.abs(Math.sin(p.rot * 1.7))));
+    ctx.restore();
+  });
+  dwConfetti.parts = alive;
+  if(!alive.length){ dwConfettiStop(); ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+}
+/* The engine runs on a plain interval, NOT requestAnimationFrame:
+   rAF is paused outright in throttled, backgrounded and some
+   headless contexts, which silently swallowed the old burst. An
+   interval keeps ticking in all of them, and confettiBurst paints
+   the first frame synchronously, so a burst is on screen the very
+   moment it fires no matter how frames are scheduled. */
+function dwConfettiStop(){
+  if(dwConfetti.timer){ clearInterval(dwConfetti.timer); dwConfetti.timer = 0; }
+  if(dwConfetti.raf){ cancelAnimationFrame(dwConfetti.raf); dwConfetti.raf = 0; }
+}
+function dwConfettiRun(){
+  dwConfetti.last = performance.now();
+  dwConfettiTick(dwConfetti.last); /* synchronous first paint */
+  if(!dwConfetti.timer && dwConfetti.parts.length){
+    dwConfetti.timer = setInterval(function(){ dwConfettiTick(performance.now()); }, 16);
+  }
+}
+function confettiBurst(big){
+  if(REDUCED) return; /* the single, intentional early return */
+  try {
+    dwConfettiCanvas();
+    dwConfettiSize();
+    window.__dwConfettiBursts++;
+    dwConfettiSpawn(big ? 130 : 150, !!big);
+    if(big) setTimeout(function(){ if(!REDUCED){ dwConfettiSpawn(90, false); dwConfettiRun(); } }, 380); /* second wave — still visible well past 1.5s */
+    dwConfettiRun();
+  } catch(e){ /* a confetti failure must never break the story */ }
 }
 
 /* ---------------- 6 · Canvas downloads ---------------- */
@@ -3025,8 +3162,8 @@ function drawPoster(style){
   var FB = pal.mono ? "'JetBrains Mono',monospace" : "'Archivo Black','Archivo',sans-serif";
   function displayFont(px){ return (pal.mono ? "700 " : "") + px + "px " + FB; }
   ctx.fillStyle = pal.accent; ctx.font = "700 29px " + F; ctx.textAlign = "left";
-  ctx.fillText(fitText(ctx, pal.mono ? "// DEVELOPER WRAPPED — " + (m.year || CUR_YEAR) : "DEVELOPER WRAPPED · " + (m.year || CUR_YEAR), 540), 110, 150);
-  if(m.level){
+  ctx.fillText(fitText(ctx, m.isOrg ? (pal.mono ? "// ORG WRAPPED — " + (m.year || CUR_YEAR) : "ORG WRAPPED · " + (m.year || CUR_YEAR)) : (pal.mono ? "// DEVELOPER WRAPPED — " + (m.year || CUR_YEAR) : "DEVELOPER WRAPPED · " + (m.year || CUR_YEAR)), 540), 110, 150);
+  if(m.level && !m.isOrg){
     ctx.font = "700 24px 'Archivo',sans-serif";
     var pillTxt = fitText(ctx, "LEVEL " + m.level.level + " · " + m.level.name.toUpperCase(), 236);
     rr(ctx, 726, 116, 264, 48, 24); ctx.fillStyle = m.level.color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = pal.dark ? "#2A313A" : "#101014"; ctx.stroke();
@@ -3044,7 +3181,7 @@ function drawPoster(style){
     ctx.font = displayFont(nfs);
     ctx.fillText(fitText(ctx, m.displayName, 690), 280, 264);
     ctx.font = "700 30px " + F; ctx.fillStyle = pal.accent;
-    ctx.fillText(fitText(ctx, "@" + m.username + " · " + PLATFORMS[m.platform].label + (m.personality ? " · " + m.personality.name : ""), 690), 280, 320);
+    ctx.fillText(fitText(ctx, "@" + m.username + " · " + PLATFORMS[m.platform].label + (m.isOrg ? " · ORG" : (m.personality ? " · " + m.personality.name : "")), 690), 280, 320);
     /* hero stat */
     ctx.textAlign = "center"; ctx.fillStyle = pal.ink; ctx.font = displayFont(172);
     ctx.fillText(fitText(ctx, fmt(m.heroStat.value), 900), 540, 536);
@@ -3052,10 +3189,16 @@ function drawPoster(style){
     var labelLines = wrapText(ctx, m.heroStat.label, 540, 596, 780, 42, 2);
     ctx.textAlign = "left";
     var y = 596 + labelLines * 42 + 52;
-    /* Dev Sign line — minted from the same real stats as everything else */
-    var sgP = devSignFor(m);
+    /* Dev Sign line — minted from the same real stats as everything
+       else. Orgs (cycle-4 #1) get the ORG flag in this slot instead:
+       no sign is ever minted for an organization. */
     ctx.font = "700 25px " + F; ctx.fillStyle = pal.accent; ctx.textAlign = "center";
-    ctx.fillText(fitText(ctx, "★ DEV SIGN · " + sgP.name.toUpperCase() + " · LUCKY LANGUAGE: " + sgP.lucky.toUpperCase(), 880), 540, y + 4);
+    if(m.isOrg){
+      ctx.fillText(fitText(ctx, "★ ORGANIZATION ACCOUNT · WORK STATS ONLY", 880), 540, y + 4);
+    } else {
+      var sgP = devSignFor(m);
+      ctx.fillText(fitText(ctx, "★ DEV SIGN · " + sgP.name.toUpperCase() + " · LUCKY LANGUAGE: " + sgP.lucky.toUpperCase(), 880), 540, y + 4);
+    }
     ctx.textAlign = "left";
     y += 50;
     /* summary rows: value measured first, label truncated to the space left */
@@ -3098,7 +3241,7 @@ function drawStoryImage(){
   var grad = ctx.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, "#8ED0F5"); grad.addColorStop(0.55, "#CDEBF9"); grad.addColorStop(1, "#FCE9B8");
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
   ctx.fillStyle = "#101014"; ctx.font = "700 40px 'Archivo',sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(fitText(ctx, "DEVELOPER WRAPPED · " + (m.year || CUR_YEAR), 940), 70, 118);
+  ctx.fillText(fitText(ctx, (m.isOrg ? "ORG WRAPPED · " : "DEVELOPER WRAPPED · ") + (m.year || CUR_YEAR), 940), 70, 118);
   /* name: up to 2 wrapped lines, everything below flows from its real height */
   ctx.font = "126px 'Archivo Black','Archivo',sans-serif";
   var nameLines = wrapText(ctx, m.displayName, 70, 262, 940, 128, 2);
@@ -3122,8 +3265,15 @@ function drawStoryImage(){
     y += 100;
   });
   ctx.textAlign = "center"; ctx.fillStyle = "#101014"; ctx.font = "700 44px 'Archivo',sans-serif";
-  ctx.fillText(fitText(ctx, "Coding personality: " + m.personality.name, 940), 540, 1612);
-  ctx.fillText(fitText(ctx, "Level " + (m.level ? m.level.level : "–") + (m.level ? " · " + m.level.name : "") + " · ★ Dev Sign: " + devSignFor(m).name, 940), 540, 1676);
+  if(m.isOrg){
+    /* Cycle-4 #1: the story image is an org surface too — ORG flag
+       only, never personality / level / Dev Sign. */
+    ctx.fillText(fitText(ctx, "Organization account · ORG WRAPPED", 940), 540, 1612);
+    ctx.fillText(fitText(ctx, "Work stats only — counted live from public data", 940), 540, 1676);
+  } else {
+    ctx.fillText(fitText(ctx, "Coding personality: " + m.personality.name, 940), 540, 1612);
+    ctx.fillText(fitText(ctx, "Level " + (m.level ? m.level.level : "–") + (m.level ? " · " + m.level.name : "") + " · ★ Dev Sign: " + devSignFor(m).name, 940), 540, 1676);
+  }
   ctx.strokeStyle = "rgba(16,16,20,.3)"; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(70, 1740); ctx.lineTo(1010, 1740); ctx.stroke();
   ctx.font = "700 38px 'Archivo',sans-serif"; ctx.fillStyle = "#1D4ED8";
@@ -3135,6 +3285,46 @@ function drawStoryImage(){
 function drawIdCard(){
   var m = state.model, cv = $("exportCanvas"); cv.width = 720; cv.height = 1080;
   var ctx = cv.getContext("2d");
+  /* Cycle-4 #1: there is NO personal ID card for an organization.
+     The download row is hidden for orgs in the UI; if this is ever
+     reached anyway (keyboard shortcut, stale sheet), it renders an
+     honest ORG summary card — work stats + ORG flag, and not one
+     person element (no level, personality or Dev Sign). */
+  if(m.isOrg){
+    var og = ctx.createLinearGradient(0, 0, 0, 1080); og.addColorStop(0, "#FFF6DE"); og.addColorStop(1, "#F6C390");
+    rr(ctx, 6, 6, 708, 1068, 30); ctx.fillStyle = og; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
+    rr(ctx, 40, 38, 640, 56, 12); ctx.fillStyle = "#101014"; ctx.fill();
+    ctx.fillStyle = "#CDF463"; ctx.font = "700 23px 'JetBrains Mono',monospace"; ctx.textAlign = "center";
+    ctx.fillText(fitText(ctx, "ORG WRAPPED · " + (m.year || CUR_YEAR) + " · " + PLATFORMS[m.platform].label.toUpperCase(), 610), 360, 74);
+    return loadAvatar(safeAvatarUrl(m.avatarUrl)).then(function(av){
+      if(av){ ctx.save(); ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.clip(); ctx.drawImage(av, 244, 152, 232, 232); ctx.restore();
+        ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.arc(360, 268, 116, 0, 7); ctx.fillStyle = "#4AA8D8"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.font = "700 110px 'Caveat',cursive"; ctx.fillText(initialOf(m.displayName), 360, 306); }
+      ctx.fillStyle = "#101014"; ctx.font = "700 30px 'JetBrains Mono',monospace";
+      ctx.fillText("★ ORG ★", 360, 452);
+      var onfs = 60;
+      while(onfs > 32){ ctx.font = onfs + "px 'Archivo Black','Archivo',sans-serif"; if(ctx.measureText(m.displayName).width <= 620) break; onfs -= 4; }
+      ctx.font = onfs + "px 'Archivo Black','Archivo',sans-serif";
+      ctx.fillText(fitText(ctx, m.displayName, 620), 360, 530);
+      ctx.font = "500 26px 'JetBrains Mono',monospace"; ctx.fillStyle = "#5C4A38";
+      ctx.fillText(fitText(ctx, "@" + m.username + " · " + PLATFORMS[m.platform].label + " · ORGANIZATION", 620), 360, 576);
+      ctx.textAlign = "left"; var oy = 692;
+      m.summary.slice(0, 5).forEach(function(s){
+        ctx.font = "36px 'Archivo Black','Archivo',sans-serif"; var ovw = ctx.measureText(s.value).width;
+        ctx.fillStyle = "#5C4A38"; ctx.font = "700 21px 'JetBrains Mono',monospace";
+        ctx.fillText(fitText(ctx, s.label.toUpperCase(), Math.max(110, 540 - ovw)), 70, oy);
+        ctx.fillStyle = "#101014"; ctx.font = "36px 'Archivo Black','Archivo',sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(fitText(ctx, s.value, 300), 650, oy); ctx.textAlign = "left";
+        ctx.strokeStyle = "rgba(92,74,56,.4)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(70, oy + 16); ctx.lineTo(650, oy + 16); ctx.stroke();
+        oy += 62;
+      });
+      ctx.font = "700 22px 'JetBrains Mono',monospace"; ctx.fillStyle = "#5C4A38"; ctx.textAlign = "center";
+      ctx.fillText(fitText(ctx, "WORK STATS ONLY · NO PERSONAL ID CARD FOR ORGS", 620), 360, 1030);
+      ctx.textAlign = "left";
+      return cv;
+    });
+  }
   var lv = m.level || levelFor(m); m.level = lv;
   var grad = ctx.createLinearGradient(0, 0, 0, 1080); grad.addColorStop(0, "#FFF6DE"); grad.addColorStop(1, "#F6C390");
   rr(ctx, 6, 6, 708, 1068, 30); ctx.fillStyle = grad; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#101014"; ctx.stroke();
@@ -3212,6 +3402,10 @@ function deepLink(){
 }
 function shareText(){
   var m = state.model, top = m.summary.slice(0, 3).map(function(s){ return s.label + ": " + s.value; }).join(" · ");
+  if(m.isOrg){
+    return "@" + m.username + "'s " + (m.year || CUR_YEAR) + " Org Wrapped is here! " + top + ". An organization account — work stats only, counted live. " +
+      "Get a free GitHub / GitLab / LeetCode Wrapped from " + brandCredit() + " — no login, just a username. " + HASHTAGS;
+  }
   return "My " + (m.year || CUR_YEAR) + " Developer Wrapped is here! " + top + ". Coding personality: " + m.personality.name + ". " +
     "Get your free GitHub / GitLab / LeetCode Wrapped from " + brandCredit() + " — no login, just your username. " + HASHTAGS;
 }
@@ -3257,8 +3451,28 @@ function renderResults(m, opts){
     buildYearSwitch(m);
   }
   try {
+    /* Cycle-4 #1: orgs keep the panel (poster + story downloads live
+       there) — only the person surfaces inside it are suppressed:
+       the ID-card stage and the ID-card download row. The old code
+       hid the WHOLE panel, which also removed Save & share. */
     var idPanel = $("idPreview") ? $("idPreview").closest(".panel") : null;
-    if(idPanel) idPanel.style.display = m.isOrg ? "none" : "";
+    if(idPanel){
+      idPanel.style.display = "";
+      var panelH = idPanel.querySelector("h3");
+      if(panelH) panelH.textContent = m.isOrg ? "Org poster & story" : "Your ID card";
+      var orgNote = $("orgIdNote");
+      if(m.isOrg){
+        if(!orgNote){
+          orgNote = document.createElement("p");
+          orgNote.id = "orgIdNote"; orgNote.className = "org-note";
+          var ssb0 = $("saveShareBtn");
+          if(ssb0) idPanel.insertBefore(orgNote, ssb0); else idPanel.appendChild(orgNote);
+        }
+        orgNote.innerHTML = "🏢 Organization account — no personal ID card.<small>Orgs get a work-only Wrapped: poster and story image, no personality, level or Dev Sign.</small>";
+        orgNote.hidden = false;
+      } else if(orgNote){ orgNote.hidden = true; }
+    }
+    var dlIdRow = $("dlId"); if(dlIdRow) dlIdRow.classList.toggle("org-hidden", !!m.isOrg);
     var ssb = $("saveShareBtn"); if(ssb) ssb.textContent = m.isOrg ? "Save & share the Org Wrapped ↓" : "Save & share ↓";
   } catch(e){}
   var head = $("resultsHead");
@@ -3266,7 +3480,7 @@ function renderResults(m, opts){
   var avatar = avatarUrl
     ? '<img class="avatar" id="resultsAvatar" src="' + esc(avatarUrl) + '" alt="Profile picture of ' + esc(m.displayName) + '" width="64" height="64" loading="lazy"/>'
     : '<span class="avatar-fallback" aria-hidden="true">' + esc(initialOf(m.displayName)) + "</span>";
-  head.innerHTML = avatar + "<div><h2 id=\"resultsTitle\">" + esc(m.displayName) + "'s " + (m.isYearView ? m.year + " " : "") + "Wrapped" + (m.isDemo ? " (demo)" : "") + "</h2><p>@" + esc(m.username) + " · " + PLATFORMS[m.platform].label + (m.memberSince ? " · member since " + m.memberSince : "") + (m.isYearView ? " · " + m.year + " Wrapped — rebuilt from date-stamped public data only" : "") + " · Personality: <strong>" + esc(m.personality.name) + "</strong></p></div>";
+  head.innerHTML = avatar + "<div><h2 id=\"resultsTitle\">" + esc(m.displayName) + "'s " + (m.isYearView ? m.year + " " : "") + "Wrapped" + (m.isDemo ? " (demo)" : "") + "</h2><p>@" + esc(m.username) + " · " + PLATFORMS[m.platform].label + (m.memberSince ? " · member since " + m.memberSince : "") + (m.isYearView ? " · " + m.year + " Wrapped — rebuilt from date-stamped public data only" : "") + (m.isOrg ? " · <strong>Organization account</strong> · Org Wrapped — work stats only" : " · Personality: <strong>" + esc(m.personality.name) + "</strong>") + "</p></div>";
   var rAv = $("resultsAvatar");
   if(rAv) rAv.addEventListener("error", function(){
     var fb = document.createElement("span"); fb.className = "avatar-fallback"; fb.setAttribute("aria-hidden", "true");
@@ -3278,8 +3492,11 @@ function renderResults(m, opts){
     var fb = document.createElement("span"); fb.className = "avatar-fallback"; fb.setAttribute("aria-hidden", "true");
     fb.textContent = initialOf(m.displayName); avImg.replaceWith(fb);
   });
-  var lvR = m.level || levelFor(m); m.level = lvR;
-  head.insertAdjacentHTML("beforeend", '<span class="lvl-chip" style="background:' + lvR.color + '" title="' + esc(lvR.title) + '">LVL ' + lvR.level + " · " + esc(lvR.name) + "</span>");
+  /* Orgs never mint a level (cycle-4 #1): no LVL chip in the head,
+     no level block, no Dev Sign block below. m.level stays unset so
+     posters / share text / the board all read the same org state. */
+  var lvR = m.isOrg ? null : (m.level || levelFor(m));
+  if(lvR){ m.level = lvR; head.insertAdjacentHTML("beforeend", '<span class="lvl-chip" style="background:' + lvR.color + '" title="' + esc(lvR.title) + '">LVL ' + lvR.level + " · " + esc(lvR.name) + "</span>"); }
   $("summaryList").innerHTML = m.summary.map(function(s, i){
     var n = parseFloat(String(s.value).replace(/[^0-9.]/g, ""));
     var countable = /^[0-9][0-9,]*$/.test(String(s.value).trim()) && !isNaN(n);
@@ -3303,12 +3520,22 @@ function renderResults(m, opts){
       msStrip.hidden = false;
     } else { msStrip.innerHTML = ""; msStrip.hidden = true; }
   }
-  $("levelBlock").innerHTML = '<div class="mascot-box">' + mascotSVG(lvR.level, 74) + '</div><div class="lvl-info"><div class="lvl-name">Level ' + lvR.level + " · " + esc(lvR.name) + '</div><p class="lvl-sub">' + esc(lvR.title) + " · " + fmt(lvR.xp) + " XP" + (lvR.level < 10 ? " · " + fmt(lvR.toNext) + " XP to Level " + (lvR.level + 1) : " · Max level") + '</p><div class="lvl-track"><i style="background:' + lvR.color + '"></i></div></div>';
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ var f = $("levelBlock").querySelector(".lvl-track i"); if(f) f.style.width = lvR.pct + "%"; }); });
+  var lvBlock = $("levelBlock");
+  if(m.isOrg){
+    if(lvBlock){ lvBlock.innerHTML = ""; lvBlock.classList.add("org-hidden"); }
+  } else if(lvBlock){
+    lvBlock.classList.remove("org-hidden");
+    lvBlock.innerHTML = '<div class="mascot-box">' + mascotSVG(lvR.level, 74) + '</div><div class="lvl-info"><div class="lvl-name">Level ' + lvR.level + " · " + esc(lvR.name) + '</div><p class="lvl-sub">' + esc(lvR.title) + " · " + fmt(lvR.xp) + " XP" + (lvR.level < 10 ? " · " + fmt(lvR.toNext) + " XP to Level " + (lvR.level + 1) : " · Max level") + '</p><div class="lvl-track"><i style="background:' + lvR.color + '"></i></div></div>';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ var f = $("levelBlock").querySelector(".lvl-track i"); if(f) f.style.width = lvR.pct + "%"; }); });
+  }
   var sgBlock = $("signBlock");
   if(sgBlock){
-    var sgR = devSignFor(m);
-    sgBlock.innerHTML = '<div class="sign-medal" style="background:' + sgR.color + '">' + signSVG(sgR, 52) + '</div><div class="sign-info"><div class="sign-k">Your Dev Sign · minted from your real stats</div><div class="sign-name">' + esc(sgR.name) + '</div><p class="sign-traits">' + sgR.traits.map(esc).join(" · ") + '</p><div class="sign-meta"><span>Lucky language <b>' + esc(sgR.lucky) + '</b></span><span>Power stat <b>' + esc(sgR.powerLabel) + " · " + esc(sgR.powerValue) + "</b></span></div></div>";
+    if(m.isOrg){ sgBlock.innerHTML = ""; sgBlock.classList.add("org-hidden"); }
+    else {
+      sgBlock.classList.remove("org-hidden");
+      var sgR = devSignFor(m);
+      sgBlock.innerHTML = '<div class="sign-medal" style="background:' + sgR.color + '">' + signSVG(sgR, 52) + '</div><div class="sign-info"><div class="sign-k">Your Dev Sign · minted from your real stats</div><div class="sign-name">' + esc(sgR.name) + '</div><p class="sign-traits">' + sgR.traits.map(esc).join(" · ") + '</p><div class="sign-meta"><span>Lucky language <b>' + esc(sgR.lucky) + '</b></span><span>Power stat <b>' + esc(sgR.powerLabel) + " · " + esc(sgR.powerValue) + "</b></span></div></div>";
+    }
   }
   /* language split as a stacked bar with legend (real percentages only) */
   var langWrap = $("langBarWrap");
@@ -3407,7 +3634,9 @@ function generate(username, platform, isDemoClick){
   statusEl.appendChild(cancelBtn);
   var onSlow = function(){
     statusEl.dataset.slow = "1";
-    if(stepP) stepP.textContent = "Still waiting on LeetCode… it is taking a little longer than usual. Hang tight — your real numbers are on their way.";
+    if(stepP) stepP.textContent = platform === "leetcode"
+      ? "Still waiting… LeetCode's direct API can be slow, and some browsers block it outright — if it is blocked you'll get that exact error, never made-up numbers."
+      : "Still waiting on " + PLATFORMS[platform].label + "… it is taking a little longer than usual. Hang tight — your real numbers are on their way.";
   };
   FETCHERS[platform](username, ctrl ? ctrl.signal : undefined, onSlow).then(function(model){
     if(token !== state.reqToken) return; /* superseded or cancelled */
@@ -3555,6 +3784,10 @@ function qrMatrixHTML(seed){
 function buildIdPreview(m){
   var stage = $("idPreview"), front = $("idFront"), back = $("idBack");
   if(!stage || !front || !back) return;
+  /* Cycle-4 #1: organizations never get a personal ID card — the
+     stage stays hidden and its faces stay empty, whatever the model
+     carries. renderResults shows the org note in its place. */
+  if(m.isOrg){ stage.hidden = true; front.innerHTML = ""; back.innerHTML = ""; return; }
   var P = PLATFORMS[m.platform], avatarUrl = safeAvatarUrl(m.avatarUrl);
   var lv = m.level || levelFor(m); m.level = lv;
   var sg = devSignFor(m);
@@ -3973,12 +4206,15 @@ var WrapStore = {
 
 function recordWrap(m){
   if(m.isDemo) return;
-  var lv = m.level || levelFor(m); m.level = lv;
+  /* Orgs are stored with NO level (cycle-4 #1) — a board row for an
+     organization must never wear a person's LVL chip. */
+  var lv = m.isOrg ? null : (m.level || levelFor(m));
+  if(lv) m.level = lv;
   /* WrapStore.add returns a promise that settles after the Neon insert
      (incl. its one retry) — re-render the board only then, so a fresh
      wrap actually appears on the global board instead of racing it. */
   var p = WrapStore.add({ platform: m.platform, username: m.username, displayName: m.displayName, avatarUrl: safeAvatarUrl(m.avatarUrl),
-    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv.level, location: m.location || "", college: m.college || "", at: Date.now() });
+    heroLabel: m.heroStat.label, heroValue: m.heroStat.value, level: lv ? lv.level : null, location: m.location || "", college: m.college || "", at: Date.now() });
   if(p && typeof p.then === "function") p.then(function(){ renderLeaderboard(); }, function(){ renderLeaderboard(); });
   else renderLeaderboard();
 }
@@ -4041,7 +4277,7 @@ var SeedBoard = {
         ], heroStat: { label: "stars received across your public repos", value: stars }, activity: null };
         var ghCollege = (user.company && /university|college|institute|school|iit|nit\b/i.test(user.company)) ? String(user.company).replace(/^@\S+\s*/, "").trim() : "";
         self.push({ platform: "github", username: user.login, displayName: user.name || user.login, avatarUrl: safeAvatarUrl(user.avatar_url || ""),
-          heroLabel: mini.heroStat.label, heroValue: stars, level: self.levelOf(mini), location: user.location || "", company: user.company || "", college: ghCollege, at: 0 });
+          heroLabel: mini.heroStat.label, heroValue: stars, level: user.type === "Organization" ? null : self.levelOf(mini), location: user.location || "", company: user.company || "", college: ghCollege, at: 0 });
       }).catch(function(){}));
     });
     /* the delayed GitHub wave lands after the main queue — re-save the
@@ -4123,7 +4359,7 @@ var SeedBoard = {
           var hero = reactions > 0 ? { label: "reactions on Dev.to articles", value: reactions } : { label: "articles published on Dev.to", value: articles.length };
           var mini = { platform: "devto", summary: [ { label: "Articles published", value: String(articles.length) } ], heroStat: hero };
           self.push({ platform: "devto", username: user.username, displayName: user.name || user.username, avatarUrl: safeAvatarUrl(user.profile_image || ""),
-            heroLabel: hero.label, heroValue: hero.value, level: self.levelOf(mini), location: user.location || "", at: 0 });
+            heroLabel: hero.label, heroValue: hero.value, level: user.type_of === "organization" ? null : self.levelOf(mini), location: user.location || "", at: 0 });
         });
       }).catch(function(){}));
     });
@@ -4613,7 +4849,9 @@ function fetchDevTo(username){
           { label: "Member since", value: user.joined_at ? String(new Date(user.joined_at).getFullYear()) : "—" }
         ],
         languages: [], topRepo: null,
-        personality: { name: articles.length >= 50 ? "Prolific Publisher" : (reactions >= 1000 ? "Crowd Favourite" : (articles.length >= 10 ? "Regular Writer" : "Ink Rookie")),
+        personality: user.type_of === "organization"
+          ? { name: "Organization", note: "This is a Dev.to organization, not a person — so this is an Org Wrapped: articles, reactions and comments only, no personality, level, Dev Sign or ID card." }
+          : { name: articles.length >= 50 ? "Prolific Publisher" : (reactions >= 1000 ? "Crowd Favourite" : (articles.length >= 10 ? "Regular Writer" : "Ink Rookie")),
           note: reactions + " reactions across " + articles.length + " published articles. Writing in public compounds." },
         heroStat: reactions > 0 ? { label: "reactions on Dev.to articles", value: reactions } : { label: "articles published on Dev.to", value: articles.length },
         activity: null,
@@ -4644,6 +4882,10 @@ FETCHERS.devto = fetchDevTo;
 function yearShell(base, year){
   return { platform: base.platform, username: base.username, displayName: base.displayName,
     avatarUrl: base.avatarUrl, memberSince: base.memberSince, year: year, isYearView: true,
+    /* Cycle-4 #1: the org flag travels into every past-year model, so
+       a previous-year Org Wrapped is suppressed exactly like the
+       current-year one. */
+    isOrg: !!base.isOrg,
     summary: [], languages: [], topRepo: null, activity: null, milestones: null };
 }
 /* A past year's level, on the same 1–10 scale, from that year's real
@@ -4856,7 +5098,12 @@ function lcCalendarFetch(username){
       if(earliest === null || y < earliest) earliest = y;
     });
     return { byYear: byYear, earliest: earliest };
-  }).catch(function(err){ delete lcCalCache[key]; throw err; });
+  }).catch(function(err){
+    /* Direct only, same rule as the main lookup: any failure —
+       blocked, rate-limited, not found — drops the cached promise
+       and surfaces honestly. No third-party retry. */
+    delete lcCalCache[key]; throw err;
+  });
   lcCalCache[key] = p;
   return p;
 }
@@ -5032,6 +5279,27 @@ function fetchYearModel(base, year){
 /* ---- Year slides: same story player, that year's numbers + year labels ---- */
 function buildYearSlides(m){
   var P = PLATFORMS[m.platform], Y = m.year, slides = [];
+  /* Cycle-4 #1: a past-year ORG Wrapped — work slides only. No level,
+     personality or Dev Sign slides, exactly like the current year. */
+  if(m.isOrg){
+    slides.push({ type: "hero", kicker: "Org Wrapped · " + Y, theme: 0, big: fmt(m.heroStat.value), unit: "",
+      body: "<strong>" + esc(m.heroStat.label) + ".</strong> @" + esc(m.username) + " is an organization account — this " + Y + " Wrapped covers the work, not a person, rebuilt only from date-stamped public data." });
+    if(m.yearChips && m.yearChips.length){
+      slides.push({ type: "stats", kicker: "The " + Y + " numbers", theme: 4, big: fmt(m.heroStat.value), unit: "",
+        body: "<strong>The org's " + Y + " on " + P.label + ", counted from timestamps.</strong>",
+        chips: m.yearChips });
+    }
+    if(m.topRepo) slides.push({ type: "repo", kicker: "Headline project of " + Y, theme: 5, big: esc(m.topRepo.name), unit: "",
+      body: "<strong>" + fmt(m.topRepo.stars) + " stars (counted today).</strong> The org's most-starred " + (m.platform === "gitlab" ? "project" : "repository") + " created in " + Y + "." });
+    if(m.coverage){
+      slides.push({ type: "coverage", kicker: "Honest coverage", theme: 1, big: "What " + Y + " can prove", unit: "",
+        body: "<strong>Only date-stamped public data made it in.</strong> Anything " + P.label + " cannot prove for " + Y + " is marked not available — never estimated.",
+        covers: m.coverage.covers, note: m.coverage.note });
+    }
+    slides.push({ type: "final", kicker: "Org Wrapped · " + Y, theme: 7, big: "That's a wrap.", unit: "",
+      body: "The org's " + Y + " poster and story image are waiting in the panel — share them with <strong>" + esc(brandCredit()) + "</strong>." });
+    return slides;
+  }
   slides.push({ type: "hero", kicker: "Your " + Y + " in code", theme: 0, big: fmt(m.heroStat.value), unit: "",
     body: "<strong>" + esc(m.heroStat.label) + ".</strong> This is @" + esc(m.username) + "'s " + Y + " on " + P.label + " — rebuilt only from date-stamped public data." });
   if(m.activity && m.activity.activeDays){
@@ -5302,7 +5570,10 @@ function generateLinkedInManual(rawSlug){
 }
 /* ---------------- Instagram share + caption ---------------- */
 function captionText(){
-  return shareText() + "\n\n" + "My Developer Wrapped " + (state.model ? (state.model.year || CUR_YEAR) : CUR_YEAR) + " — story, poster & ID card, made free from my public stats.\n" + HASHTAGS + " #CodingLife #OpenSource #DevCommunity";
+  var org = state.model && state.model.isOrg;
+  return shareText() + "\n\n" + (org
+    ? "Org Wrapped " + (state.model ? (state.model.year || CUR_YEAR) : CUR_YEAR) + " — story & poster, made free from public work stats. No personal ID card for organizations.\n"
+    : "My Developer Wrapped " + (state.model ? (state.model.year || CUR_YEAR) : CUR_YEAR) + " — story, poster & ID card, made free from my public stats.\n") + HASHTAGS + " #CodingLife #OpenSource #DevCommunity";
 }
 $("shareInstagram").addEventListener("click", function(){
   if(!state.model) return;
@@ -5441,8 +5712,12 @@ $("copyCaption").addEventListener("click", function(){ if(state.model) copyText(
     var cats = [], byKey = {};
     function add(cat){ if(!byKey[cat.key]){ byKey[cat.key] = cat; cats.push(cat); } return byKey[cat.key]; }
     add({ key: "hero", label: "Headline stat", aVal: A.heroStat.value, bVal: B.heroStat.value, aDisp: fmt(A.heroStat.value), bDisp: fmt(B.heroStat.value) });
-    var la = levelFor(A), lb = levelFor(B);
-    add({ key: "level", label: "DevWrapped level", aVal: la.level, bVal: lb.level, aDisp: "Level " + la.level + " · " + la.name, bDisp: "Level " + lb.level + " · " + lb.name }); /* LEVEL ONLY: an XP tiebreak inside the same level must read as a Draw, never a win (cycle-3 #1) */
+    /* Cycle-4 #1: the level category exists only when BOTH sides are
+       people — an org has no level to duel with. */
+    if(!A.isOrg && !B.isOrg){
+      var la = levelFor(A), lb = levelFor(B);
+      add({ key: "level", label: "DevWrapped level", aVal: la.level, bVal: lb.level, aDisp: "Level " + la.level + " · " + la.name, bDisp: "Level " + lb.level + " · " + lb.name }); /* LEVEL ONLY: an XP tiebreak inside the same level must read as a Draw, never a win (cycle-3 #1) */
+    }
     function scan(m, side){
       (m.summary || []).forEach(function(row){
         var n = cmpNum(row.value);
@@ -5754,8 +6029,8 @@ function startChallenge(platform, username){
   if(FETCHERS[platform]){
     FETCHERS[platform](username).then(function(model){
       state.challengerModel = model;
-      var lv = levelFor(model);
-      banner.innerHTML = "<h3>⚔️ @" + esc(model.username) + " challenged you!</h3><p>" + esc(PLATFORMS[platform].label) + " · Level " + lv.level + " · " + esc(model.heroStat.label) + ": <strong>" + fmt(model.heroStat.value) + "</strong> (fetched live just now). Generate your Wrapped and the duel opens automatically in Compare.</p>";
+      var lvTxt = model.isOrg ? "ORG account" : ("Level " + levelFor(model).level);
+      banner.innerHTML = "<h3>⚔️ @" + esc(model.username) + " challenged you!</h3><p>" + esc(PLATFORMS[platform].label) + " · " + lvTxt + " · " + esc(model.heroStat.label) + ": <strong>" + fmt(model.heroStat.value) + "</strong> (fetched live just now). Generate your Wrapped and the duel opens automatically in Compare.</p>";
     }).catch(function(){
       banner.innerHTML = "<h3>⚔️ @" + esc(username) + " challenged you!</h3><p>" + esc(PLATFORMS[platform].label) + " — their live stats could not be fetched just now, so no numbers are shown. Generate your Wrapped to duel anyway.</p>";
     });
@@ -5797,18 +6072,20 @@ function drawVersusCard(){
   ctx.fillStyle = "#101014"; ctx.font = "52px 'Archivo Black','Archivo',sans-serif"; ctx.textAlign = "center";
   ctx.fillText("VS", 540, 120);
   function side(m, cx, dark){
-    var lv = m.level || levelFor(m); var sg = devSignFor(m);
+    /* Cycle-4 #1: an org side of a versus card shows the ORG flag —
+       no level, no Dev Sign is minted for an organization. */
+    var lv = m.isOrg ? null : (m.level || levelFor(m)); var sg = m.isOrg ? null : devSignFor(m);
     ctx.fillStyle = dark ? "#fff" : "#101014";
     ctx.font = "44px 'Archivo Black','Archivo',sans-serif";
     ctx.fillText(fitText(ctx, "@" + m.username, 440), cx, 300);
     ctx.font = "700 30px 'Archivo',sans-serif";
-    ctx.fillText(fitText(ctx, PLATFORMS[m.platform].label + " · Level " + lv.level + " " + lv.name, 440), cx, 352);
+    ctx.fillText(fitText(ctx, m.isOrg ? (PLATFORMS[m.platform].label + " · ORG") : (PLATFORMS[m.platform].label + " · Level " + lv.level + " " + lv.name), 440), cx, 352);
     ctx.font = "120px 'Archivo Black','Archivo',sans-serif";
     ctx.fillText(fitText(ctx, fmt(m.heroStat.value), 440), cx, 540);
     ctx.font = "700 26px 'Archivo',sans-serif";
     wrapText(ctx, m.heroStat.label, cx, 596, 420, 34, 2);
     ctx.font = "700 28px 'Archivo',sans-serif";
-    ctx.fillText(fitText(ctx, "★ " + sg.name, 440), cx, 720);
+    ctx.fillText(fitText(ctx, m.isOrg ? "★ ORGANIZATION" : ("★ " + sg.name), 440), cx, 720);
   }
   side(A, 270, false); side(B, 810, true);
   drawQR(ctx, 452, 800, 176, challengeLinkFor(A.platform, A.username));
@@ -5966,8 +6243,11 @@ function readmeProfile(){
   var m = state.model;
   if(m && m.platform === "github" && !m.isDemo && !m.isYearView){
     var get = function(label){ var row = (m.summary || []).filter(function(r){ return r.label.indexOf(label) !== -1; })[0]; return row ? row.value : "—"; };
-    var lv = m.level || levelFor(m), sg = devSignFor(m);
-    lastGithubProfile = { name: m.displayName, username: m.username, avatar: safeAvatarUrl(m.avatarUrl) || ("https://github.com/" + encodeURIComponent(m.username) + ".png"), topLanguage: (m.languages && m.languages[0]) ? m.languages[0].name : "—", stars: get("Stars received"), followers: get("Followers"), repos: get("Public repositories"), heroValue: fmt(m.heroStat.value), heroLabel: m.heroStat.label, level: lv.level + " · " + lv.name, sign: sg.name, personality: m.personality.name, langs: m.languages || [], streak: (m.activity && m.activity.streak) || 0, isDemo: false };
+    /* Cycle-4 #1: an org's README profile carries work stats only —
+       the level / Dev Sign / personality template slots read ORG,
+       never a minted person level or sign. */
+    var lv = m.isOrg ? null : (m.level || levelFor(m)), sg = m.isOrg ? null : devSignFor(m);
+    lastGithubProfile = { name: m.displayName, username: m.username, avatar: safeAvatarUrl(m.avatarUrl) || ("https://github.com/" + encodeURIComponent(m.username) + ".png"), topLanguage: (m.languages && m.languages[0]) ? m.languages[0].name : "—", stars: get("Stars received"), followers: get("Followers"), repos: get("Public repositories"), heroValue: fmt(m.heroStat.value), heroLabel: m.heroStat.label, level: lv ? (lv.level + " · " + lv.name) : "ORG", sign: sg ? sg.name : "Organization account", personality: m.isOrg ? "Organization" : m.personality.name, langs: m.languages || [], streak: (m.activity && m.activity.streak) || 0, isDemo: false, isOrg: !!m.isOrg };
     return lastGithubProfile;
   }
   if(lastGithubProfile) return lastGithubProfile;
