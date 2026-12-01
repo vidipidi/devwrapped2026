@@ -446,7 +446,8 @@ button{touch-action:manipulation}
 @media(max-width:768px){
   .section{padding:28px 0 4px}
   .site-head .wrap{flex-wrap:wrap;gap:6px}
-  .main-nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .main-nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
+  .main-nav::-webkit-scrollbar{display:none}
   .main-nav a{white-space:nowrap}
   .head-cta{display:none}
 }
@@ -563,8 +564,8 @@ body{font-family:var(--font-body)}
 /* sections */
 .section h2{font-family:var(--font-display);font-size:clamp(32px,6vw,46px);letter-spacing:-.01em}
 .sec-label{font-family:var(--font-mono);color:var(--sky-deep)}
-.reveal{opacity:0;transform:translateY(24px)}
-.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.3,1)}
+.reveal{transform:translateY(24px)}
+.reveal.in{transform:none;transition:transform .65s cubic-bezier(.2,.8,.3,1)}
 /* examples */
 .avatar-marquee{overflow:hidden;margin:4px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .am-track{display:flex;gap:12px;width:max-content;animation:marquee 30s linear infinite}
@@ -574,8 +575,8 @@ body{font-family:var(--font-body)}
 @media(min-width:769px){.examples-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.examples-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:768px){
-  .examples-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
-  .ex-card{flex:0 0 79vw;scroll-snap-align:start}
+  .examples-grid{grid-template-columns:1fr}
+  .ex-card{min-height:0}
 }
 .ex-card{border:3px solid var(--line);border-radius:22px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px;min-height:288px;font-family:var(--font-body);box-shadow:6px 6px 0 rgba(16,16,20,.85);transition:transform .25s cubic-bezier(.2,.8,.3,1);width:100%}
 .ex-card:hover{transform:translateY(-5px) rotate(-.5deg)}
@@ -1123,7 +1124,6 @@ var BRAND_NAME = "DevWrapped 2026"; /* Brand config (one place): name used in sh
    in this one spot once the official LinkedIn/X page is created and every mention updates. */
 var BRAND_MENTION = "";
 function brandCredit(){ return BRAND_MENTION || BRAND_NAME; }
-var HASHTAGS = DEVWRAPPED_DATA.hashtags;
 /* ================================================================
    DEVWRAPPED_DATA — the single source of truth for all editable
    data: brand, platforms, levels, poster styles, storage, seeds.
@@ -1180,6 +1180,7 @@ var DEVWRAPPED_DATA = {
     { platform: "leetcode", username: "neal_wu", heroLabel: "problems solved on LeetCode", heroValue: 253, level: 6, demo: true, at: 1 }
   ]
 };
+var HASHTAGS = DEVWRAPPED_DATA.hashtags;
 var PLATFORMS = DEVWRAPPED_DATA.platforms;
 /* Demo fallback: used ONLY if the live demo fetch fails (offline / rate-limited).
    Clearly labelled as demo data wherever it is shown. */
